@@ -176,6 +176,8 @@ nav:
     - "(ri:device-line) Edge–Cloud Collaboration: Long-Term Memory for Smart Devices": usecase/edge_cloud_terminal_memory.md
 
   - "(ri:article-line) Blog":
+    - "Monitoring Context Drift and Silent Memory Failures in Production Agents": usecase/blog/monitoring_context_drift_and_silent_memory_failures.md
+    - "How to Choose an Open-Source Agent Memory Framework Your Team Can Extend": usecase/blog/choosing_extensible_open_source_agent_memory_framework.md
     - "How Long-Term AI Memory Works, From Ingestion to Forgetting": usecase/blog/long_term_ai_memory_lifecycle.md
     - "What Does a Production Agent Memory Architecture Need?": usecase/blog/production_agent_memory_architecture.md
     - "What to Log and Measure in a Production Agent Memory Service": usecase/blog/production_agent_memory_service_metrics.md

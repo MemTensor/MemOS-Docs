@@ -26,8 +26,8 @@ export function getHomePath(path: string, locale: string) {
  */
 export function getBlogLandingPath(locale: string) {
   return locale === 'cn'
-    ? '/usecase/blog/open_source_agent_memory_frameworks_for_enterprises'
-    : '/usecase/blog/long_term_ai_memory_lifecycle'
+    ? '/usecase/blog/reliable_cross_session_ai_memory'
+    : '/usecase/blog/monitoring_context_drift_and_silent_memory_failures'
 }
 
 export function copyText(text: string) {
