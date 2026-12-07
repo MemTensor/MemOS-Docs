@@ -7,8 +7,8 @@ const route = useRoute()
 const { toc } = useAppConfig()
 const navigation = inject<ContentNavigationItem[]>('navigation', [])
 const { locale } = useI18n()
-const { docsIntegrated, legacyPath } = useDocsPaths()
-const markdownComponents = docsIntegrated ? { a: DocsProseA, card: DocsProseCard } : undefined
+const { legacyPath } = useDocsPaths()
+const markdownComponents = { a: DocsProseA, card: DocsProseCard }
 
 // Remove trailing slash to match content path
 const normalizedPath = route.path.replace(/\/$/, '') || '/'

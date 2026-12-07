@@ -10,6 +10,36 @@ export const memosDocsDirectories = {
   en: `${memosDocsPrefix}/en`
 }
 
+const productUrl = /^https?:\/\/memos(?:-pre)?\.(?:openmem\.net|memtensor\.com)(?=[/?#]|$)/i
+
+export function memosProductOrigin(environment = 'prod') {
+  return environment === 'pre' || environment === 'dev' ? memosDocsOrigins.pre : memosDocsOrigins.prod
+}
+
+export function memosProductPath(path, locale) {
+  const prefix = locale === 'en' ? '/en' : ''
+  return prefix + path
+}
+
+/**
+ * Resolve old product homepage and pricing links for this build's environment.
+ * @param {string} href
+ * @param {string} locale
+ * @param {string} origin
+ */
+export function localizeMemosProductLink(href, locale, origin) {
+  if (!productUrl.test(href)) return href
+
+  const url = new URL(href)
+  const page = url.pathname.match(/^\/(?:(cn|en)(?=\/|$)\/?)?(pricing\/?)?$/)
+  if (!page) return href
+
+  const path = page[2] ? '/pricing/' : '/'
+  return origin + memosProductPath(path, page[1] || locale) + url.search + url.hash
+}
+
+const legacyDocsUrl = /^https?:\/\/(?:memos-)?docs\.openmem\.net(?=[/?#]|$)/i
+
 // Older articles still link to these names for sections now organized by product.
 const legacySectionLinks = new Map([
   ['/api', '/api_docs/start/overview'],
@@ -24,8 +54,9 @@ const legacySectionLinks = new Map([
  * @param {string} [locale]
  */
 export function memosDocPath(href, locale = 'en') {
-  if (href === legacyDocsOrigin || href.startsWith(legacyDocsOrigin + '/')) {
-    href = href.slice(legacyDocsOrigin.length) || '/'
+  if (legacyDocsUrl.test(href)) {
+    const url = new URL(href)
+    href = url.pathname + url.search + url.hash
     locale = 'en'
   }
   if (!href.startsWith('/') || href.startsWith('//')) return href
@@ -40,6 +71,21 @@ export function memosDocPath(href, locale = 'en') {
   const prefix = '/' + memosDocsDirectories[language === 'cn' ? 'cn' : 'en']
   const isFile = /\.(?:md|txt|json|xml|svg|png|jpe?g|webp|gif|pdf)$/i.test(path)
   return prefix + path + (isFile ? '' : '/') + suffix
+}
+
+/**
+ * Format Markdown link destinations the same way as HTML links.
+ * @param {string} text
+ * @param {string} locale
+ * @param {{ docsIntegrated: boolean, homeDomain: string, rootRelative?: boolean }} options
+ */
+export function localizeMemosMarkdownLinks(text, locale, { docsIntegrated, homeDomain, rootRelative = false }) {
+  return text.replace(/(\]\()([^\s)]+)(?=\s|\))/g, (_, start, href) => {
+    const path = docsIntegrated && (rootRelative || legacyDocsUrl.test(href))
+      ? memosDocPath(href, locale)
+      : href
+    return start + localizeMemosProductLink(path, locale, homeDomain)
+  })
 }
 
 /**

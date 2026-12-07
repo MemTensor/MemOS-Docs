@@ -7,15 +7,15 @@ const props = defineProps<{
   class?: string
 }>()
 const route = useRoute()
-const { legacyPath, localize } = useDocsPaths()
+const { docsIntegrated, legacyPath, localizeLink } = useDocsPaths()
 const href = computed(() => {
   const link = props.href
-  if (!link || /^(?:[a-z][a-z\d+.-]*:|[/?#])/i.test(link)) return link && localize(link)
+  if (!link || !docsIntegrated || /^(?:[a-z][a-z\d+.-]*:|[/?#])/i.test(link)) return link && localizeLink(link)
 
   // Existing relative links are authored against the document's filename.
   const base = 'https://docs.invalid' + legacyPath(route.path).replace(/\/$/, '')
   const url = new URL(link, base)
-  return localize(url.pathname.replace(/\.md$/, '') + url.search + url.hash)
+  return localizeLink(url.pathname.replace(/\.md$/, '') + url.search + url.hash)
 })
 </script>
 

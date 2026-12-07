@@ -1,4 +1,5 @@
 import { getHomePath } from '~/utils'
+import { localizeMemosProductLink } from '~~/shared/docs-routing.mjs'
 
 export function useHomeUrl(basePath: string = '/', locale: string = 'cn') {
   return getHomePath(basePath, locale)
@@ -41,8 +42,7 @@ export function useGithubUrl() {
   return $config.public.githubMemosUrl || 'https://github.com/MemTensor/MemOS'
 }
 
-export function useOpenMemUrl() {
-  const { $config } = useNuxtApp()
-
-  return $config.public.openMemUrl || 'https://openmem.net/'
+export function useOpenMemUrl(locale: string) {
+  const { homeDomain, openMemUrl } = useRuntimeConfig().public
+  return localizeMemosProductLink(openMemUrl || 'https://openmem.net/', locale, homeDomain)
 }

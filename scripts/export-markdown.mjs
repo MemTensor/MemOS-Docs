@@ -1,16 +1,13 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'fs'
 import { dirname, join, relative } from 'path'
 import { fileURLToPath } from 'url'
-import { integrated, publicDir } from './docs-output.mjs'
-import { memosDocPath, memosDocsDirectories } from '../shared/docs-routing.mjs'
+import { homeDomain, integrated, publicDir } from './docs-output.mjs'
+import { localizeMemosMarkdownLinks, memosDocPath, memosDocsDirectories } from '../shared/docs-routing.mjs'
 import { renderOpenApiMarkdown, renderOpenApiMdFromSource, stripNuxtComponents } from '../server/utils/llms-core.mjs'
 
 function markdownBody(text, locale) {
   const index = integrated ? memosDocPath('/llms.txt', locale) : '/llms.txt'
-  const body = integrated
-    ? text.replace(/(\]\()((?:https:\/\/memos-docs\.openmem\.net)?\/[^)\s]*)(?=\s|\))/g,
-      (_, start, href) => start + memosDocPath(href, locale))
-    : text
+  const body = localizeMemosMarkdownLinks(text, locale, { docsIntegrated: integrated, homeDomain, rootRelative: true })
   return `> For the complete documentation index, see [llms.txt](${index})\n\n${body}`
 }
 

@@ -9,8 +9,8 @@ const { toc } = useAppConfig()
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 
 const { t, locale } = useI18n()
-const { docsIntegrated, legacyPath } = useDocsPaths()
-const markdownComponents = docsIntegrated ? { a: DocsProseA, card: DocsProseCard } : undefined
+const { legacyPath } = useDocsPaths()
+const markdownComponents = { a: DocsProseA, card: DocsProseCard }
 
 const isDocumentTypeHeading = (link: ContentNavigationItem) => {
   return link.page === false && ['技术教程', '博客', 'Tutorials', 'Blog'].includes(link.title)

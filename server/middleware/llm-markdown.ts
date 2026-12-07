@@ -1,6 +1,7 @@
 import { defineEventHandler, getRequestURL, getHeader } from 'h3'
 import fs from 'node:fs'
 import path from 'node:path'
+import { localizeMemosMarkdownLinks } from '../../shared/docs-routing.mjs'
 import { renderOpenApiMdFromSource, stripNuxtComponents, generateLlmsTxt, generateLlmsFullTxt, generateSitemapXml } from '../utils/llms-core.mjs'
 
 const contentDir = path.resolve(process.cwd(), 'content')
@@ -54,6 +55,7 @@ export default defineEventHandler((event) => {
 
   const url = getRequestURL(event)
   const pathname = url.pathname
+  const { homeDomain } = useRuntimeConfig(event).public
 
   if (pathname.startsWith('/_') || (pathname.startsWith('/api/') && !pathname.startsWith('/api_docs'))) return
 
@@ -65,7 +67,7 @@ export default defineEventHandler((event) => {
     })
   }
   if (pathname === '/llms-full.txt' || pathname === '/cn/llms-full.txt') {
-    return new Response(generateLlmsFullTxt(locales), {
+    return new Response(generateLlmsFullTxt(locales, false, homeDomain), {
       headers: { 'Content-Type': 'text/plain; charset=utf-8' }
     })
   }
@@ -101,7 +103,8 @@ export default defineEventHandler((event) => {
   const body = generated || stripNuxtComponents(raw)
 
   const directive = '> For the complete documentation index, see [llms.txt](/llms.txt)\n\n'
-  const content = directive + body
+  const locale = slug.startsWith('cn/') ? 'cn' : 'en'
+  const content = directive + localizeMemosMarkdownLinks(body, locale, { docsIntegrated: false, homeDomain })
 
   return new Response(content, {
     headers: {

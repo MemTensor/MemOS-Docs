@@ -1,7 +1,7 @@
 import { cpSync, existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { legacyDocsOrigin, memosDocPath, memosDocsOrigins, memosDocsOutput, memosDocsDirectories } from '../shared/docs-routing.mjs'
-import { preview, publicDir } from './docs-output.mjs'
+import { memosDocPath, memosDocsOrigins, memosDocsOutput, memosDocsDirectories } from '../shared/docs-routing.mjs'
+import { homeDomain, preview, publicDir } from './docs-output.mjs'
 
 const docs = join(publicDir, memosDocsDirectories.cn)
 for (const asset of ['assets', 'icon.svg', '__nuxt_content']) {
@@ -10,8 +10,8 @@ for (const asset of ['assets', 'icon.svg', '__nuxt_content']) {
 }
 
 const skill = readFileSync(join(publicDir, 'skill.md'), 'utf8')
-  .replace(/https:\/\/memos-docs\.openmem\.net(\/[^\s)]*)?/g, (_, pathname) =>
-    memosDocsOrigins.prod + memosDocPath(legacyDocsOrigin + (pathname ?? '/')))
+  .replace(/https:\/\/memos-docs\.openmem\.net(?=[/?#\s)]|$)[^\s)]*/g, href =>
+    homeDomain + memosDocPath(href))
 writeFileSync(join(docs, 'skill.md'), skill, 'utf8')
 cpSync(join(docs, 'skill.md'), join(publicDir, memosDocsDirectories.en, 'skill.md'))
 

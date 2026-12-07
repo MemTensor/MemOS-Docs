@@ -1,3 +1,5 @@
+import { memosProductPath } from '~~/shared/docs-routing.mjs'
+
 export function saveCookie(name: string, value: string, mainDomain = 'openmem.net', days = 30) {
   const date = new Date()
   date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000)
@@ -15,12 +17,8 @@ export function getLangPath(path: string | null, locale: string) {
 }
 
 export function getHomePath(path: string, locale: string) {
-  const config = useRuntimeConfig()
-  const homeDomain = config.public.homeDomain || 'https://memos.openmem.net'
-  if (config.public.docsIntegrated) {
-    return `${homeDomain}${locale === 'en' ? '/en' : ''}${path}`
-  }
-  return locale === 'cn' ? `${homeDomain}/cn${path}` : `${homeDomain}${path}`
+  const { homeDomain } = useRuntimeConfig().public
+  return homeDomain + memosProductPath(path, locale)
 }
 
 /**

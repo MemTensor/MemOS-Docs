@@ -15,7 +15,6 @@ export default defineAppConfig({
   },
   header: {
     title: '',
-    to: 'https://memos.openmem.net',
     logo: {
       alt: '',
       light: '',

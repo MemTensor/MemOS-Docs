@@ -4,8 +4,8 @@ import UIProseCard from '@nuxt/ui-pro/runtime/components/prose/Card.vue'
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps<{ to?: string | object }>()
-const { localize } = useDocsPaths()
-const to = computed(() => typeof props.to === 'string' ? localize(props.to) : props.to)
+const { localizeLink } = useDocsPaths()
+const to = computed(() => typeof props.to === 'string' ? localizeLink(props.to) : props.to)
 </script>
 
 <template>

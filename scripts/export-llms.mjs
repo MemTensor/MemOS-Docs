@@ -2,7 +2,7 @@ import path from 'path'
 import { existsSync } from 'fs'
 import { writeStaticLlmsFiles, countNavEntries } from '../server/utils/llms-core.mjs'
 
-import { integrated, publicDir } from './docs-output.mjs'
+import { homeDomain, integrated, publicDir } from './docs-output.mjs'
 import { memosDocsDirectories } from '../shared/docs-routing.mjs'
 
 if (!existsSync(publicDir)) {
@@ -11,11 +11,11 @@ if (!existsSync(publicDir)) {
 }
 
 const files = integrated
-  ? writeStaticLlmsFiles(path.join(publicDir, memosDocsDirectories.en), ['en'], true)
-  : writeStaticLlmsFiles(publicDir)
+  ? writeStaticLlmsFiles(path.join(publicDir, memosDocsDirectories.en), ['en'], true, homeDomain)
+  : writeStaticLlmsFiles(publicDir, ['en', 'cn'], false, homeDomain)
 
 // The legacy root files cover both languages.
-writeStaticLlmsFiles(path.join(publicDir, integrated ? memosDocsDirectories.cn : 'cn'), ['cn'], integrated)
+writeStaticLlmsFiles(path.join(publicDir, integrated ? memosDocsDirectories.cn : 'cn'), ['cn'], integrated, homeDomain)
 
 console.log(`📋 Exported ${files.length} LLMs files: ${files.join(', ')} (plus Chinese versions)`)
 console.log(`   EN nav entries: ${countNavEntries('en')}`)

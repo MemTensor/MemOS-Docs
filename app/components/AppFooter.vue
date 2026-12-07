@@ -82,7 +82,7 @@ const columns = computed(() => [
       // },
       {
         label: t('footer.pricing'),
-        to: useHomeUrl('/pricing', locale.value),
+        to: useHomeUrl('/pricing/', locale.value),
         target: '_blank'
       }
     ]
@@ -98,7 +98,7 @@ const columns = computed(() => [
       ...(!isMobile.value
         ? [{
             label: t('footer.openmem'),
-            to: useOpenMemUrl(),
+            to: useOpenMemUrl(locale.value),
             target: '_blank'
           }]
         : []),

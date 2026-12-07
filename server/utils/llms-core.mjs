@@ -1,7 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import yaml from 'js-yaml'
-import { legacyDocsOrigin, memosDocPath, memosDocsDirectories } from '../../shared/docs-routing.mjs'
+import { legacyDocsOrigin, localizeMemosMarkdownLinks, memosDocPath, memosDocsDirectories, memosProductOrigin } from '../../shared/docs-routing.mjs'
 import { fileURLToPath } from 'url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -280,7 +280,7 @@ export function stripNuxtComponents(text) {
   return text.trim()
 }
 
-function renderLlmsFullForLocale(locale, integrated) {
+function renderLlmsFullForLocale(locale, integrated, homeDomain) {
   const { sections, dashboardApiSpec } = parseSettingsNav(locale, integrated)
   const entries = flattenEntries(sections)
   const pages = []
@@ -288,7 +288,8 @@ function renderLlmsFullForLocale(locale, integrated) {
   for (const entry of entries) {
     if (entry.kind === 'doc') {
       const cleaned = stripNuxtComponents(entry.body)
-      pages.push(`# ${entry.title} (${entry.url})\n\n${cleaned}`)
+      const body = localizeMemosMarkdownLinks(cleaned, locale, { docsIntegrated: integrated, homeDomain })
+      pages.push(`# ${entry.title} (${entry.url})\n\n${body}`)
     } else if (entry.kind === 'api-doc' && entry.operation) {
       const rendered = renderOpenApiMarkdown(entry.title, entry.method, entry.apiPath, entry.operation, dashboardApiSpec)
       pages.push(`${rendered.trim()}\n\nURL: ${entry.url}`)
@@ -307,8 +308,8 @@ function renderLlmsFullForLocale(locale, integrated) {
   return pages.join('\n\n---\n\n').trimEnd() + '\n'
 }
 
-export function generateLlmsFullTxt(locales = ['en', 'cn'], integrated = false) {
-  return locales.map(locale => renderLlmsFullForLocale(locale, integrated).trimEnd()).join('\n\n---\n\n') + '\n'
+export function generateLlmsFullTxt(locales = ['en', 'cn'], integrated = false, homeDomain = memosProductOrigin()) {
+  return locales.map(locale => renderLlmsFullForLocale(locale, integrated, homeDomain).trimEnd()).join('\n\n---\n\n') + '\n'
 }
 
 export function generateSitemapXml(siteUrl = legacyDocsOrigin, locales = ['en', 'cn'], integrated = false, hasPage = () => true) {
@@ -333,12 +334,12 @@ export function generateSitemapXml(siteUrl = legacyDocsOrigin, locales = ['en', 
     + entries.join('\n') + '\n</urlset>\n'
 }
 
-export function writeStaticLlmsFiles(outputDir, locales = ['en', 'cn'], integrated = false) {
+export function writeStaticLlmsFiles(outputDir, locales = ['en', 'cn'], integrated = false, homeDomain = memosProductOrigin()) {
   fs.mkdirSync(outputDir, { recursive: true })
   const UTF8_BOM = '\uFEFF'
   const files = {
     'llms.txt': generateLlmsTxt(locales, integrated),
-    'llms-full.txt': generateLlmsFullTxt(locales, integrated)
+    'llms-full.txt': generateLlmsFullTxt(locales, integrated, homeDomain)
   }
   for (const [name, content] of Object.entries(files)) {
     // BOM helps browsers detect UTF-8 when OSS serves text/plain without charset

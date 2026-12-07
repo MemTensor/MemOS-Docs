@@ -3,7 +3,7 @@ import yaml from '@rollup/plugin-yaml'
 import type { NuxtConfig } from '@nuxt/schema'
 import pkg from './package.json'
 import { getCnRoutes, getCnApiReferenceRoutes, getEnRoutes } from './scripts/extract-routes.mjs'
-import { legacyDocsOrigin, memosDocPath, memosDocsOrigins, memosDocsOutput, memosDocsPrefix } from './shared/docs-routing.mjs'
+import { legacyDocsOrigin, memosDocPath, memosDocsOrigins, memosDocsOutput, memosDocsPrefix, memosProductOrigin } from './shared/docs-routing.mjs'
 
 const cnRoutes = getCnRoutes()
 const cnApiRoutes = getCnApiReferenceRoutes()
@@ -70,7 +70,7 @@ const config: NuxtConfig = {
       ...envConfig,
       docsIntegrated,
       docsCanonicalOrigin,
-      ...(docsIntegrated ? { homeDomain: preview ? memosDocsOrigins.pre : memosDocsOrigins.prod } : {}),
+      homeDomain: memosProductOrigin(env),
       version: pkg.version,
       apiBase: 'https://apigw.memtensor.cn'
     }
