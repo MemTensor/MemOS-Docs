@@ -35,7 +35,7 @@ const socialData: SocialLink[] = [
 ]
 
 const { t, locale } = useI18n()
-const localePath = useLocalePath()
+const { localize: localePath } = useDocsPaths()
 const isMobile = ref(Boolean(checkIsMobile()))
 const columns = computed(() => [
   {

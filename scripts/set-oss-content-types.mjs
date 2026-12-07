@@ -2,13 +2,14 @@ import { execFileSync, spawnSync } from 'child_process'
 import { existsSync, readFileSync } from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { integrated, publicDir } from './docs-output.mjs'
+import { memosDocsPrefixes } from '../shared/docs-routing.mjs'
 import { collectContentTypeManifest, llmsTxtFiles, writeContentTypeManifest, TEXT_PLAIN_UTF8 } from './oss-content-types.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.join(__dirname, '..')
-const publicDir = path.join(repoRoot, '.output', 'public')
 const sourcePublicDir = path.join(repoRoot, 'public')
-const manifestPath = path.join(repoRoot, '.output', 'oss-content-types.json')
+const manifestPath = path.join(publicDir, '..', 'oss-content-types.json')
 
 function resolveOssutil() {
   const candidates = [
@@ -35,6 +36,7 @@ function buildObjectUrl(bucket, prefix, objectPath) {
 function setObjectMeta(ossutil, bucket, prefix, objectPath, contentType, dryRun) {
   const objectUrl = buildObjectUrl(bucket, prefix, objectPath)
   const args = ['set-meta', objectUrl, `Content-Type:${contentType}`, '-f']
+  if (integrated) args.push('--update')
 
   if (dryRun) {
     console.log(`[dry-run] ${ossutil} ${args.join(' ')}`)
@@ -63,10 +65,13 @@ function main() {
   const prefix = process.env.OSS_PREFIX || ''
   const llmsOnly = ['1', 'true', 'yes'].includes(String(process.env.LLMS_ONLY || '0').toLowerCase())
 
-  const objects = writeContentTypeManifest(publicDir, manifestPath)
+  const manifest = writeContentTypeManifest(publicDir, manifestPath)
+  const objects = integrated
+    ? manifest.filter(({ path: name }) => memosDocsPrefixes.some(prefix => name.startsWith(prefix + '/')))
+    : manifest
 
   // Include files from source public/ that Nuxt generate may skip (dot-directories like .well-known/)
-  if (existsSync(sourcePublicDir)) {
+  if (!integrated && existsSync(sourcePublicDir)) {
     for (const obj of collectContentTypeManifest(sourcePublicDir)) {
       if (!objects.find(o => o.path === obj.path)) {
         objects.push(obj)
@@ -74,7 +79,8 @@ function main() {
     }
   }
 
-  const llmsObjects = llmsTxtFiles().map(name => ({ path: name, contentType: TEXT_PLAIN_UTF8 }))
+  const llmsObjects = (integrated ? memosDocsPrefixes : [''])
+    .flatMap(prefix => llmsTxtFiles().map(name => ({ path: path.posix.join(prefix, name), contentType: TEXT_PLAIN_UTF8 })))
   const targets = llmsOnly ? llmsObjects : objects
 
   console.log(`📝 Wrote manifest: ${manifestPath}`)
@@ -87,7 +93,7 @@ function main() {
     return
   }
 
-  const ossutil = resolveOssutil()
+  const ossutil = dryRun ? process.env.OSSUTIL_BIN || 'ossutil' : resolveOssutil()
   if (!ossutil) {
     console.error('❌ ossutil not found. Install Aliyun ossutil or set OSSUTIL_BIN.')
     console.error('   Manual fix for llms files:')

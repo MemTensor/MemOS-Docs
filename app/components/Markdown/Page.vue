@@ -1,15 +1,18 @@
 <script setup lang="ts">
+import DocsProseA from '~/components/DocsProseA.vue'
+import DocsProseCard from '~/components/DocsProseCard.vue'
 import type { ContentNavigationItem } from '@nuxt/content'
 
 const route = useRoute()
 const { toc } = useAppConfig()
 const navigation = inject<ContentNavigationItem[]>('navigation', [])
 const { locale } = useI18n()
-const config = useRuntimeConfig()
+const { docsIntegrated, legacyPath } = useDocsPaths()
+const markdownComponents = docsIntegrated ? { a: DocsProseA, card: DocsProseCard } : undefined
 
 // Remove trailing slash to match content path
 const normalizedPath = route.path.replace(/\/$/, '') || '/'
-const docsPath = locale.value === 'cn' ? normalizedPath : `/en${normalizedPath}`
+const docsPath = locale.value === 'cn' ? legacyPath(normalizedPath) : `/en${legacyPath(normalizedPath)}`
 const { data: page } = await useAsyncData(docsPath, () => {
   return queryCollection('docs').path(docsPath).first()
 })
@@ -23,7 +26,7 @@ if (!page.value) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 }
 
-const surround = await useSurroundWithDesc(normalizedPath, navigation.value || [], locale.value, config.public.env)
+const surround = await useSurroundWithDesc(normalizedPath, navigation.value || [], locale.value, legacyPath)
 
 const description = computed(() => {
   const frontmatterDesc = Object.keys(page.value || {}).includes('desc') ? page.value?.desc : undefined
@@ -71,6 +74,7 @@ const description = computed(() => {
       <!-- Document content -->
       <UPageBody>
         <ContentRenderer
+          :components="markdownComponents"
           v-if="page"
           :value="page"
         />

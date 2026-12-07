@@ -2,6 +2,7 @@
 import type { Collections } from '@nuxt/content'
 
 const route = useRoute()
+const { docsIntegrated, localize } = useDocsPaths()
 const collectionName = inject<keyof Collections>('collectionName')
 const { paths, getCurrentRouteIndex } = useOpenApi(collectionName)
 
@@ -14,7 +15,7 @@ const surround = computed(() => {
   if (prevRoute) {
     result.push({
       title: prevRoute.summary,
-      path: prevRoute.routePath,
+      path: docsIntegrated ? localize(prevRoute.routePath) : prevRoute.routePath,
       description: prevRoute.description
     })
   } else {
@@ -23,7 +24,7 @@ const surround = computed(() => {
   if (nextRoute) {
     result.push({
       title: nextRoute.summary,
-      path: nextRoute.routePath,
+      path: docsIntegrated ? localize(nextRoute.routePath) : nextRoute.routePath,
       description: nextRoute.description
     })
   }

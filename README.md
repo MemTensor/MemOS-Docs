@@ -88,3 +88,40 @@ Navigation structure is defined in `content/[lang]/settings.yml`.
 3. Commit your changes
 4. Push to the branch
 5. Create a Pull Request
+
+## Publishing docs on the MemOS site
+
+The existing `pnpm run publish` command builds the original documentation host in
+`.output/public`. Keep its current deployment task and URLs. The MemOS build
+uses the same sources and generates an independent artifact.
+
+| Environment | Build | Chinese | English |
+| --- | --- | --- | --- |
+| Preview | `pnpm run generate:memos:pre` | `https://memos-pre.memtensor.com/docs/` | `https://memos-pre.memtensor.com/en/docs/` |
+| Production | `pnpm run generate:memos` | `https://memos.memtensor.com/docs/` | `https://memos.memtensor.com/en/docs/` |
+
+Add a build task using the appropriate command, then pass `.output-memos` to
+the new deployment task. Set `MEMOS_DOCS_OSS_BUCKET_PRE` or
+`MEMOS_DOCS_OSS_BUCKET_PROD` to the corresponding **product site** bucket name.
+The deployment runner uses its existing OSS credentials and ossutil 2.x.
+
+```sh
+pnpm run deploy:memos pre --dry-run
+pnpm run deploy:memos pre
+# After preview acceptance, run with the production artifact and bucket:
+pnpm run deploy:memos prod
+```
+
+The deployment task syncs only `docs/` and `en/docs/` and applies MIME types
+after upload. Configure the Landing deployment to preserve both prefixes during
+cleanup. The OSS website must serve each subdirectory's `index.html`, including
+for direct visits to deep links. Keep the two environments on their respective
+buckets.
+
+Before enabling the new links in Landing, check both language home pages, a
+deep link with query and fragment, language switching, search, an API page, and
+Markdown/text responses. Preview HTML carries `noindex` and has no sitemap.
+Apply `X-Robots-Tag: noindex` for preview files such as Markdown if the preview
+domain's edge configuration supports it. Add production sitemap declarations
+for `/docs/sitemap.xml` and `/en/docs/sitemap.xml` to Landing's root
+`robots.txt`. The old document host continues to publish its existing URLs.

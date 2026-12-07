@@ -1,6 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import yaml from 'js-yaml'
+import { legacyDocsOrigin, memosDocPath } from '../../shared/docs-routing.mjs'
 import { fileURLToPath } from 'url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -137,9 +138,9 @@ function walkNavItems(items, localePrefix, contentRoot, dashboardApiSpec, restAp
   return { entries, groups }
 }
 
-export function parseSettingsNav(locale) {
+export function parseSettingsNav(locale, integrated = false) {
   const isCn = locale === 'cn'
-  const localePrefix = isCn ? '/cn' : ''
+  const localePrefix = integrated ? isCn ? '/docs' : '/en/docs' : isCn ? '/cn' : ''
   const settingsPath = path.join(repoRoot, 'content', locale, 'settings.yml')
   const contentRoot = path.join(repoRoot, 'content', locale)
   const dashboardApiSpec = loadJson(path.join(contentRoot, 'api_docs', 'api.json'))
@@ -213,9 +214,14 @@ function loadHeader() {
 
 // --- Public API ---
 
-export function generateLlmsTxt(locales = ['en', 'cn']) {
-  const header = loadHeader()
-  const body = locales.map(locale => renderSections(parseSettingsNav(locale).sections)).join('\n')
+export function generateLlmsTxt(locales = ['en', 'cn'], integrated = false) {
+  const language = locales[0]
+  const header = integrated
+    ? loadHeader()
+      .replace('- **Locale**: links use their actual language paths. Chinese pages start with `/cn/`; some pages are available in only one language. Chinese documentation index: [/cn/llms.txt](/cn/llms.txt).', '- **Locale**: Chinese pages begin at [/docs/](/docs/) and English pages at [/en/docs/](/en/docs/). Some pages are available in only one language.')
+      .replaceAll('/llms-full.txt', memosDocPath('/llms-full.txt', language))
+    : loadHeader()
+  const body = locales.map(locale => renderSections(parseSettingsNav(locale, integrated).sections)).join('\n')
   return `${header.trimEnd()}\n\n${body.trimEnd()}\n`
 }
 
@@ -274,8 +280,8 @@ export function stripNuxtComponents(text) {
   return text.trim()
 }
 
-function renderLlmsFullForLocale(locale) {
-  const { sections, dashboardApiSpec } = parseSettingsNav(locale)
+function renderLlmsFullForLocale(locale, integrated) {
+  const { sections, dashboardApiSpec } = parseSettingsNav(locale, integrated)
   const entries = flattenEntries(sections)
   const pages = []
 
@@ -301,21 +307,23 @@ function renderLlmsFullForLocale(locale) {
   return pages.join('\n\n---\n\n').trimEnd() + '\n'
 }
 
-export function generateLlmsFullTxt(locales = ['en', 'cn']) {
-  return locales.map(locale => renderLlmsFullForLocale(locale).trimEnd()).join('\n\n---\n\n') + '\n'
+export function generateLlmsFullTxt(locales = ['en', 'cn'], integrated = false) {
+  return locales.map(locale => renderLlmsFullForLocale(locale, integrated).trimEnd()).join('\n\n---\n\n') + '\n'
 }
 
-export function generateSitemapXml(siteUrl = 'https://memos-docs.openmem.net') {
-  const routes = new Set(['/', '/cn', '/changelog', '/cn/changelog'])
-  for (const locale of ['en', 'cn']) {
-    for (const entry of flattenEntries(parseSettingsNav(locale).sections)) {
+export function generateSitemapXml(siteUrl = legacyDocsOrigin, locales = ['en', 'cn'], integrated = false, hasPage = () => true) {
+  const routes = new Set(integrated
+    ? locales.flatMap(locale => ['/', '/changelog'].map(route => memosDocPath(route, locale)))
+    : ['/', '/cn', '/changelog', '/cn/changelog'])
+  for (const locale of locales) {
+    for (const entry of flattenEntries(parseSettingsNav(locale, integrated).sections)) {
       routes.add(entry.url)
     }
   }
 
   const escapeXml = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;')
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
-  const entries = [...routes].map(route => {
+  const entries = [...routes].filter(route => hasPage(route)).map(route => {
     const url = new URL(`${route.replace(/\/$/, '')}/`, siteUrl).href
     return `  <url><loc>${escapeXml(url)}</loc></url>`
   })
@@ -325,12 +333,12 @@ export function generateSitemapXml(siteUrl = 'https://memos-docs.openmem.net') {
     + entries.join('\n') + '\n</urlset>\n'
 }
 
-export function writeStaticLlmsFiles(outputDir, locales = ['en', 'cn']) {
+export function writeStaticLlmsFiles(outputDir, locales = ['en', 'cn'], integrated = false) {
   fs.mkdirSync(outputDir, { recursive: true })
   const UTF8_BOM = '\uFEFF'
   const files = {
-    'llms.txt': generateLlmsTxt(locales),
-    'llms-full.txt': generateLlmsFullTxt(locales)
+    'llms.txt': generateLlmsTxt(locales, integrated),
+    'llms-full.txt': generateLlmsFullTxt(locales, integrated)
   }
   for (const [name, content] of Object.entries(files)) {
     // BOM helps browsers detect UTF-8 when OSS serves text/plain without charset

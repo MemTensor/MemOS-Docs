@@ -4,7 +4,7 @@ import { getBlogLandingPath, getHomePath } from '~/utils'
 
 const { t, locale } = useI18n()
 const { header } = useAppConfig()
-const localePath = useLocalePath()
+const { localize: localePath } = useDocsPaths()
 const homePath = computed(() => {
   return getHomePath('/', locale.value)
 })

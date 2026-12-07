@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
 
-const localePath = useLocalePath()
+const { localize: localePath } = useDocsPaths()
 const props = defineProps<{
   error: NuxtError
 }>()

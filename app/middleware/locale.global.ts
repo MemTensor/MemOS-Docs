@@ -1,6 +1,6 @@
 export default defineNuxtRouteMiddleware((to, from) => {
   // Skip on server-side
-  if (import.meta.server) {
+  if (import.meta.server || useRuntimeConfig().public.docsIntegrated) {
     return
   }
 

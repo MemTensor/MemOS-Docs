@@ -1,29 +1,41 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'fs'
 import { dirname, join, relative } from 'path'
 import { fileURLToPath } from 'url'
+import { integrated, publicDir } from './docs-output.mjs'
+import { memosDocPath } from '../shared/docs-routing.mjs'
 import { renderOpenApiMarkdown, renderOpenApiMdFromSource, stripNuxtComponents } from '../server/utils/llms-core.mjs'
 
-const MD_DIRECTIVE = '> For the complete documentation index, see [llms.txt](/llms.txt)\n\n'
+function markdownBody(text, locale) {
+  const index = integrated ? memosDocPath('/llms.txt', locale) : '/llms.txt'
+  const body = integrated
+    ? text.replace(/(\]\()((?:https:\/\/memos-docs\.openmem\.net)?\/[^)\s]*)(?=\s|\))/g,
+      (_, start, href) => start + memosDocPath(href, locale))
+    : text
+  return `> For the complete documentation index, see [llms.txt](${index})\n\n${body}`
+}
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
 const repoRoot = join(__dirname, '..')
-const publicDir = join(repoRoot, '.output', 'public')
+const cnDir = join(publicDir, integrated ? 'docs' : 'cn')
+const enDir = integrated ? join(publicDir, 'en/docs') : publicDir
 
 const locales = [
   {
     sourceDir: join(repoRoot, 'content', 'cn'),
-    outputDir: join(publicDir, 'cn'),
+    locale: 'cn',
+    outputDir: cnDir,
     dashboardApiSpecPath: join(repoRoot, 'content', 'cn', 'api_docs', 'api.json')
   },
   {
     sourceDir: join(repoRoot, 'content', 'en'),
-    outputDir: publicDir,
+    locale: 'en',
+    outputDir: enDir,
     dashboardApiSpecPath: join(repoRoot, 'content', 'en', 'api_docs', 'api.json')
   }
 ]
 
-function copyMarkdownFiles(sourceDir, outputDir, dashboardApiSpec, currentDir = sourceDir) {
+function copyMarkdownFiles(sourceDir, outputDir, dashboardApiSpec, locale, currentDir = sourceDir) {
   let count = 0
   let apiGenerated = 0
 
@@ -32,7 +44,7 @@ function copyMarkdownFiles(sourceDir, outputDir, dashboardApiSpec, currentDir = 
     const stats = statSync(sourcePath)
 
     if (stats.isDirectory()) {
-      const nested = copyMarkdownFiles(sourceDir, outputDir, dashboardApiSpec, sourcePath)
+      const nested = copyMarkdownFiles(sourceDir, outputDir, dashboardApiSpec, locale, sourcePath)
       count += nested.count
       apiGenerated += nested.apiGenerated
       continue
@@ -46,10 +58,10 @@ function copyMarkdownFiles(sourceDir, outputDir, dashboardApiSpec, currentDir = 
     const raw = readFileSync(sourcePath, 'utf8')
     const generated = renderOpenApiMdFromSource(raw, dashboardApiSpec)
     if (generated) {
-      writeFileSync(outputPath, MD_DIRECTIVE + generated, 'utf8')
+      writeFileSync(outputPath, markdownBody(generated, locale), 'utf8')
       apiGenerated += 1
     } else {
-      writeFileSync(outputPath, MD_DIRECTIVE + stripNuxtComponents(raw), 'utf8')
+      writeFileSync(outputPath, markdownBody(stripNuxtComponents(raw), locale), 'utf8')
     }
     count += 1
   }
@@ -63,7 +75,7 @@ if (!existsSync(publicDir)) {
 }
 
 // Generate .md for /api-reference/* pages (Product API from content/api.json)
-function exportApiReferenceMarkdown() {
+function exportApiReferenceMarkdown(outputDir, locale) {
   const specPath = join(repoRoot, 'content', 'api.json')
   if (!existsSync(specPath)) return 0
   const spec = JSON.parse(readFileSync(specPath, 'utf8'))
@@ -75,36 +87,40 @@ function exportApiReferenceMarkdown() {
       if (!['get', 'post', 'put', 'delete', 'patch'].includes(method)) continue
       if (!operation.summary) continue
       const slug = operation.summary.split(' ').map(p => p.toLowerCase()).join('-')
-      const outputPath = join(publicDir, 'api-reference', slug + '.md')
+      const outputPath = join(outputDir, 'api-reference', slug + '.md')
       mkdirSync(dirname(outputPath), { recursive: true })
       const md = renderOpenApiMarkdown(operation.summary, method, apiPath, operation, spec)
-      writeFileSync(outputPath, MD_DIRECTIVE + md, 'utf8')
+      writeFileSync(outputPath, markdownBody(md, locale), 'utf8')
       count++
     }
   }
   return count
 }
 
-const apiRefCount = exportApiReferenceMarkdown()
+const apiRefCount = exportApiReferenceMarkdown(enDir, 'en')
+  + (integrated ? exportApiReferenceMarkdown(cnDir, 'cn') : 0)
 
 let total = 0
 let apiGenerated = 0
-for (const { sourceDir, outputDir, dashboardApiSpecPath } of locales) {
+for (const { sourceDir, outputDir, dashboardApiSpecPath, locale } of locales) {
   if (!existsSync(sourceDir)) continue
   const dashboardApiSpec = existsSync(dashboardApiSpecPath)
     ? JSON.parse(readFileSync(dashboardApiSpecPath, 'utf8'))
     : null
-  const result = copyMarkdownFiles(sourceDir, outputDir, dashboardApiSpec)
+  const result = copyMarkdownFiles(sourceDir, outputDir, dashboardApiSpec, locale)
   total += result.count
   apiGenerated += result.apiGenerated
 }
 
 // Copy api.json spec files so they're accessible at their documented URLs
 const specFiles = [
-  { src: join(repoRoot, 'content', 'cn', 'api_docs', 'api.json'), dest: join(publicDir, 'cn', 'api_docs', 'api.json') },
-  { src: join(repoRoot, 'content', 'en', 'api_docs', 'api.json'), dest: join(publicDir, 'api_docs', 'api.json') },
-  { src: join(repoRoot, 'content', 'api.json'), dest: join(publicDir, 'api.json') }
+  { src: join(repoRoot, 'content', 'cn', 'api_docs', 'api.json'), dest: join(cnDir, 'api_docs', 'api.json') },
+  { src: join(repoRoot, 'content', 'en', 'api_docs', 'api.json'), dest: join(enDir, 'api_docs', 'api.json') },
+  { src: join(repoRoot, 'content', 'api.json'), dest: join(enDir, 'api.json') }
 ]
+if (integrated) {
+  specFiles.push({ src: join(repoRoot, 'content', 'api.json'), dest: join(cnDir, 'api.json') })
+}
 let specsCopied = 0
 for (const { src, dest } of specFiles) {
   if (existsSync(src)) {
@@ -114,4 +130,4 @@ for (const { src, dest } of specFiles) {
   }
 }
 
-console.log(`📄 Exported ${total} Markdown files to .output/public (${apiGenerated} OpenAPI pages expanded, ${apiRefCount} API Reference pages generated, ${specsCopied} spec files copied)`)
+console.log(`📄 Exported ${total} Markdown files to ${publicDir} (${apiGenerated} OpenAPI pages expanded, ${apiRefCount} API Reference pages generated, ${specsCopied} spec files copied)`)

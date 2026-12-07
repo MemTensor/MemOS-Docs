@@ -12,7 +12,7 @@ interface HomeRouteItem {
 }
 
 const { t, rt, tm, locale } = useI18n()
-const localePath = useLocalePath()
+const { localize: localePath } = useDocsPaths()
 const localeItems = computed(() => tm('homepage.items') as ItemProps[])
 
 useHead({ title: () => t('homepage.title') })

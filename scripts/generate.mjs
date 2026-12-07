@@ -1,7 +1,8 @@
 import { execSync } from 'child_process'
-import { existsSync } from 'fs'
+import { existsSync, rmSync } from 'fs'
 import { fileURLToPath } from 'url'
 import { dirname, join } from 'path'
+import { memosDocsOutput } from '../shared/docs-routing.mjs'
 
 // Get the current file's directory
 const __filename = fileURLToPath(import.meta.url)
@@ -23,6 +24,11 @@ const parseArgs = (args) => {
 const args = parseArgs(process.argv.slice(2))
 const env = args.env || process.env.npm_config_env || 'prod'
 const locale = args.locale || process.env.npm_config_locale || 'en'
+const target = args.target || 'legacy'
+
+if (!['legacy', 'memos'].includes(target) || (target === 'memos' && !['pre', 'prod'].includes(env))) {
+  throw new Error(`Unsupported documentation build: ${target}/${env}`)
+}
 
 console.log(`🚀 Starting build process... Environment: ${env}, Locale: ${locale}`)
 
@@ -35,6 +41,9 @@ if (existsSync(configPath)) {
   console.log(`⚠️ Warning: Environment config file config.${env}.ts not found, using default config`)
 }
 
+// Invalidate any previous artifact before starting a MemOS build.
+if (target === 'memos') rmSync(join(__dirname, '..', memosDocsOutput, 'release.json'), { force: true })
+
 // Build documentation
 console.log('🏗️ Starting documentation build...')
 try {
@@ -43,6 +52,7 @@ try {
   const buildEnv = {
     ...process.env,
     NUXT_ENV_CONFIG: env,
+    NUXT_DOCS_TARGET: target,
     NUXT_PUBLIC_LOCALE: locale,
     NODE_OPTIONS: `--max-old-space-size=${nodeHeapMb}`
   }
@@ -56,24 +66,31 @@ try {
 
   execSync('node scripts/export-markdown.mjs', {
     stdio: 'inherit',
-    env: { ...process.env }
+    env: buildEnv
   })
 
   execSync('node scripts/export-llms.mjs', {
     stdio: 'inherit',
-    env: { ...process.env }
+    env: buildEnv
   })
 
   execSync('node scripts/export-sitemap.mjs', {
     stdio: 'inherit',
-    env: { ...process.env }
+    env: buildEnv
   })
 
-  if (process.env.OSS_BUCKET) {
+  if (target === 'memos') {
+    execSync('node scripts/prepare-memos-docs.mjs', {
+      stdio: 'inherit',
+      env: buildEnv
+    })
+  }
+
+  if (target === 'legacy' && process.env.OSS_BUCKET) {
     console.log('🔧 Applying OSS Content-Type metadata...')
     execSync('node scripts/set-oss-content-types.mjs', {
       stdio: 'inherit',
-      env: { ...process.env }
+      env: buildEnv
     })
   }
 

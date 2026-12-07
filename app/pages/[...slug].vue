@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import DocsProseA from '~/components/DocsProseA.vue'
+import DocsProseCard from '~/components/DocsProseCard.vue'
 import type { ContentNavigationItem } from '@nuxt/content'
 import type { FlatPathProps } from '~/utils/openapi'
 
@@ -7,7 +9,8 @@ const { toc } = useAppConfig()
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 
 const { t, locale } = useI18n()
-const config = useRuntimeConfig()
+const { docsIntegrated, legacyPath } = useDocsPaths()
+const markdownComponents = docsIntegrated ? { a: DocsProseA, card: DocsProseCard } : undefined
 
 const isDocumentTypeHeading = (link: ContentNavigationItem) => {
   return link.page === false && ['技术教程', '博客', 'Tutorials', 'Blog'].includes(link.title)
@@ -20,7 +23,7 @@ const getDocumentTypeHeadingIcon = (link: ContentNavigationItem) => {
 // Remove trailing slash to match content path. Keep it reactive because this
 // catch-all page is reused during client-side navigation.
 const normalizedPath = computed(() => route.path.replace(/\/$/, '') || '/')
-const docsPath = computed(() => locale.value === 'cn' ? normalizedPath.value : `/en${normalizedPath.value}`)
+const docsPath = computed(() => locale.value === 'cn' ? legacyPath(normalizedPath.value) : `/en${legacyPath(normalizedPath.value)}`)
 
 const { data: page } = await useAsyncData(
   () => `docs-page-${locale.value}-${normalizedPath.value}`,
@@ -54,7 +57,7 @@ if (!page.value) {
 
 const { data: surround } = await useAsyncData(
   () => `surround-${locale.value}-${normalizedPath.value}`,
-  () => useSurroundWithDesc(normalizedPath.value, navigation?.value || [], locale.value, config.public.env),
+  () => useSurroundWithDesc(normalizedPath.value, navigation?.value || [], locale.value, legacyPath),
   { watch: [locale, navigation, normalizedPath] }
 )
 
@@ -207,6 +210,7 @@ useHead({
             #markdown
           >
             <ContentRenderer
+              :components="markdownComponents"
               class="wrap-break-word"
               :value="page"
             />
@@ -361,6 +365,7 @@ useHead({
       <!-- Document content -->
       <UPageBody class="doc-page-body max-w-[768px] mx-auto">
         <ContentRenderer
+          :components="markdownComponents"
           v-if="page"
           :value="page"
         />

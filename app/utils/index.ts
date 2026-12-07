@@ -16,7 +16,10 @@ export function getLangPath(path: string | null, locale: string) {
 
 export function getHomePath(path: string, locale: string) {
   const config = useRuntimeConfig()
-  const homeDomain = config.public.homeDomain
+  const homeDomain = config.public.homeDomain || 'https://memos.openmem.net'
+  if (config.public.docsIntegrated) {
+    return `${homeDomain}${locale === 'en' ? '/en' : ''}${path}`
+  }
   return locale === 'cn' ? `${homeDomain}/cn${path}` : `${homeDomain}${path}`
 }
 

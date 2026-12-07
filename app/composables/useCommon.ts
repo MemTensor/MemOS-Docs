@@ -1,9 +1,7 @@
-export function useHomeUrl(basePath: string = '/', locale: string = 'cn') {
-  const { $config } = useNuxtApp()
-  const baseUrl = $config.public.homeDomain || 'https://memos.openmem.net'
-  const prefix = locale === 'cn' ? '/cn' : ''
+import { getHomePath } from '~/utils'
 
-  return `${baseUrl}${prefix}${basePath}`
+export function useHomeUrl(basePath: string = '/', locale: string = 'cn') {
+  return getHomePath(basePath, locale)
 }
 
 export function useDashboardUrl(basePath: string = '/', locale: string = 'cn') {

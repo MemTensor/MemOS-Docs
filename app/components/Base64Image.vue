@@ -16,12 +16,13 @@ const props = withDefaults(defineProps<Props>(), {
   class: 'w-full max-w-4xl mx-auto rounded-lg shadow-lg'
 })
 
+const { docsIntegrated, localize } = useDocsPaths()
 const base64Src = ref('')
 const imageClass = computed(() => props.class)
 
 const convertToBase64 = async () => {
   try {
-    const response = await fetch(props.src)
+    const response = await fetch(docsIntegrated ? localize(props.src) : props.src)
     if (!response.ok) {
       throw new Error(`Failed to fetch image: ${response.status}`)
     }

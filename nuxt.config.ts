@@ -1,7 +1,8 @@
 import yaml from '@rollup/plugin-yaml'
 import type { NuxtConfig } from '@nuxt/schema'
 import pkg from './package.json'
-import { getCnRoutes, getCnApiReferenceRoutes } from './scripts/extract-routes.mjs'
+import { getCnRoutes, getCnApiReferenceRoutes, getEnRoutes } from './scripts/extract-routes.mjs'
+import { legacyDocsOrigin, memosDocPath, memosDocsOrigins, memosDocsOutput } from './shared/docs-routing.mjs'
 
 const cnRoutes = getCnRoutes()
 const cnApiRoutes = getCnApiReferenceRoutes()
@@ -15,12 +16,29 @@ const envConfig = await import(`./envConfig/config.${env}.ts`).then(m => m.defau
   }
 })
 
+const docsIntegrated = process.env.NUXT_DOCS_TARGET === 'memos'
+const docsCanonicalOrigin = docsIntegrated ? memosDocsOrigins.prod : legacyDocsOrigin
+const preview = docsIntegrated && env === 'pre'
+const legacyRoutes = ['/', '/cn', ...cnRoutes, ...cnApiRoutes]
+const prerenderRoutes = docsIntegrated
+  ? [...legacyRoutes, ...getEnRoutes(), '/changelog', '/cn/changelog'].map(path => memosDocPath(path))
+  : legacyRoutes
+
 const config: NuxtConfig = {
+  hooks: docsIntegrated ? {
+    'pages:extend'(pages) {
+      for (const page of pages) {
+        page.path = page.path === '/' ? '/docs' : `/docs${page.path}`
+      }
+    }
+  } : {},
   app: {
+    ...(docsIntegrated ? { buildAssetsDir: '/docs/_nuxt/' } : {}),
     head: {
+      ...(preview ? { meta: [{ name: 'robots', content: 'noindex' }] } : {}),
       script: [
         { src: 'https://cdn.memtensor.com.cn/file/js-cookie-3.0.5.min.js', type: 'text/javascript', defer: true },
-        { src: 'https://cdn.memtensor.com.cn/file/locale.1.1.2.min.js', type: 'text/javascript', defer: true },
+        ...(docsIntegrated ? [] : [{ src: 'https://cdn.memtensor.com.cn/file/locale.1.1.2.min.js', type: 'text/javascript', defer: true }]),
         {
           innerHTML: `(function(){try{var d=document,l=location,n='memos_attr',R='openmem.net';if(d.cookie.match(new RegExp('(?:^|;\\\\s*)'+n+'=([^;]*)')))return;var q=new URLSearchParams(l.search),s=q.get('utm_source')||'',m=q.get('utm_medium')||'',c=q.get('utm_campaign')||'',rh='';try{rh=d.referrer?new URL(d.referrer).hostname:''}catch(e){}var int=!rh||rh===l.hostname||rh===R||rh.endsWith('.'+R);if(!s){if(!int){s=rh;m=m||'referral'}else{s='(direct)';m=m||'(none)'}}var v=JSON.stringify({source:s,medium:m||'(not set)',campaign:c,referrer:(d.referrer||'').slice(0,300),landing_page:(l.origin+l.pathname).slice(0,300),ts:Date.now()});var dm=l.hostname.endsWith(R)?';domain=.'+R:'';d.cookie=n+'='+encodeURIComponent(v)+';path=/;max-age=7776000'+dm+';SameSite=Lax'}catch(e){}})();`,
           type: 'text/javascript'
@@ -44,6 +62,9 @@ const config: NuxtConfig = {
   runtimeConfig: {
     public: {
       ...envConfig,
+      docsIntegrated,
+      docsCanonicalOrigin,
+      ...(docsIntegrated ? { homeDomain: preview ? memosDocsOrigins.pre : memosDocsOrigins.prod } : {}),
       version: pkg.version,
       apiBase: 'https://apigw.memtensor.cn'
     }
@@ -62,7 +83,8 @@ const config: NuxtConfig = {
         name: 'English'
       }
     ],
-    defaultLocale: 'en',
+    defaultLocale: docsIntegrated ? 'cn' : 'en',
+    ...(docsIntegrated ? { trailingSlash: true } : {}),
     // locale prefix added for every locale except default
     strategy: 'prefix_except_default',
     vueI18n: './i18n.config.ts',
@@ -82,7 +104,19 @@ const config: NuxtConfig = {
 
   vite: {
     plugins: [
-      yaml()
+      yaml(),
+      ...(docsIntegrated ? [{
+        name: 'memos-docs-content-dump-path',
+        enforce: 'pre' as const,
+        transform(code: string, id: string) {
+          if (!id.endsWith('/@nuxt/content/dist/runtime/internal/api.js')) return
+          // Nuxt Content requests its static search database from the domain root by default.
+          return {
+            code: code.replace('await $fetch(url, fetchOptions)', 'await $fetch(import.meta.dev ? url : "/docs" + url, fetchOptions)'),
+            map: null
+          }
+        }
+      }] : [])
     ],
     optimizeDeps: {
       include: ['debug']
@@ -127,13 +161,12 @@ const config: NuxtConfig = {
   compatibilityDate: '2024-07-11',
 
   nitro: {
+    ...(docsIntegrated ? { output: { dir: memosDocsOutput } } : {}),
     prerender: {
-      routes: [
-        '/',
-        '/cn',
-        ...cnRoutes,
-        ...cnApiRoutes
-      ],
+      routes: prerenderRoutes,
+      ...(docsIntegrated ? {
+        ignore: [route => !/^\/(?:en\/)?docs(?:\/|$)/.test(route) && !route.startsWith('/__nuxt_content/')]
+      } : {}),
       crawlLinks: true
     }
   },

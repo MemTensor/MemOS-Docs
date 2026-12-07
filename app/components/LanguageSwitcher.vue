@@ -1,5 +1,7 @@
 <script setup lang="ts">
 const { locale, setLocale } = useI18n()
+const route = useRoute()
+const { docsIntegrated, legacyPath, localize } = useDocsPaths()
 
 // 获取要切换到的语言代码
 const targetLocale = computed(() => {
@@ -8,8 +10,17 @@ const targetLocale = computed(() => {
 
 // 切换语言
 function switchLanguage() {
+  if (docsIntegrated) {
+    const docPath = legacyPath(route.path).replace(/^\/cn(?=\/|$)/, '') || '/'
+    return navigateTo({
+      path: localize(docPath, targetLocale.value),
+      query: route.query,
+      hash: route.hash
+    })
+  }
+
   window.setLocaleCookie(targetLocale.value)
-  setLocale(targetLocale.value as 'cn' | 'en')
+  return setLocale(targetLocale.value)
 }
 </script>
 
