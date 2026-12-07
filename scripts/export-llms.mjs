@@ -3,6 +3,7 @@ import { existsSync } from 'fs'
 import { writeStaticLlmsFiles, countNavEntries } from '../server/utils/llms-core.mjs'
 
 import { integrated, publicDir } from './docs-output.mjs'
+import { memosDocsDirectories } from '../shared/docs-routing.mjs'
 
 if (!existsSync(publicDir)) {
   console.error('❌ LLMs export failed: .output/public does not exist. Run nuxt generate first.')
@@ -10,11 +11,11 @@ if (!existsSync(publicDir)) {
 }
 
 const files = integrated
-  ? writeStaticLlmsFiles(path.join(publicDir, 'en/docs'), ['en'], true)
+  ? writeStaticLlmsFiles(path.join(publicDir, memosDocsDirectories.en), ['en'], true)
   : writeStaticLlmsFiles(publicDir)
 
-// The root files cover both languages; /cn/ contains Chinese documentation only.
-writeStaticLlmsFiles(path.join(publicDir, integrated ? 'docs' : 'cn'), ['cn'], integrated)
+// The legacy root files cover both languages.
+writeStaticLlmsFiles(path.join(publicDir, integrated ? memosDocsDirectories.cn : 'cn'), ['cn'], integrated)
 
 console.log(`📋 Exported ${files.length} LLMs files: ${files.join(', ')} (plus Chinese versions)`)
 console.log(`   EN nav entries: ${countNavEntries('en')}`)

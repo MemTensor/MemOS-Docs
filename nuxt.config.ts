@@ -3,7 +3,7 @@ import yaml from '@rollup/plugin-yaml'
 import type { NuxtConfig } from '@nuxt/schema'
 import pkg from './package.json'
 import { getCnRoutes, getCnApiReferenceRoutes, getEnRoutes } from './scripts/extract-routes.mjs'
-import { legacyDocsOrigin, memosDocPath, memosDocsOrigins, memosDocsOutput } from './shared/docs-routing.mjs'
+import { legacyDocsOrigin, memosDocPath, memosDocsOrigins, memosDocsOutput, memosDocsPrefix } from './shared/docs-routing.mjs'
 
 const cnRoutes = getCnRoutes()
 const cnApiRoutes = getCnApiReferenceRoutes()
@@ -26,13 +26,6 @@ const prerenderRoutes = docsIntegrated
   : legacyRoutes
 
 const config: NuxtConfig = {
-  hooks: docsIntegrated ? {
-    'pages:extend'(pages) {
-      for (const page of pages) {
-        page.path = page.path === '/' ? '/docs' : `/docs${page.path}`
-      }
-    }
-  } : {},
   app: {
     ...(docsIntegrated ? { buildAssetsDir: '/docs/_nuxt/' } : {}),
     head: {
@@ -57,7 +50,19 @@ const config: NuxtConfig = {
     '@nuxt/image',
     '@nuxt/ui-pro',
     '@nuxt/content',
-    '@nuxtjs/i18n'
+    '@nuxtjs/i18n',
+    function mountMemosDocs(_options, nuxt) {
+      if (!docsIntegrated) return
+
+      // i18n registers its pages hook in modules:done.
+      nuxt.hook('modules:done', () => {
+        nuxt.hook('pages:resolved', (pages) => {
+          for (const page of pages) {
+            page.path = `/${memosDocsPrefix}${page.path}`
+          }
+        })
+      })
+    }
   ],
 
   runtimeConfig: {
@@ -168,7 +173,7 @@ const config: NuxtConfig = {
     prerender: {
       routes: prerenderRoutes,
       ...(docsIntegrated ? {
-        ignore: [route => !/^\/(?:en\/)?docs(?:\/|$)/.test(route) && !route.startsWith('/__nuxt_content/')]
+        ignore: [route => !/^\/docs(?:\/|$)/.test(route) && !route.startsWith('/__nuxt_content/')]
       } : {}),
       crawlLinks: true
     }

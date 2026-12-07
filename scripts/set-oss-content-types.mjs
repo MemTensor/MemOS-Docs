@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { integrated, publicDir } from './docs-output.mjs'
-import { memosDocsPrefixes } from '../shared/docs-routing.mjs'
+import { memosDocsDirectories, memosDocsPrefix } from '../shared/docs-routing.mjs'
 import { collectContentTypeManifest, llmsTxtFiles, writeContentTypeManifest, TEXT_PLAIN_UTF8 } from './oss-content-types.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -67,7 +67,7 @@ function main() {
 
   const manifest = writeContentTypeManifest(publicDir, manifestPath)
   const objects = integrated
-    ? manifest.filter(({ path: name }) => memosDocsPrefixes.some(prefix => name.startsWith(prefix + '/')))
+    ? manifest.filter(({ path: name }) => name.startsWith(memosDocsPrefix + '/'))
     : manifest
 
   // Include files from source public/ that Nuxt generate may skip (dot-directories like .well-known/)
@@ -79,7 +79,7 @@ function main() {
     }
   }
 
-  const llmsObjects = (integrated ? memosDocsPrefixes : [''])
+  const llmsObjects = (integrated ? Object.values(memosDocsDirectories) : [''])
     .flatMap(prefix => llmsTxtFiles().map(name => ({ path: path.posix.join(prefix, name), contentType: TEXT_PLAIN_UTF8 })))
   const targets = llmsOnly ? llmsObjects : objects
 

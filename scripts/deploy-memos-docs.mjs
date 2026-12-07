@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { memosDocsOutput, memosDocsPrefixes } from '../shared/docs-routing.mjs'
+import { memosDocsDirectories, memosDocsOutput, memosDocsPrefix } from '../shared/docs-routing.mjs'
 
 const environment = process.argv[2]
 if (!['prod', 'pre'].includes(environment)) {
@@ -19,17 +19,15 @@ if (release.environment !== environment) {
 }
 
 const publicDir = join(memosDocsOutput, 'public')
-for (const prefix of memosDocsPrefixes) {
+for (const prefix of Object.values(memosDocsDirectories)) {
   if (!existsSync(join(publicDir, prefix, 'index.html'))) throw new Error(`Missing /${prefix}/index.html`)
 }
 
-for (const prefix of memosDocsPrefixes) {
-  const args = ['sync', join(publicDir, prefix) + '/', `oss://${bucket}/${prefix}/`]
-  if (dryRun) {
-    console.log(args.join(' '))
-  } else {
-    execFileSync(process.env.OSSUTIL_BIN || 'ossutil', args, { stdio: 'inherit' })
-  }
+const args = ['sync', join(publicDir, memosDocsPrefix) + '/', `oss://${bucket}/${memosDocsPrefix}/`]
+if (dryRun) {
+  console.log(args.join(' '))
+} else {
+  execFileSync(process.env.OSSUTIL_BIN || 'ossutil', args, { stdio: 'inherit' })
 }
 
 execFileSync(process.execPath, ['scripts/set-oss-content-types.mjs'], {

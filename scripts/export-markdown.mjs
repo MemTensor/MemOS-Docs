@@ -2,7 +2,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSyn
 import { dirname, join, relative } from 'path'
 import { fileURLToPath } from 'url'
 import { integrated, publicDir } from './docs-output.mjs'
-import { memosDocPath } from '../shared/docs-routing.mjs'
+import { memosDocPath, memosDocsDirectories } from '../shared/docs-routing.mjs'
 import { renderOpenApiMarkdown, renderOpenApiMdFromSource, stripNuxtComponents } from '../server/utils/llms-core.mjs'
 
 function markdownBody(text, locale) {
@@ -17,8 +17,8 @@ function markdownBody(text, locale) {
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
 const repoRoot = join(__dirname, '..')
-const cnDir = join(publicDir, integrated ? 'docs' : 'cn')
-const enDir = integrated ? join(publicDir, 'en/docs') : publicDir
+const cnDir = join(publicDir, integrated ? memosDocsDirectories.cn : 'cn')
+const enDir = integrated ? join(publicDir, memosDocsDirectories.en) : publicDir
 
 const locales = [
   {

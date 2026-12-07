@@ -4,7 +4,11 @@ export const memosDocsOrigins = {
   pre: 'https://memos-pre.memtensor.com'
 }
 export const memosDocsOutput = '.output-memos'
-export const memosDocsPrefixes = ['docs', 'en/docs']
+export const memosDocsPrefix = 'docs'
+export const memosDocsDirectories = {
+  cn: memosDocsPrefix,
+  en: `${memosDocsPrefix}/en`
+}
 
 // Older articles still link to these names for sections now organized by product.
 const legacySectionLinks = new Map([
@@ -27,13 +31,13 @@ export function memosDocPath(href, locale = 'en') {
   if (!href.startsWith('/') || href.startsWith('//')) return href
 
   const [, pathname = '', suffix = ''] = href.match(/^([^?#]*)(.*)$/) ?? []
-  if (/^\/(?:en\/)?docs(?:\/|$)/.test(pathname)) return href
+  if (/^\/docs(?:\/|$)/.test(pathname)) return href
   if (/^\/(assets\/|icon\.svg$)/.test(pathname)) return '/docs' + href
 
   const language = pathname.match(/^\/(cn|en)(?=\/|$)/)?.[1] ?? locale
   const originalPath = pathname.replace(/^\/(cn|en)(?=\/|$)/, '').replace(/\/$/, '')
   const path = legacySectionLinks.get(originalPath) ?? originalPath
-  const prefix = language === 'cn' ? '/docs' : '/en/docs'
+  const prefix = '/' + memosDocsDirectories[language === 'cn' ? 'cn' : 'en']
   const isFile = /\.(?:md|txt|json|xml|svg|png|jpe?g|webp|gif|pdf)$/i.test(path)
   return prefix + path + (isFile ? '' : '/') + suffix
 }
@@ -43,5 +47,5 @@ export function memosDocPath(href, locale = 'en') {
  * @param {string} pathname
  */
 export function legacyDocPath(pathname) {
-  return pathname.replace(/^\/en\/docs(?=\/|$)/, '').replace(/^\/docs(?=\/|$)/, '/cn') || '/'
+  return pathname.replace(/^\/docs(?:\/(en))?(?=\/|$)/, (_, english) => english ? '' : '/cn') || '/'
 }

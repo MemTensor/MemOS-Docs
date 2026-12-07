@@ -1,7 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import yaml from 'js-yaml'
-import { legacyDocsOrigin, memosDocPath } from '../../shared/docs-routing.mjs'
+import { legacyDocsOrigin, memosDocPath, memosDocsDirectories } from '../../shared/docs-routing.mjs'
 import { fileURLToPath } from 'url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -140,7 +140,7 @@ function walkNavItems(items, localePrefix, contentRoot, dashboardApiSpec, restAp
 
 export function parseSettingsNav(locale, integrated = false) {
   const isCn = locale === 'cn'
-  const localePrefix = integrated ? isCn ? '/docs' : '/en/docs' : isCn ? '/cn' : ''
+  const localePrefix = integrated ? '/' + memosDocsDirectories[locale] : isCn ? '/cn' : ''
   const settingsPath = path.join(repoRoot, 'content', locale, 'settings.yml')
   const contentRoot = path.join(repoRoot, 'content', locale)
   const dashboardApiSpec = loadJson(path.join(contentRoot, 'api_docs', 'api.json'))
@@ -218,7 +218,7 @@ export function generateLlmsTxt(locales = ['en', 'cn'], integrated = false) {
   const language = locales[0]
   const header = integrated
     ? loadHeader()
-      .replace('- **Locale**: links use their actual language paths. Chinese pages start with `/cn/`; some pages are available in only one language. Chinese documentation index: [/cn/llms.txt](/cn/llms.txt).', '- **Locale**: Chinese pages begin at [/docs/](/docs/) and English pages at [/en/docs/](/en/docs/). Some pages are available in only one language.')
+      .replace('- **Locale**: links use their actual language paths. Chinese pages start with `/cn/`; some pages are available in only one language. Chinese documentation index: [/cn/llms.txt](/cn/llms.txt).', '- **Locale**: Chinese pages begin at [/docs/](/docs/) and English pages at [/docs/en/](/docs/en/). Some pages are available in only one language.')
       .replaceAll('/llms-full.txt', memosDocPath('/llms-full.txt', language))
     : loadHeader()
   const body = locales.map(locale => renderSections(parseSettingsNav(locale, integrated).sections)).join('\n')
