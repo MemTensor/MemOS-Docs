@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import yaml from '@rollup/plugin-yaml'
 import type { NuxtConfig } from '@nuxt/schema'
 import pkg from './package.json'
@@ -161,6 +162,8 @@ const config: NuxtConfig = {
   compatibilityDate: '2024-07-11',
 
   nitro: {
+    // Keep the shared routing code inside the portable Nitro prerender bundle.
+    externals: { inline: [fileURLToPath(new URL('./shared/docs-routing.mjs', import.meta.url))] },
     ...(docsIntegrated ? { output: { dir: memosDocsOutput } } : {}),
     prerender: {
       routes: prerenderRoutes,
