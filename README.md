@@ -124,7 +124,9 @@ buckets.
 Before enabling the new links in Landing, check both language home pages, a
 deep link with query and fragment, language switching, search, an API page, and
 Markdown/text responses. Preview HTML carries `noindex` and has no sitemap.
-Apply `X-Robots-Tag: noindex` for preview files such as Markdown if the preview
-domain's edge configuration supports it. Add production sitemap declarations
-for `/docs/sitemap.xml` and `/docs/en/sitemap.xml` to Landing's root
-`robots.txt`. The old document host continues to publish its existing URLs.
+Set the preview domain's CDN or gateway response header to
+`X-Robots-Tag: noindex` and verify it on actual TXT and Markdown responses.
+Landing's production root `robots.txt` declares `/docs/sitemap.xml` and
+`/docs/en/sitemap.xml`. Both sitemaps include reciprocal language links for
+pages with a published counterpart. The old document host continues to publish
+its existing URLs.
