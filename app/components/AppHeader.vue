@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ContentNavigationItem } from '@nuxt/content'
-import { getBlogLandingPath, getHomePath } from '~/utils'
+import { getHomePath } from '~/utils'
 
 const { t, locale } = useI18n()
 const { header } = useAppConfig()
@@ -17,6 +17,7 @@ interface HeaderMenu {
   to: string
   /** Tab 高亮匹配的路径前缀，缺省时按 to 的首段路径匹配 */
   match?: string[]
+  exclude?: string[]
 }
 
 const localizedMenus = computed(() => {
@@ -34,12 +35,8 @@ const localizedMenus = computed(() => {
     {
       label: t('header.menus.tutorials'),
       to: '/usecase/knowledge_qa_assistant',
-      match: ['/usecase']
-    },
-    {
-      label: t('header.menus.blog'),
-      to: getBlogLandingPath(locale.value),
-      match: ['/usecase/blog']
+      match: ['/usecase'],
+      exclude: ['/usecase/blog']
     },
     { label: t('header.menus.changelog'), to: '/changelog' }
   ]

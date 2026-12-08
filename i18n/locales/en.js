@@ -13,7 +13,6 @@ export default {
       agentFramework: 'Agent Framework Support',
       apiDocs: 'API Documentation',
       tutorials: 'Tutorials',
-      blog: 'Blog',
       changelog: 'Changelog'
     },
     community: {
@@ -79,10 +78,6 @@ export default {
       {
         title: 'Open Source',
         description: 'Self-hosted open-source memory—deploy privately, stay in control, customize and extend freely.'
-      },
-      {
-        title: 'Blog',
-        description: 'Notes and practice on long-term memory for Agents, from architecture and governance to engineering detail.'
       },
       {
         title: 'Agent Framework Support',

@@ -7,6 +7,7 @@ const props = defineProps<{
     to: string
     /** 一个 Tab 对应多个路径前缀时使用，例如合并后的 Agent框架支持 */
     match?: string[]
+    exclude?: string[]
   }>
 }>()
 const emit = defineEmits<{
@@ -18,7 +19,7 @@ const localeRoute = useLocaleRoute()
 const switchLocalePath = useSwitchLocalePath()
 const normalizedPath = computed(() => switchLocalePath(defaultLocale))
 
-const active = ref<string>('0')
+const active = ref('')
 const wrapRef = ref<HTMLElement | null>(null)
 const canShow = ref(false)
 const isMeasuring = ref(true)
@@ -74,7 +75,11 @@ function recaptureAndMeasure() {
 const debouncedMeasure = useDebounceFn(measureFit, 100)
 
 /** 返回该菜单项在 currentPath 上命中的最长前缀，未命中则返回空字符串 */
-function matchedPrefix(item: { to: string, match?: string[] }, currentPath: string) {
+function matchedPrefix(item: { to: string, match?: string[], exclude?: string[] }, currentPath: string) {
+  if (item.exclude?.some(prefix => currentPath === prefix || currentPath.startsWith(`${prefix}/`))) {
+    return ''
+  }
+
   if (item.match?.length) {
     const hit = item.match
       .filter(prefix => currentPath.startsWith(prefix))
@@ -103,8 +108,7 @@ watch([() => props.items, normalizedPath], ([list, path]) => {
     return
   }
 
-  // 一个 Tab 可能对应多个路径前缀（例如 /usecase 与 /usecase/blog），
-  // 取命中前缀最长的那一个，避免父级前缀抢占子级页面。
+  // Prefer the most specific matching tab when path prefixes overlap.
   let idx = -1
   let matchedLength = 0
 
@@ -116,7 +120,7 @@ watch([() => props.items, normalizedPath], ([list, path]) => {
     }
   })
 
-  if (idx !== -1) active.value = String(idx)
+  active.value = idx === -1 ? '' : String(idx)
 }, { immediate: true })
 
 watch(() => props.items, () => nextTick(() => recaptureAndMeasure()), { deep: true })
@@ -162,7 +166,7 @@ function onChange(index: string | number) {
       @update:model-value="onChange"
     >
       <template #default="{ item, index }">
-        <span :class="index === Number(active) ? 'text-indigo-600 dark:text-primary font-semibold' : ''">
+        <span :class="String(index) === active ? 'text-indigo-600 dark:text-primary font-semibold' : ''">
           {{ item.label }}
         </span>
       </template>

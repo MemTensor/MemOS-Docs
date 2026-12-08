@@ -163,7 +163,6 @@ nav:
       - "(ri:error-warning-line) Error Codes": api_docs/help/error_codes.md
 
   - "(ri:school-line) Tutorials":
-    - "(ri:book-2-line) Build a Shared Knowledge Base for AI Apps": usecase/shared_knowledge_base.md
     - "(ri:book-2-line) Integrating MemOS Knowledge Bases into Memmy": usecase/memmy_knowledge_base.md
     - "(ri:customer-service-2-line) Knowledge Q&A Assistant": usecase/knowledge_qa_assistant.md
     - "(ri:customer-service-2-line) Customer Service Agent with Long-Term Memory": usecase/customer_service_assistant.md
@@ -172,7 +171,6 @@ nav:
     - "(ri:heart-line) Life Assistant": usecase/home_assistant.md
     # - "(ri:customer-service-2-line) WeCom Customer Service": usecase/wecom_customer_service.md
     # - "(ri:chrome-line) Browser Extension": usecase/frameworks/browser_extension.md
-    - "(ri:brain-line) Claude MCP": usecase/frameworks/claude_mcp.md
     - "(ri:device-line) Edge–Cloud Collaboration: Long-Term Memory for Smart Devices": usecase/edge_cloud_terminal_memory.md
 
   - "(ri:article-line) Blog":

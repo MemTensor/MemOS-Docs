@@ -20,16 +20,6 @@ export function getHomePath(path: string, locale: string) {
   return locale === 'cn' ? `${homeDomain}/cn${path}` : `${homeDomain}${path}`
 }
 
-/**
- * 博客 Tab 的落地页：各语言下最新发布的一篇。
- * 新增博客后需要同步更新这里的路径。
- */
-export function getBlogLandingPath(locale: string) {
-  return locale === 'cn'
-    ? '/usecase/blog/reliable_cross_session_ai_memory'
-    : '/usecase/blog/monitoring_context_drift_and_silent_memory_failures'
-}
-
 export function copyText(text: string) {
   navigator.clipboard.writeText(text)
 }

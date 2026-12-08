@@ -163,7 +163,6 @@ nav:
       - "(ri:error-warning-line) 错误码": api_docs/help/error_codes.md
 
   - "(ri:school-line) 技术教程":
-    - "(ri:book-2-line) 用 MemOS 为 AI 应用构建共享知识库": usecase/shared_knowledge_base.md
     - "(ri:book-2-line) 在 Memmy 中集成 MemOS 知识库": usecase/memmy_knowledge_base.md
     - "(ri:customer-service-2-line) 让知识库成为懂你的专属顾问": usecase/knowledge_qa_assistant.md
     - "(ri:customer-service-2-line) 构建拥有长期记忆的智能客服": usecase/customer_service_assistant.md
@@ -172,7 +171,6 @@ nav:
     - "(ri:heart-line) 更贴心的家庭生活助手": usecase/home_assistant.md
     # - "(ri:customer-service-2-line) 企微客服": usecase/wecom_customer_service.md
     # - "(ri:chrome-line) 浏览器插件": usecase/frameworks/browser_extension.md
-    - "(ri:brain-line) Claude MCP": usecase/frameworks/claude_mcp.md
     - "(ri:device-line) 端云协同：为智能终端构建长期记忆": usecase/edge_cloud_terminal_memory.md
 
   - "(ri:article-line) 博客":
