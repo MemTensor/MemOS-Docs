@@ -1,8 +1,9 @@
 import { fileURLToPath } from 'node:url'
 import yaml from '@rollup/plugin-yaml'
 import type { NuxtConfig } from '@nuxt/schema'
+import { addTemplate } from 'nuxt/kit'
 import pkg from './package.json'
-import { getCnRoutes, getCnApiReferenceRoutes, getEnRoutes } from './scripts/extract-routes.mjs'
+import { getCnRoutes, getCnApiReferenceRoutes, getEnRoutes, getMemosDocPages } from './scripts/extract-routes.mjs'
 import { legacyDocsOrigin, localizeMemosDashboardLinks, memosDashboardOrigin, memosDocPath, memosDocsOrigins, memosDocsOutput, memosDocsPrefix, memosProductOrigin } from './shared/docs-routing.mjs'
 
 const cnRoutes = getCnRoutes()
@@ -53,6 +54,14 @@ const config: NuxtConfig = {
     '@nuxt/content',
     '@nuxtjs/i18n',
     function mountMemosDocs(_options, nuxt) {
+      addTemplate({
+        filename: 'memos-doc-pages.mjs',
+        getContents: () => {
+          const pages = docsIntegrated ? [...getMemosDocPages()] : []
+          return 'export const memosDocPages = new Set(' + JSON.stringify(pages) + ')'
+        },
+        write: true
+      })
       if (!docsIntegrated) return
 
       // i18n registers its pages hook in modules:done.

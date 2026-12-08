@@ -88,7 +88,7 @@ MemOS 的开源架构采用 [Components + Handlers](https://memos-docs.openmem.n
 
 当 Agent 持续参与多个任务和会话，记忆就需要与模型、工具和执行环境一起被设计和维护。通过 MemOS，我们将记忆的读写、更新和删除提供为可调用的系统能力，使跨会话积累的信息能够被持续管理，并在后续任务中按需使用。
 
-了解更多：[MemOS 官方网站](https://memos.memtensor.net/)｜[MemOS 文档](https://memos-docs.openmem.net/)｜[MemOS GitHub](https://github.com/MemTensor/MemOS)
+了解更多：[MemOS 官方网站](https://memos.memtensor.com/)｜[MemOS 文档](https://memos-docs.openmem.net/)｜[MemOS GitHub](https://github.com/MemTensor/MemOS)
 
 ## 关于记忆张量MemTensor
 

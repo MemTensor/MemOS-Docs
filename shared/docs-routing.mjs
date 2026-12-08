@@ -14,7 +14,7 @@ export const memosDocsDirectories = {
   en: `${memosDocsPrefix}/en`
 }
 
-const productUrl = /^https?:\/\/memos(?:-pre)?\.(?:openmem\.net|memtensor\.com)(?=[/?#]|$)/i
+const productUrl = /^https?:\/\/memos(?:-pre)?\.(?:openmem\.net|memtensor\.(?:com|net))(?=[/?#]|$)/i
 
 export function memosProductOrigin(environment = 'prod') {
   return environment === 'pre' || environment === 'dev' ? memosDocsOrigins.pre : memosDocsOrigins.prod
@@ -63,6 +63,8 @@ export function localizeProductLink(href, locale, memosOrigin) {
 }
 
 const legacyDocsUrl = /^https?:\/\/(?:memos-)?docs\.openmem\.net(?=[/?#]|$)/i
+const publishedDocsPath = /^\/docs(?:\/|$)/
+const docsFilePath = /\.(?:md|txt|json|xml|svg|png|jpe?g|webp|gif|pdf)$/i
 
 // Older articles still link to these names for sections now organized by product.
 const legacySectionLinks = new Map([
@@ -86,30 +88,109 @@ export function memosDocPath(href, locale = 'en') {
   if (!href.startsWith('/') || href.startsWith('//')) return href
 
   const [, pathname = '', suffix = ''] = href.match(/^([^?#]*)(.*)$/) ?? []
-  if (/^\/docs(?:\/|$)/.test(pathname)) return href
+  if (publishedDocsPath.test(pathname)) {
+    return (docsFilePath.test(pathname) || pathname.endsWith('/') ? pathname : pathname + '/') + suffix
+  }
   if (/^\/(assets\/|icon\.svg$)/.test(pathname)) return '/docs' + href
 
   const language = pathname.match(/^\/(cn|en)(?=\/|$)/)?.[1] ?? locale
   const originalPath = pathname.replace(/^\/(cn|en)(?=\/|$)/, '').replace(/\/$/, '')
   const path = legacySectionLinks.get(originalPath) ?? originalPath
   const prefix = '/' + memosDocsDirectories[language === 'cn' ? 'cn' : 'en']
-  const isFile = /\.(?:md|txt|json|xml|svg|png|jpe?g|webp|gif|pdf)$/i.test(path)
-  return prefix + path + (isFile ? '' : '/') + suffix
+  return prefix + path + (docsFilePath.test(path) ? '' : '/') + suffix
+}
+
+/**
+ * Resolve a document's content link in the source page's language when that page exists.
+ * @param {string} href
+ * @param {string} locale
+ * @param {Set<string>} docPages
+ */
+export function memosContentDocPath(href, locale, docPages) {
+  if (productUrl.test(href)) {
+    const url = new URL(href)
+    if (publishedDocsPath.test(url.pathname)) href = url.pathname + url.search + url.hash
+  }
+
+  const link = memosDocPath(href, locale)
+  const [, pathname = '', suffix = ''] = link.match(/^([^?#]*)(.*)$/) ?? []
+  if (!publishedDocsPath.test(pathname) || docsFilePath.test(pathname)) return link
+
+  const route = legacyDocPath(pathname).replace(/^\/cn(?=\/|$)/, '') || '/'
+  const preferred = memosDocPath(route, locale)
+  if (docPages.has(preferred)) return preferred + suffix
+  if (docPages.has(pathname)) return link
+
+  const alternate = memosDocPath(route, locale === 'en' ? 'cn' : 'en')
+  return docPages.has(alternate) ? alternate + suffix : link
+}
+
+/**
+ * Localize anchor destinations in HTML descriptions while preserving their markup.
+ * @param {string} html
+ * @param {(href: string) => string} localizeLink
+ */
+export function localizeMemosHtmlLinks(html, localizeLink) {
+  return html.replace(
+    /(<a(?=\s)(?:[^"'<>]|"[^"]*"|'[^']*')*?\s+href\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+))/gi,
+    (_, attribute, doubleQuoted, singleQuoted, unquoted) => {
+      if (doubleQuoted !== undefined) return attribute + '"' + localizeLink(doubleQuoted) + '"'
+      if (singleQuoted !== undefined) return attribute + '\'' + localizeLink(singleQuoted) + '\''
+      return attribute + localizeLink(unquoted)
+    }
+  )
 }
 
 /**
  * Format Markdown link destinations the same way as HTML links.
  * @param {string} text
  * @param {string} locale
- * @param {{ docsIntegrated: boolean, homeDomain: string, rootRelative?: boolean }} options
+ * @param {{ docsIntegrated: boolean, homeDomain: string, rootRelative?: boolean, docPages?: Set<string> }} options
  */
-export function localizeMemosMarkdownLinks(text, locale, { docsIntegrated, homeDomain, rootRelative = false }) {
+export function localizeMemosMarkdownLinks(text, locale, { docsIntegrated, homeDomain, rootRelative = false, docPages }) {
   return text.replace(/(\]\()([^\s)]+)(?=\s|\))/g, (_, start, href) => {
-    const path = docsIntegrated && (rootRelative || legacyDocsUrl.test(href))
-      ? memosDocPath(href, locale)
-      : href
+    let path = href
+    if (docsIntegrated && (rootRelative || legacyDocsUrl.test(href))) {
+      path = docPages ? memosContentDocPath(href, locale, docPages) : memosDocPath(href, locale)
+    }
     return start + localizeProductLink(path, locale, homeDomain)
   })
+}
+
+/**
+ * Localize Markdown and HTML links in generated documentation outside fenced examples.
+ * @param {string} text
+ * @param {string} locale
+ * @param {{ homeDomain: string, docPages?: Set<string> }} options
+ */
+export function localizeMemosExportLinks(text, locale, { homeDomain, docPages }) {
+  const rewrite = (prose) => {
+    const markdown = localizeMemosMarkdownLinks(prose, locale, {
+      docsIntegrated: true, homeDomain, rootRelative: true, docPages
+    })
+    return localizeMemosHtmlLinks(markdown, (href) => {
+      const path = docPages ? memosContentDocPath(href, locale, docPages) : memosDocPath(href, locale)
+      return localizeProductLink(path, locale, homeDomain)
+    })
+  }
+
+  let result = ''
+  let start = 0
+  let fence = ''
+  for (const match of text.matchAll(/^[ \t]*(?:>[ \t]*)*(`{3,}|~{3,})([^\r\n]*)/gm)) {
+    const [, marker, info] = match
+    if (!fence) {
+      result += rewrite(text.slice(start, match.index))
+      start = match.index
+      fence = marker
+    } else if (marker[0] === fence[0] && marker.length >= fence.length && !info.trim()) {
+      const end = match.index + match[0].length
+      result += text.slice(start, end)
+      start = end
+      fence = ''
+    }
+  }
+  return result + (fence ? text.slice(start) : rewrite(text.slice(start)))
 }
 
 /**

@@ -1,6 +1,7 @@
 import fs from 'fs'
 import yaml from 'js-yaml'
 import path from 'path'
+import { memosDocPath } from '../shared/docs-routing.mjs'
 
 function extractRoutesFromNav(nav, prefix = '', routes = new Set()) {
   for (const item of nav) {
@@ -101,4 +102,15 @@ export function getEnDashboardApiRoutes() {
  */
 export function getCnApiReferenceRoutes() {
   return extractOpenApiRoutes('content/api.json', '/cn/api-reference', 'openapi')
+}
+
+export function getMemosDocPages() {
+  const sharedPages = ['/', '/changelog', ...getCnApiReferenceRoutes().map(route => route.slice(3))]
+  const pages = ['cn', 'en'].flatMap((locale) => {
+    const contentPages = fs.readdirSync('content/' + locale, { recursive: true })
+      .filter(file => file.endsWith('.md'))
+      .map(file => '/' + file.split(path.sep).join('/').replace(/\.md$/, '').replace(/\/index$/, ''))
+    return [...sharedPages, ...contentPages].map(route => memosDocPath(route, locale))
+  })
+  return new Set(pages)
 }

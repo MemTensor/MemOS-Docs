@@ -88,7 +88,7 @@ Validation needs multiple interactions: can a new session find retained informat
 
 As agents participate in more tasks and sessions, memory needs to be designed and maintained alongside models, tools, and execution environments. MemOS makes reading, writing, updating, and deleting memories callable capabilities, allowing information accumulated across sessions to be maintained and used in later tasks as needed.
 
-Learn more: [MemOS website](https://memos.memtensor.net/) | [Documentation](https://memos-docs.openmem.net/) | [GitHub](https://github.com/MemTensor/MemOS)
+Learn more: [MemOS website](https://memos.memtensor.com/en/) | [Documentation](https://memos-docs.openmem.net/) | [GitHub](https://github.com/MemTensor/MemOS)
 
 ## About MemTensor
 

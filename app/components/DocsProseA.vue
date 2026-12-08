@@ -7,6 +7,7 @@ const props = defineProps<{
   class?: string
 }>()
 const route = useRoute()
+const router = useRouter()
 const { docsIntegrated, legacyPath, localizeLink } = useDocsPaths()
 const href = computed(() => {
   const link = props.href
@@ -17,10 +18,23 @@ const href = computed(() => {
   const url = new URL(link, base)
   return localizeLink(url.pathname.replace(/\.md$/, '') + url.search + url.hash)
 })
+
+const to = computed(() => {
+  const link = href.value
+  if (!docsIntegrated || !props.target || props.target === '_self' || !link?.startsWith('/docs/')) return
+
+  // ProseA forwards this route object to ULink, preserving the slash in new tabs.
+  const { path, query, hash } = router.resolve(link)
+  return { path, query, hash }
+})
 </script>
 
 <template>
-  <UIProseA v-bind="props" :href="href">
+  <UIProseA
+    v-bind="props"
+    :href="href"
+    :to="to"
+  >
     <slot />
   </UIProseA>
 </template>

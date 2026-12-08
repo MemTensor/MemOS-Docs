@@ -1,20 +1,24 @@
-import { legacyDocPath, localizeProductLink, memosDocPath } from '~~/shared/docs-routing.mjs'
+import { memosDocPages } from '#build/memos-doc-pages.mjs'
+import { legacyDocPath, localizeMemosHtmlLinks, localizeProductLink, memosContentDocPath, memosDocPath } from '~~/shared/docs-routing.mjs'
 
 export function useDocsPaths() {
   const { docsIntegrated, homeDomain } = useRuntimeConfig().public
   const { locale } = useI18n()
   const localePath = useLocalePath()
 
-  const localizeLink = (href: string, language = locale.value) => {
-    const path = docsIntegrated ? memosDocPath(href, language) : href
-    return localizeProductLink(path, language, homeDomain)
+  const localizeLink = (href: string) => {
+    const path = docsIntegrated ? memosContentDocPath(href, locale.value, memosDocPages) : href
+    return localizeProductLink(path, locale.value, homeDomain)
   }
 
   return {
     localizeLink,
+    localizeHtmlLinks: (html?: string | null) => docsIntegrated && html
+      ? localizeMemosHtmlLinks(html, localizeLink)
+      : html,
     docsIntegrated,
     localize: (path: string, language = locale.value) => docsIntegrated
-      ? localizeLink(path, language)
+      ? localizeProductLink(memosDocPath(path, language), language, homeDomain)
       : localePath(path, language),
     legacyPath: (path: string) => docsIntegrated ? legacyDocPath(path) : path
   }

@@ -88,15 +88,18 @@ const toContentNav = (node: RawNav, locale: string, integrated: boolean): Conten
 
   const stem = (childrenOrPath as string).replace(/\.md$/, '')
   const isApiReference = stem.includes('api-reference') || stem.includes('dashboard/api')
+  const path = navPath(stem)
 
   return {
     title,
-    path: navPath(stem),
+    path,
     stem,
     ...(icon ? { icon } : {}),
     framework: null,
     module: null,
     class: [],
+    // A route object preserves the canonical slash on new-tab links.
+    ...(isApiReference && integrated ? { to: { path } } : {}),
     target: isApiReference ? '_blank' : undefined
   }
 }

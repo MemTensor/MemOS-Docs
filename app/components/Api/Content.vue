@@ -11,6 +11,7 @@ const props = withDefaults(defineProps<{
 })
 
 const collectionName = inject<CollectionName>('collectionName')
+const { localizeHtmlLinks } = useDocsPaths()
 const normalizeName = computed(() => {
   return props.apiData?.path?.replace(/^\//, '').replace(/\//g, '_')
 })
@@ -33,7 +34,7 @@ const normalizeName = computed(() => {
         </h1>
         <p
           class="mt-2 m-0 w-full text-left text-base leading-7 text-gray-600 dark:text-gray-400"
-          v-html="apiData?.description"
+          v-html="localizeHtmlLinks(apiData?.description)"
         />
       </header>
       <ApiPath

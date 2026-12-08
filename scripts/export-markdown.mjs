@@ -2,16 +2,18 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { dirname, join, relative } from 'path'
 import { fileURLToPath } from 'url'
 import { dashboardUrl, homeDomain, integrated, publicDir } from './docs-output.mjs'
-import { localizeMemosDashboardLinks, localizeMemosMarkdownLinks, memosDocPath, memosDocsDirectories } from '../shared/docs-routing.mjs'
+import { getMemosDocPages } from './extract-routes.mjs'
+import { localizeMemosDashboardLinks, localizeMemosExportLinks, localizeMemosMarkdownLinks, memosDocPath, memosDocsDirectories } from '../shared/docs-routing.mjs'
 import { renderOpenApiMarkdown, renderOpenApiMdFromSource, stripNuxtComponents } from '../server/utils/llms-core.mjs'
+
+const docPages = integrated ? getMemosDocPages() : undefined
 
 function markdownBody(text, locale) {
   const index = integrated ? memosDocPath('/llms.txt', locale) : '/llms.txt'
-  const body = localizeMemosMarkdownLinks(
-    localizeMemosDashboardLinks(text, dashboardUrl),
-    locale,
-    { docsIntegrated: integrated, homeDomain, rootRelative: true }
-  )
+  const markdown = localizeMemosDashboardLinks(text, dashboardUrl)
+  const body = integrated
+    ? localizeMemosExportLinks(markdown, locale, { homeDomain, docPages })
+    : localizeMemosMarkdownLinks(markdown, locale, { docsIntegrated: false, homeDomain })
   return `> For the complete documentation index, see [llms.txt](${index})\n\n${body}`
 }
 

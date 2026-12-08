@@ -11,6 +11,7 @@ const {
   getResponseContentTypes,
   getResponseAsJSONSchema
 } = useOpenApi(collectionName)
+const { localizeHtmlLinks } = useDocsPaths()
 
 const statusCodes = computed(() => {
   return getResponseStatusCodes(props.path, props.method)
@@ -108,7 +109,7 @@ const selectedSchema = computed(() => {
                 <p
                   v-if="item.description"
                   class="whitespace-pre-line text-gray-600 dark:text-gray-400 text-sm"
-                  v-html="item.description"
+                  v-html="localizeHtmlLinks(item.description)"
                 />
                 <ApiResponseSubItem
                   v-if="item.properties"

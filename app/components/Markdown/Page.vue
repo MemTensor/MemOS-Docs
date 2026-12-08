@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import DocsProseA from '~/components/DocsProseA.vue'
 import DocsProseCard from '~/components/DocsProseCard.vue'
+import DocsProseNote from '~/components/DocsProseNote.vue'
 import type { ContentNavigationItem } from '@nuxt/content'
 
 const route = useRoute()
 const { toc } = useAppConfig()
 const navigation = inject<ContentNavigationItem[]>('navigation', [])
 const { locale } = useI18n()
-const { legacyPath } = useDocsPaths()
-const markdownComponents = { a: DocsProseA, card: DocsProseCard }
+const { legacyPath, localizeHtmlLinks } = useDocsPaths()
+const markdownComponents = { a: DocsProseA, card: DocsProseCard, note: DocsProseNote }
 
 // Remove trailing slash to match content path
 const normalizedPath = route.path.replace(/\/$/, '') || '/'
@@ -30,13 +31,14 @@ const surround = await useSurroundWithDesc(normalizedPath, navigation.value || [
 
 const description = computed(() => {
   const frontmatterDesc = Object.keys(page.value || {}).includes('desc') ? page.value?.desc : undefined
-  return frontmatterDesc
+  const html = frontmatterDesc
     // Process code blocks
     ?.replace(/(?:<code>|`)(.*?)(?:<\/code>|`)/g, '<code class="px-1.5 py-0.5 text-sm font-mono font-medium rounded-md inline-block border border-muted text-highlighted bg-muted">$1</code>')
     // Process bold text
     .replace(/(?:<strong>|\*\*)(.*?)(?:<\/strong>|\*\*)/g, '<strong style="color: var(--ui-text-highlighted)">$1</strong>')
     // Process links [text](url)
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-primary hover:underline">$1</a>')
+  return localizeHtmlLinks(html)
 })
 </script>
 
