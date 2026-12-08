@@ -3,6 +3,10 @@ export const memosDocsOrigins = {
   prod: 'https://memos.memtensor.com',
   pre: 'https://memos-pre.memtensor.com'
 }
+const dashboardOrigins = {
+  prod: 'https://memos-dashboard.openmem.net',
+  pre: 'https://memos-dashboard-pre.openmem.net'
+}
 export const memosDocsOutput = '.output-memos'
 export const memosDocsPrefix = 'docs'
 export const memosDocsDirectories = {
@@ -14,6 +18,21 @@ const productUrl = /^https?:\/\/memos(?:-pre)?\.(?:openmem\.net|memtensor\.com)(
 
 export function memosProductOrigin(environment = 'prod') {
   return environment === 'pre' || environment === 'dev' ? memosDocsOrigins.pre : memosDocsOrigins.prod
+}
+
+export function memosDashboardOrigin(environment = 'prod') {
+  return environment === 'pre' || environment === 'dev' ? dashboardOrigins.pre : dashboardOrigins.prod
+}
+
+const dashboardUrlPattern = /(^|[\s("'\x60<[])https?:\/\/memos-dashboard(?:-pre)?\.openmem\.net(?=$|[/?#\s"'\x60<>)\]])/gi
+
+/**
+ * Update console URLs in documentation and copyable prompts, preserving their paths and suffixes.
+ * @param {string} text
+ * @param {string} dashboardUrl
+ */
+export function localizeMemosDashboardLinks(text, dashboardUrl) {
+  return text.replace(dashboardUrlPattern, (_, prefix) => prefix + dashboardUrl)
 }
 
 export function memosProductPath(path, locale) {

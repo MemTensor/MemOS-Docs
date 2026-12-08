@@ -1,13 +1,17 @@
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'fs'
 import { dirname, join, relative } from 'path'
 import { fileURLToPath } from 'url'
-import { homeDomain, integrated, publicDir } from './docs-output.mjs'
-import { localizeMemosMarkdownLinks, memosDocPath, memosDocsDirectories } from '../shared/docs-routing.mjs'
+import { dashboardUrl, homeDomain, integrated, publicDir } from './docs-output.mjs'
+import { localizeMemosDashboardLinks, localizeMemosMarkdownLinks, memosDocPath, memosDocsDirectories } from '../shared/docs-routing.mjs'
 import { renderOpenApiMarkdown, renderOpenApiMdFromSource, stripNuxtComponents } from '../server/utils/llms-core.mjs'
 
 function markdownBody(text, locale) {
   const index = integrated ? memosDocPath('/llms.txt', locale) : '/llms.txt'
-  const body = localizeMemosMarkdownLinks(text, locale, { docsIntegrated: integrated, homeDomain, rootRelative: true })
+  const body = localizeMemosMarkdownLinks(
+    localizeMemosDashboardLinks(text, dashboardUrl),
+    locale,
+    { docsIntegrated: integrated, homeDomain, rootRelative: true }
+  )
   return `> For the complete documentation index, see [llms.txt](${index})\n\n${body}`
 }
 
@@ -109,7 +113,7 @@ for (const { sourceDir, outputDir, dashboardApiSpecPath, locale } of locales) {
   apiGenerated += result.apiGenerated
 }
 
-// Copy api.json spec files so they're accessible at their documented URLs
+// Export api.json spec files at their documented URLs.
 const specFiles = [
   { src: join(repoRoot, 'content', 'cn', 'api_docs', 'api.json'), dest: join(cnDir, 'api_docs', 'api.json') },
   { src: join(repoRoot, 'content', 'en', 'api_docs', 'api.json'), dest: join(enDir, 'api_docs', 'api.json') },
@@ -122,7 +126,8 @@ let specsCopied = 0
 for (const { src, dest } of specFiles) {
   if (existsSync(src)) {
     mkdirSync(dirname(dest), { recursive: true })
-    copyFileSync(src, dest)
+    const spec = localizeMemosDashboardLinks(readFileSync(src, 'utf8'), dashboardUrl)
+    writeFileSync(dest, spec, 'utf8')
     specsCopied++
   }
 }

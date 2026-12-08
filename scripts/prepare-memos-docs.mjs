@@ -1,7 +1,7 @@
 import { cpSync, existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { memosDocPath, memosDocsOrigins, memosDocsOutput, memosDocsDirectories } from '../shared/docs-routing.mjs'
-import { homeDomain, preview, publicDir } from './docs-output.mjs'
+import { localizeMemosDashboardLinks, memosDocPath, memosDocsOrigins, memosDocsOutput, memosDocsDirectories } from '../shared/docs-routing.mjs'
+import { dashboardUrl, homeDomain, preview, publicDir } from './docs-output.mjs'
 
 const docs = join(publicDir, memosDocsDirectories.cn)
 for (const asset of ['assets', 'icon.svg', '__nuxt_content']) {
@@ -9,7 +9,8 @@ for (const asset of ['assets', 'icon.svg', '__nuxt_content']) {
   if (existsSync(source)) renameSync(source, join(docs, asset))
 }
 
-const skill = readFileSync(join(publicDir, 'skill.md'), 'utf8')
+const skillSource = readFileSync(join(publicDir, 'skill.md'), 'utf8')
+const skill = localizeMemosDashboardLinks(skillSource, dashboardUrl)
   .replace(/https:\/\/memos-docs\.openmem\.net(?=[/?#\s)]|$)[^\s)]*/g, href =>
     homeDomain + memosDocPath(href))
 writeFileSync(join(docs, 'skill.md'), skill, 'utf8')

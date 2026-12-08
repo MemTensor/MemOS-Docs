@@ -245,7 +245,7 @@ After deleting all memories for an Agent, search again with the same `agent_id` 
 
 If you only need to delete one or a few memories temporarily, you can delete them directly in the console:
 
-1. Log in to the [MemOS Console](https://memos-dashboard.openmem.net/en/memoryList) and make sure the current project is the one you want to operate on.
+1. Log in to the [MemOS Console](https://memos-dashboard.openmem.net/memoryList/) and make sure the current project is the one you want to operate on.
 2. Go to "Memory List" and use the search box, subject ID, subject type, or time range to find the target memory.
 3. Click "View Details" and check the memory ID and memory content. Make sure it is not a similar memory under the same user.
 4. Click "Delete" and confirm in the second confirmation dialog. To delete multiple memories, select multiple records first, then click "Batch Delete".

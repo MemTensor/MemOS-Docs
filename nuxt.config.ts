@@ -3,12 +3,13 @@ import yaml from '@rollup/plugin-yaml'
 import type { NuxtConfig } from '@nuxt/schema'
 import pkg from './package.json'
 import { getCnRoutes, getCnApiReferenceRoutes, getEnRoutes } from './scripts/extract-routes.mjs'
-import { legacyDocsOrigin, memosDocPath, memosDocsOrigins, memosDocsOutput, memosDocsPrefix, memosProductOrigin } from './shared/docs-routing.mjs'
+import { legacyDocsOrigin, localizeMemosDashboardLinks, memosDashboardOrigin, memosDocPath, memosDocsOrigins, memosDocsOutput, memosDocsPrefix, memosProductOrigin } from './shared/docs-routing.mjs'
 
 const cnRoutes = getCnRoutes()
 const cnApiRoutes = getCnApiReferenceRoutes()
 // Get locale from command line arguments or environment variable
 const env = process.env.NUXT_ENV_CONFIG || 'prod'
+const dashboardUrl = process.env.NUXT_PUBLIC_DASHBOARD_URL || memosDashboardOrigin(env)
 
 const envConfig = await import(`./envConfig/config.${env}.ts`).then(m => m.default).catch(() => {
   return {
@@ -68,6 +69,7 @@ const config: NuxtConfig = {
   runtimeConfig: {
     public: {
       ...envConfig,
+      dashboardUrl,
       docsIntegrated,
       docsCanonicalOrigin,
       homeDomain: memosProductOrigin(env),
@@ -145,9 +147,22 @@ const config: NuxtConfig = {
     storageKey: 'memos-docs-color-mode'
   },
 
+  hooks: {
+    'content:file:beforeParse'({ file, collection }) {
+      if (collection.name === 'dashboardApi') {
+        file.body = localizeMemosDashboardLinks(file.body, dashboardUrl)
+      }
+    }
+  },
+
   content: {
     build: {
       markdown: {
+        remarkPlugins: {
+          [fileURLToPath(new URL('./scripts/remark-dashboard-links.mjs', import.meta.url))]: {
+            options: { dashboardUrl }
+          }
+        },
         highlight: {
           langs: ['bash', 'shell', 'ts', 'typescript', 'diff', 'vue', 'json', 'yml', 'css', 'mdc', 'python', 'py', 'mermaid', 'markdown', 'md'],
           // 与 @nuxt/content 解析器一致；显式指定避免仅传 langs 时落到偏淡的默认主题

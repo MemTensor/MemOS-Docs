@@ -1,7 +1,7 @@
 import { defineEventHandler, getRequestURL, getHeader } from 'h3'
 import fs from 'node:fs'
 import path from 'node:path'
-import { localizeMemosMarkdownLinks } from '../../shared/docs-routing.mjs'
+import { localizeMemosDashboardLinks, localizeMemosMarkdownLinks } from '../../shared/docs-routing.mjs'
 import { renderOpenApiMdFromSource, stripNuxtComponents, generateLlmsTxt, generateLlmsFullTxt, generateSitemapXml } from '../utils/llms-core.mjs'
 
 const contentDir = path.resolve(process.cwd(), 'content')
@@ -55,19 +55,19 @@ export default defineEventHandler((event) => {
 
   const url = getRequestURL(event)
   const pathname = url.pathname
-  const { homeDomain } = useRuntimeConfig(event).public
+  const { dashboardUrl, homeDomain } = useRuntimeConfig(event).public
 
   if (pathname.startsWith('/_') || (pathname.startsWith('/api/') && !pathname.startsWith('/api_docs'))) return
 
   // Serve llms.txt dynamically in dev (in production, static files from export-llms.mjs are used)
   const locales = pathname.startsWith('/cn/') ? ['cn'] : ['en', 'cn']
   if (pathname === '/llms.txt' || pathname === '/cn/llms.txt') {
-    return new Response(generateLlmsTxt(locales), {
+    return new Response(generateLlmsTxt(locales, false, dashboardUrl), {
       headers: { 'Content-Type': 'text/plain; charset=utf-8' }
     })
   }
   if (pathname === '/llms-full.txt' || pathname === '/cn/llms-full.txt') {
-    return new Response(generateLlmsFullTxt(locales, false, homeDomain), {
+    return new Response(generateLlmsFullTxt(locales, false, homeDomain, dashboardUrl), {
       headers: { 'Content-Type': 'text/plain; charset=utf-8' }
     })
   }
@@ -104,7 +104,11 @@ export default defineEventHandler((event) => {
 
   const directive = '> For the complete documentation index, see [llms.txt](/llms.txt)\n\n'
   const locale = slug.startsWith('cn/') ? 'cn' : 'en'
-  const content = directive + localizeMemosMarkdownLinks(body, locale, { docsIntegrated: false, homeDomain })
+  const content = directive + localizeMemosMarkdownLinks(
+    localizeMemosDashboardLinks(body, dashboardUrl),
+    locale,
+    { docsIntegrated: false, homeDomain }
+  )
 
   return new Response(content, {
     headers: {
