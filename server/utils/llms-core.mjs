@@ -214,13 +214,16 @@ function loadHeader() {
 
 // --- Public API ---
 
-export function generateLlmsTxt(locales = ['en', 'cn'], integrated = false, dashboardUrl = memosDashboardOrigin()) {
-  const language = locales[0]
-  const header = integrated
-    ? loadHeader()
+export function generateLlmsTxt(locales = ['en', 'cn'], integrated = false, dashboardUrl = memosDashboardOrigin(), homeDomain = memosProductOrigin()) {
+  const [language] = locales
+  let header = loadHeader()
+  if (integrated) {
+    header = header
       .replace('- **Locale**: links use their actual language paths. Chinese pages start with `/cn/`; some pages are available in only one language. Chinese documentation index: [/cn/llms.txt](/cn/llms.txt).', '- **Locale**: Chinese pages begin at [/docs/](/docs/) and English pages at [/docs/en/](/docs/en/). Some pages are available in only one language.')
       .replaceAll('/llms-full.txt', memosDocPath('/llms-full.txt', language))
-    : loadHeader()
+      .replaceAll('/cn/api_docs/api.json', memosDocPath('/api_docs/api.json', language))
+    header = localizeMemosMarkdownLinks(header, language, { docsIntegrated: true, homeDomain, rootRelative: true })
+  }
   const body = locales.map(locale => renderSections(parseSettingsNav(locale, integrated).sections)).join('\n')
   return localizeMemosDashboardLinks(`${header.trimEnd()}\n\n${body.trimEnd()}\n`, dashboardUrl)
 }
@@ -339,7 +342,7 @@ export function writeStaticLlmsFiles(outputDir, locales = ['en', 'cn'], integrat
   fs.mkdirSync(outputDir, { recursive: true })
   const UTF8_BOM = '\uFEFF'
   const files = {
-    'llms.txt': generateLlmsTxt(locales, integrated, dashboardUrl),
+    'llms.txt': generateLlmsTxt(locales, integrated, dashboardUrl, homeDomain),
     'llms-full.txt': generateLlmsFullTxt(locales, integrated, homeDomain, dashboardUrl)
   }
   for (const [name, content] of Object.entries(files)) {

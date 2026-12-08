@@ -46,7 +46,7 @@ MemTensor 是 MemOS 背后的公司，为 AI 应用构建记忆基础设施，�
 >
 > 需要在应用或 Agent 流程中添加、定制记忆能力时选择 MemOS；需要个人 Agent 与本地记忆中心，将支持的工具围绕共享背景连接起来时选择 Memmy。
 >
-> [Memmy 官网](https://memmy.bot/) · [官方 GitHub](https://github.com/MemTensor/memmy-agent)
+> [Memmy 官网](https://memmy.memtensor.com/) · [官方 GitHub](https://github.com/MemTensor/memmy-agent)
 
 ## 生产选型的七个维度
 

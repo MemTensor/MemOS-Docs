@@ -1,5 +1,5 @@
 import { getHomePath } from '~/utils'
-import { localizeMemosProductLink } from '~~/shared/docs-routing.mjs'
+import { localizeProductLink } from '~~/shared/docs-routing.mjs'
 
 export function useHomeUrl(basePath: string = '/', locale: string = 'cn') {
   return getHomePath(basePath, locale)
@@ -44,5 +44,5 @@ export function useGithubUrl() {
 
 export function useOpenMemUrl(locale: string) {
   const { homeDomain, openMemUrl } = useRuntimeConfig().public
-  return localizeMemosProductLink(openMemUrl || 'https://openmem.net/', locale, homeDomain)
+  return localizeProductLink(openMemUrl || 'https://openmem.net/', locale, homeDomain)
 }

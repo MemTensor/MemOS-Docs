@@ -46,7 +46,7 @@ Our work spans Memory³ research, the MemOS memory system, agent memory infrastr
 >
 > Choose MemOS when you want to add or customize memory capabilities in an application or agent workflow. Choose Memmy when you want a personal agent and local memory hub that brings supported tools together around shared context.
 >
-> [Memmy website](https://memmy.bot/) · [Memmy official GitHub](https://github.com/MemTensor/memmy-agent)
+> [Memmy website](https://memmy.memtensor.com/en/) · [Memmy official GitHub](https://github.com/MemTensor/memmy-agent)
 
 ## A production selection rubric
 

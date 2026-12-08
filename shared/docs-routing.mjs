@@ -41,12 +41,17 @@ export function memosProductPath(path, locale) {
 }
 
 /**
- * Resolve old product homepage and pricing links for this build's environment.
+ * Resolve product links for this build's environment.
  * @param {string} href
  * @param {string} locale
- * @param {string} origin
+ * @param {string} memosOrigin
  */
-export function localizeMemosProductLink(href, locale, origin) {
+export function localizeProductLink(href, locale, memosOrigin) {
+  const memmyOrigin = 'https://memmy.memtensor.com'
+  if (memosOrigin === memosDocsOrigins.pre && /^https:\/\/memmy\.memtensor\.com(?=[/?#]|$)/.test(href)) {
+    return 'https://memmy-test.memtensor.com' + href.slice(memmyOrigin.length)
+  }
+
   if (!productUrl.test(href)) return href
 
   const url = new URL(href)
@@ -54,7 +59,7 @@ export function localizeMemosProductLink(href, locale, origin) {
   if (!page) return href
 
   const path = page[2] ? '/pricing/' : '/'
-  return origin + memosProductPath(path, page[1] || locale) + url.search + url.hash
+  return memosOrigin + memosProductPath(path, page[1] || locale) + url.search + url.hash
 }
 
 const legacyDocsUrl = /^https?:\/\/(?:memos-)?docs\.openmem\.net(?=[/?#]|$)/i
@@ -103,7 +108,7 @@ export function localizeMemosMarkdownLinks(text, locale, { docsIntegrated, homeD
     const path = docsIntegrated && (rootRelative || legacyDocsUrl.test(href))
       ? memosDocPath(href, locale)
       : href
-    return start + localizeMemosProductLink(path, locale, homeDomain)
+    return start + localizeProductLink(path, locale, homeDomain)
   })
 }
 
