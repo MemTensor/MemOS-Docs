@@ -87,7 +87,7 @@ curl --request POST \
 ::
 
 ::note
-If [Independent Memory for an Agent](/memos_cloud/introduction/isolation_filters#create-independent-memory-for-an-agent) is enabled, you can pass `agent_id` alone to search that Agent's memory. Otherwise, `user_id` is required.
+If [Independent Memory for an Agent](/memos_cloud/introduction/isolation_filters#create-independent-memory-for-an-agent-new) is enabled, you can pass `agent_id` alone to search that Agent's memory. Otherwise, `user_id` is required.
 ::
 
 Need the complete field list, request format, and response format? See the [Search Memory API documentation](/api_docs/core/search_memory).

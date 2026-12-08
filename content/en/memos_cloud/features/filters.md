@@ -54,7 +54,7 @@ If one retrieval request accesses multiple memory types, you can set separate fi
 | Source | Description |
 | --- | --- |
 | `user` | User-specific memories accumulated from the user's conversation history |
-| `agent` | Agent memories, available after enabling [Create Independent Memory for an Agent](/memos_cloud/introduction/isolation_filters#create-independent-memory-for-an-agent) |
+| `agent` | Agent memories, available after enabling [Create Independent Memory for an Agent](/memos_cloud/introduction/isolation_filters#create-independent-memory-for-an-agent-new) |
 | `public` | Project-level public memories shared across users in the project |
 | `knowledgebase` | Knowledge Base memories created from uploaded documents or Skills |
 

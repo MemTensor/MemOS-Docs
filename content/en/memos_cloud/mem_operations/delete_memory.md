@@ -190,7 +190,7 @@ When you need to clear all memories for an Agent in the current project, pass `a
 ::warning
 Before running this operation, make sure:
 
-- This Agent has [Independent Memory](/memos_cloud/introduction/isolation_filters#create-independent-memory-for-an-agent) enabled.
+- This Agent has [Independent Memory](/memos_cloud/introduction/isolation_filters#create-independent-memory-for-an-agent-new) enabled.
 - `agent_id` is the Agent ID whose memories you want to clear.
 - The API Key belongs to the project this Agent belongs to.
 - You no longer need this Agent's fact, preference, Profile, Event Memory, skill, or tool memories in the current project.
