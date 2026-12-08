@@ -117,8 +117,8 @@ Since Neo4j Community lacks vector capabilities, we will introduce Qdrant. To av
 
 #### Create Configuration File
 
-For .env content, please refer to [env config](/open_source/getting_started/installation#2.-.env-content) under docker installation for quick configuration.
-For detailed .env configuration, please see [env configuration](/open_source/getting_started/rest_api_server/#running-locally).
+For .env content, please refer to [env config](/open_source/getting_started/installation#_2-env-contents) under docker installation for quick configuration.
+For detailed .env configuration, please see [env configuration](/open_source/getting_started/rest_api_server/#run-locally).
 
 ::note
 **Note**<br>

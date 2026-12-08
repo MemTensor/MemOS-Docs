@@ -230,7 +230,7 @@ print(f"✓ 已添加 {len(memories)} 条记忆")
 ::alert{type="info"}
 **进阶：使用 MultiModal Reader**<br>
 如果需要处理图片、URL、文件等多模态内容，可以使用 `MultiModalStructMemReader`。<br>
-查看完整示例：[使用 MultiModalStructMemReader](./tree_textual_memory#使用-multimodalstructmemreader高级)
+查看完整示例：[使用 MultiModalStructMemReader](/cn/open_source/modules/memories/tree_textual_memory#使用-multimodalstructmemreader高级)
 ::
 
 ::
@@ -324,7 +324,7 @@ if memories:
 ::note
 **扩展：互联网检索**<br>
 NaiveTextMemory 专注于本地记忆管理。如需从互联网检索信息并添加到记忆库，请查看：<br>
-[从互联网检索记忆](./tree_textual_memory#从互联网检索记忆可选)
+[从互联网检索记忆](/cn/open_source/modules/memories/tree_textual_memory#从互联网检索记忆可选)
 ::
 
 ### 文件存储

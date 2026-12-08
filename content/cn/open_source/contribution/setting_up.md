@@ -117,8 +117,8 @@ MemOS 的记忆系统主要分为两类（括号内为配置项 `backend` 的标
 
 #### 创建配置文件
 
-.env 内容，快速配置请见 docker 安装下的[env 配置](/open_source/getting_started/installation#2.-.env-内容)
-.env详细配置请见[env配置](/open_source/getting_started/rest_api_server/#本地运行)
+.env 内容，快速配置请见 docker 安装下的[env 配置](/cn/open_source/getting_started/installation#_2-env-内容)
+.env详细配置请见[env配置](/cn/open_source/getting_started/rest_api_server/#本地运行)
 
 ::note
 **请注意**<br>

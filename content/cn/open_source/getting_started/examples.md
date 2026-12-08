@@ -45,7 +45,7 @@ desc: "恭喜你——你已经掌握了快速入门并构建了第一个可用�
   ---
   icon: ri:calendar-check-line
   title: 记忆调度
-  to: /cn/open_source/getting_started/examples#示例-5多忆调度
+  to: /cn/open_source/getting_started/examples#示例-5记忆调度
   ---
   为多用户、多会话智能体运行动态记忆调用。
   :::
