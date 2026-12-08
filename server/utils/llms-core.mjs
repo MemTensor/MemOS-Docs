@@ -171,32 +171,35 @@ function flattenEntries(sections) {
 
 // --- Rendering ---
 
-function renderEntryLine(entry) {
+function renderEntryLine(entry, localizeDescription) {
   let line = `- [${entry.title}](${entry.url})`
   if (entry.kind === 'api-doc' || entry.kind === 'api-reference') {
     line += ` \`${entry.method} ${entry.apiPath}\``
   }
-  if (entry.desc) line += `: ${entry.desc.replace(/\s+/g, ' ').slice(0, 200).trim()}`
+  if (entry.desc) {
+    const description = entry.desc.replace(/\s+/g, ' ').slice(0, 200).trim()
+    line += `: ${localizeDescription(description)}`
+  }
   return line
 }
 
-function renderGroup(group, depth = 3) {
+function renderGroup(group, localizeDescription, depth = 3) {
   const lines = []
   const heading = '#'.repeat(Math.min(depth, 6))
   lines.push(`${heading} ${group.title}`, '')
-  for (const entry of group.entries) lines.push(renderEntryLine(entry))
+  for (const entry of group.entries) lines.push(renderEntryLine(entry, localizeDescription))
   if (group.entries.length) lines.push('')
-  for (const sub of group.groups || []) lines.push(...renderGroup(sub, depth + 1))
+  for (const sub of group.groups || []) lines.push(...renderGroup(sub, localizeDescription, depth + 1))
   return lines
 }
 
-function renderSections(sections) {
+function renderSections(sections, localizeDescription) {
   const lines = []
   for (const section of sections) {
     lines.push(`## ${section.title}`, '')
-    for (const entry of section.entries) lines.push(renderEntryLine(entry))
+    for (const entry of section.entries) lines.push(renderEntryLine(entry, localizeDescription))
     if (section.entries.length) lines.push('')
-    for (const group of section.groups || []) lines.push(...renderGroup(group))
+    for (const group of section.groups || []) lines.push(...renderGroup(group, localizeDescription))
   }
   return lines.join('\n')
 }
@@ -214,7 +217,7 @@ function loadHeader() {
 
 // --- Public API ---
 
-export function generateLlmsTxt(locales = ['en', 'cn'], integrated = false, dashboardUrl = memosDashboardOrigin(), homeDomain = memosProductOrigin()) {
+export function generateLlmsTxt(locales = ['en', 'cn'], integrated = false, dashboardUrl = memosDashboardOrigin(), homeDomain = memosProductOrigin(), docPages) {
   const [language] = locales
   let header = loadHeader()
   if (integrated) {
@@ -224,7 +227,12 @@ export function generateLlmsTxt(locales = ['en', 'cn'], integrated = false, dash
       .replaceAll('/cn/api_docs/api.json', memosDocPath('/api_docs/api.json', language))
     header = localizeMemosMarkdownLinks(header, language, { docsIntegrated: true, homeDomain, rootRelative: true })
   }
-  const body = locales.map(locale => renderSections(parseSettingsNav(locale, integrated).sections)).join('\n')
+  const body = locales.map((locale) => {
+    const localizeDescription = integrated
+      ? description => localizeMemosExportLinks(description, locale, { homeDomain, docPages })
+      : description => description
+    return renderSections(parseSettingsNav(locale, integrated).sections, localizeDescription)
+  }).join('\n')
   return localizeMemosDashboardLinks(`${header.trimEnd()}\n\n${body.trimEnd()}\n`, dashboardUrl)
 }
 
@@ -342,7 +350,7 @@ export function writeStaticLlmsFiles(outputDir, locales = ['en', 'cn'], integrat
   fs.mkdirSync(outputDir, { recursive: true })
   const UTF8_BOM = '\uFEFF'
   const files = {
-    'llms.txt': generateLlmsTxt(locales, integrated, dashboardUrl, homeDomain),
+    'llms.txt': generateLlmsTxt(locales, integrated, dashboardUrl, homeDomain, docPages),
     'llms-full.txt': generateLlmsFullTxt(locales, integrated, homeDomain, dashboardUrl, docPages)
   }
   for (const [name, content] of Object.entries(files)) {
