@@ -171,8 +171,8 @@ function flattenEntries(sections) {
 
 // --- Rendering ---
 
-function renderEntryLine(entry, localizeDescription) {
-  let line = `- [${entry.title}](${entry.url})`
+function renderEntryLine(entry, url, localizeDescription) {
+  let line = `- [${entry.title}](${url})`
   if (entry.kind === 'api-doc' || entry.kind === 'api-reference') {
     line += ` \`${entry.method} ${entry.apiPath}\``
   }
@@ -183,23 +183,23 @@ function renderEntryLine(entry, localizeDescription) {
   return line
 }
 
-function renderGroup(group, localizeDescription, depth = 3) {
+function renderGroup(group, renderEntry, depth = 3) {
   const lines = []
   const heading = '#'.repeat(Math.min(depth, 6))
   lines.push(`${heading} ${group.title}`, '')
-  for (const entry of group.entries) lines.push(renderEntryLine(entry, localizeDescription))
+  for (const entry of group.entries) lines.push(renderEntry(entry))
   if (group.entries.length) lines.push('')
-  for (const sub of group.groups || []) lines.push(...renderGroup(sub, localizeDescription, depth + 1))
+  for (const sub of group.groups || []) lines.push(...renderGroup(sub, renderEntry, depth + 1))
   return lines
 }
 
-function renderSections(sections, localizeDescription) {
+function renderSections(sections, renderEntry) {
   const lines = []
   for (const section of sections) {
     lines.push(`## ${section.title}`, '')
-    for (const entry of section.entries) lines.push(renderEntryLine(entry, localizeDescription))
+    for (const entry of section.entries) lines.push(renderEntry(entry))
     if (section.entries.length) lines.push('')
-    for (const group of section.groups || []) lines.push(...renderGroup(group, localizeDescription))
+    for (const group of section.groups || []) lines.push(...renderGroup(group, renderEntry))
   }
   return lines.join('\n')
 }
@@ -231,7 +231,11 @@ export function generateLlmsTxt(locales = ['en', 'cn'], integrated = false, dash
     const localizeDescription = integrated
       ? description => localizeMemosExportLinks(description, locale, { homeDomain, docPages })
       : description => description
-    return renderSections(parseSettingsNav(locale, integrated).sections, localizeDescription)
+    const renderEntry = entry => {
+      const url = integrated ? memosDocPath(entry.url, locale) : entry.url
+      return renderEntryLine(entry, url, localizeDescription)
+    }
+    return renderSections(parseSettingsNav(locale, integrated).sections, renderEntry)
   }).join('\n')
   return localizeMemosDashboardLinks(`${header.trimEnd()}\n\n${body.trimEnd()}\n`, dashboardUrl)
 }
