@@ -88,11 +88,12 @@ const legacyDocsUrl = /^https?:\/\/(?:memos-)?docs\.openmem\.net(?=[/?#]|$)/i
 const publishedDocsPath = /^\/docs(?:\/|$)/
 const docsFilePath = /\.(?:md|txt|json|xml|svg|png|jpe?g|webp|gif|pdf)$/i
 
-// Older articles still link to these names for sections now organized by product.
-const legacySectionLinks = new Map([
+// Older articles still link to these routes for pages that have moved.
+const legacyDocAliases = new Map([
   ['/api', '/api_docs/start/overview'],
   ['/best-practices', '/open_source/best_practice/memory_structure_design'],
-  ['/faq', '/memos_cloud/support/faq']
+  ['/faq', '/memos_cloud/support/faq'],
+  ['/memos_cloud/quick_start', '/memos_cloud/getting_started/quick_start']
 ])
 
 /**
@@ -111,13 +112,16 @@ export function memosDocPath(href, locale = 'en') {
 
   const [, pathname = '', suffix = ''] = href.match(/^([^?#]*)(.*)$/) ?? []
   if (publishedDocsPath.test(pathname)) {
+    const prefix = pathname.startsWith('/docs/en/') ? '/docs/en' : '/docs'
+    const alias = legacyDocAliases.get(pathname.slice(prefix.length).replace(/\/$/, ''))
+    if (alias) return prefix + alias + '/' + suffix
     return (docsFilePath.test(pathname) || pathname.endsWith('/') ? pathname : pathname + '/') + suffix
   }
   if (/^\/(assets\/|icon\.svg$)/.test(pathname)) return '/docs' + href
 
   const language = pathname.match(/^\/(cn|en)(?=\/|$)/)?.[1] ?? locale
   const originalPath = pathname.replace(/^\/(cn|en)(?=\/|$)/, '').replace(/\/$/, '')
-  const path = legacySectionLinks.get(originalPath) ?? originalPath
+  const path = legacyDocAliases.get(originalPath) ?? originalPath
   const prefix = '/' + memosDocsDirectories[language === 'cn' ? 'cn' : 'en']
   return prefix + path + (docsFilePath.test(path) ? '' : '/') + suffix
 }
