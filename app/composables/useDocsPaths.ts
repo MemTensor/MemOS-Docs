@@ -1,5 +1,5 @@
 import { memosDocPages } from '#build/memos-doc-pages.mjs'
-import { legacyDocPath, localizeMemosHtmlLinks, localizeProductLink, memosContentDocPath, memosDocPath } from '~~/shared/docs-routing.mjs'
+import { legacyDocPath, localizeMemosHtmlLinks, localizeMemosPlatformLink, localizeProductLink, memosContentDocPath, memosDocPath } from '~~/shared/docs-routing.mjs'
 
 export function useDocsPaths() {
   const { docsIntegrated, homeDomain } = useRuntimeConfig().public
@@ -8,7 +8,8 @@ export function useDocsPaths() {
 
   const localizeLink = (href: string) => {
     const path = docsIntegrated ? memosContentDocPath(href, locale.value, memosDocPages) : href
-    return localizeProductLink(path, locale.value, homeDomain)
+    const localized = localizeProductLink(path, locale.value, homeDomain)
+    return docsIntegrated ? localizeMemosPlatformLink(localized, locale.value) : localized
   }
 
   return {

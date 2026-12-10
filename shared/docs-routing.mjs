@@ -35,6 +35,24 @@ export function localizeMemosDashboardLinks(text, dashboardUrl) {
   return text.replace(dashboardUrlPattern, (_, prefix) => prefix + dashboardUrl)
 }
 
+const platformUrl = /^https?:\/\/memos-(?:dashboard|playground)(?:-pre|-gray)?\.openmem\.net(?=[/?#]|$)/i
+
+/**
+ * Pass the document language to a Platform URL while retaining its path, query and hash.
+ * @param {string} href
+ * @param {string} locale
+ */
+export function withMemosPlatformLanguage(href, locale) {
+  const url = new URL(href)
+  url.searchParams.set('lang', locale === 'cn' ? 'cn' : 'en')
+  return url.href
+}
+
+/** @param {string} href @param {string} locale */
+export function localizeMemosPlatformLink(href, locale) {
+  return platformUrl.test(href) ? withMemosPlatformLanguage(href, locale) : href
+}
+
 export function memosProductPath(path, locale) {
   const prefix = locale === 'en' ? '/en' : ''
   return prefix + path
@@ -153,7 +171,8 @@ export function localizeMemosMarkdownLinks(text, locale, { docsIntegrated, homeD
     if (docsIntegrated && (rootRelative || legacyDocsUrl.test(href))) {
       path = docPages ? memosContentDocPath(href, locale, docPages) : memosDocPath(href, locale)
     }
-    return start + localizeProductLink(path, locale, homeDomain)
+    const localized = localizeProductLink(path, locale, homeDomain)
+    return start + (docsIntegrated ? localizeMemosPlatformLink(localized, locale) : localized)
   })
 }
 
@@ -170,7 +189,7 @@ export function localizeMemosExportLinks(text, locale, { homeDomain, docPages })
     })
     return localizeMemosHtmlLinks(markdown, (href) => {
       const path = docPages ? memosContentDocPath(href, locale, docPages) : memosDocPath(href, locale)
-      return localizeProductLink(path, locale, homeDomain)
+      return localizeMemosPlatformLink(localizeProductLink(path, locale, homeDomain), locale)
     })
   }
 

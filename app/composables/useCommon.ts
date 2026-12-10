@@ -1,8 +1,12 @@
 import { getHomePath } from '~/utils'
-import { localizeProductLink } from '~~/shared/docs-routing.mjs'
+import { localizeProductLink, withMemosPlatformLanguage } from '~~/shared/docs-routing.mjs'
 
 export function useHomeUrl(basePath: string = '/', locale: string = 'cn') {
   return getHomePath(basePath, locale)
+}
+
+function platformLink(href: string, locale: string) {
+  return useRuntimeConfig().public.docsIntegrated ? withMemosPlatformLanguage(href, locale) : href
 }
 
 export function useDashboardUrl(basePath: string = '/', locale: string = 'cn') {
@@ -10,7 +14,7 @@ export function useDashboardUrl(basePath: string = '/', locale: string = 'cn') {
   const baseUrl = $config.public.dashboardUrl || 'https://memos-dashboard.openmem.net'
   const prefix = locale === 'cn' ? '/cn' : ''
 
-  return `${baseUrl}${prefix}${basePath}`
+  return platformLink(`${baseUrl}${prefix}${basePath}`, locale)
 }
 
 export function useDashboardLoginUrl(redirectPath: string = '/quickstart/', locale: string = 'cn') {
@@ -19,7 +23,7 @@ export function useDashboardLoginUrl(redirectPath: string = '/quickstart/', loca
   const prefix = locale === 'cn' ? '/cn' : ''
   const fromPath = `${prefix}${redirectPath}`
 
-  return `${baseUrl}${prefix}/login/?from=${encodeURIComponent(fromPath)}`
+  return platformLink(`${baseUrl}${prefix}/login/?from=${encodeURIComponent(fromPath)}`, locale)
 }
 
 export function usePlaygroundUrl(basePath: string = '/', locale: string = 'cn') {
@@ -27,7 +31,7 @@ export function usePlaygroundUrl(basePath: string = '/', locale: string = 'cn') 
   const baseUrl = $config.public.playgroundUrl || 'https://memos-playground.openmem.net'
   const prefix = locale === 'cn' ? '/cn' : ''
 
-  return `${baseUrl}${prefix}${basePath}`
+  return platformLink(`${baseUrl}${prefix}${basePath}`, locale)
 }
 
 export function useLangPath(basePath: string = '/', locale: string = 'cn') {
