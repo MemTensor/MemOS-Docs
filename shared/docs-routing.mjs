@@ -36,6 +36,7 @@ export function localizeMemosDashboardLinks(text, dashboardUrl) {
 }
 
 const platformUrl = /^https?:\/\/memos-(?:dashboard|playground)(?:-pre|-gray)?\.openmem\.net(?=[/?#]|$)/i
+const platformPageWithoutSlash = /^\/(?:cn\/)?(?:quickstart|apikeys|projects|knowledgeBase|memoryList|skill|login|main\/service)$/
 
 /**
  * Pass the document language to a Platform URL while retaining its path, query and hash.
@@ -44,6 +45,9 @@ const platformUrl = /^https?:\/\/memos-(?:dashboard|playground)(?:-pre|-gray)?\.
  */
 export function withMemosPlatformLanguage(href, locale) {
   const url = new URL(href)
+  if (platformPageWithoutSlash.test(url.pathname)) {
+    url.pathname += '/'
+  }
   url.searchParams.set('lang', locale === 'cn' ? 'cn' : 'en')
   return url.href
 }
