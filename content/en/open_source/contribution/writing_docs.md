@@ -426,7 +426,7 @@ Use `card-group` to arrange cards in a grid layout. `card-group` is ideal for di
     ---
     icon: ri:database-2-line
     title: KVCacheMemory Only
-    to: /open_source/getting_started/examples#example-3-kvcachememory-only
+    to: /open_source/getting_started/examples#example-4-kvcachememory-only
     ---
     Speed up sessions with short-term KV cache for fast context injection.
     ::::
@@ -435,7 +435,7 @@ Use `card-group` to arrange cards in a grid layout. `card-group` is ideal for di
     ---
     icon: hugeicons:share-07
     title: Hybrid TreeText + KVCache
-    to: /open_source/getting_started/examples#example-4-hybrid
+    to: /open_source/getting_started/examples#example-5-hybrid
     ---
     Combine explainable graph memory with fast KV caching in a single MemCube.
     ::::
@@ -467,7 +467,7 @@ Use Neo4j-backed hierarchical memory to build structured, multi-hop knowledge gr
 ---
 icon: ri:database-2-line
 title: KVCacheMemory Only
-to: /open_source/getting_started/examples#example-3-kvcachememory-only
+to: /open_source/getting_started/examples#example-4-kvcachememory-only
 ---
 Speed up sessions with short-term KV cache for fast context injection.
 :::
@@ -476,7 +476,7 @@ Speed up sessions with short-term KV cache for fast context injection.
 ---
 icon: hugeicons:share-07
 title: Hybrid TreeText + KVCache
-to: /open_source/getting_started/examples#example-4-hybrid
+to: /open_source/getting_started/examples#example-5-hybrid
 ---
 Combine explainable graph memory with fast KV caching in a single MemCube.
 :::

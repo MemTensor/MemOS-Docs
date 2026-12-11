@@ -415,7 +415,7 @@ target: _blank
     ---
     icon: ri:play-line
     title: 最简Pipeline 
-    to: /open_source/getting_started/examples#example-1-minimal-pipeline
+    to: /open_source/getting_started/examples#示例-1最简pipeline
     ---
     最小可用Pipeline  — 添加、搜索、更新和导出明文记忆。
     ::::
@@ -433,7 +433,7 @@ target: _blank
     ---
     icon: ri:database-2-line
     title: 仅 KVCacheMemory
-    to: /open_source/getting_started/examples#example-3-kvcachememory-only
+    to: /open_source/getting_started/examples#示例-4仅-kvcachememory
     ---
     通过短期 KV cache加速会话，实现快速上下文注入。
     ::::
@@ -456,7 +456,7 @@ target: _blank
 ---
 icon: ri:play-line
 title: 最简Pipeline 示例
-to: /open_source/getting_started/examples#example-1-minimal-pipeline
+to: /open_source/getting_started/examples#示例-1最简pipeline
 ---
 最小可运行的Pipeline 示例——添加、搜索、更新及导出明文记忆。
 :::
@@ -474,7 +474,7 @@ to: /open_source/getting_started/examples#example-2-treetextmemory-only
 ---
 icon: ri:database-2-line
 title: 仅使用 KVCacheMemory
-to: /open_source/getting_started/examples#example-3-kvcachememory-only
+to: /open_source/getting_started/examples#示例-4仅-kvcachememory
 ---
 通过短期KV cache加速会话，实现快速上下文注入。
 :::

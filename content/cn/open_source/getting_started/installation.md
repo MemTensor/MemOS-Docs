@@ -345,7 +345,7 @@ cd MemOS
 touch .env
 ```
 
-2. .env 内容，快速配置请见 docker 安装下的[env 配置](/open_source/getting_started/installation#2.-.env-内容)
+2. .env 内容，快速配置请见 docker 安装下的[env 配置](/open_source/getting_started/installation#_2-env-内容)
 .env详细配置请见[env配置](/open_source/getting_started/rest_api_server/#本地运行)
 
 ::note

@@ -6,7 +6,7 @@ desc: MemOS treats memory as a first-class citizen. Its core design revolves aro
 ## Overview
 
 * [MOS (Memory Operating System)](#mos-memory-operating-system)
-* [MemCube](#️memcube)
+* [MemCube](#memcube)
 * [Memory Types](#memory-types)
 * [Cross-Cutting Concepts](#cross-cutting-concepts)
 
