@@ -439,8 +439,8 @@ Use `card-group` to arrange cards in a grid layout. `card-group` is ideal for di
     ::::card
     ---
     icon: ri:tree-line
-    title: TreeTextMemory Only
-    to: /open_source/getting_started/examples#example-2-treetextmemory-only
+    title: Configure TreeTextMemory
+    to: /open_source/modules/memories/tree_textual_memory#initialize-treetextmemory
     ---
     Use Neo4j-backed hierarchical memory to build structured, multi-hop knowledge graphs.
     ::::
@@ -480,8 +480,8 @@ The smallest working pipeline — add, search, update and dump plaintext memorie
 :::card
 ---
 icon: ri:tree-line
-title: TreeTextMemory Only
-to: /open_source/getting_started/examples#example-2-treetextmemory-only
+title: Configure TreeTextMemory
+to: /open_source/modules/memories/tree_textual_memory#initialize-treetextmemory
 ---
 Use Neo4j-backed hierarchical memory to build structured, multi-hop knowledge graphs.
 :::

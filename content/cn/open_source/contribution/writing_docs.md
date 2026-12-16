@@ -423,8 +423,8 @@ target: _blank
     ::::card
     ---
     icon: ri:tree-line
-    title: 仅 TreeTextMemory
-    to: /open_source/getting_started/examples#example-2-treetextmemory-only
+    title: 配置 TreeTextMemory
+    to: /open_source/modules/memories/tree_textual_memory#初始化-treetextmemory
     ---
     使用基于 Neo4j 的分层记忆，构建结构化、多跳的知识图谱。
     ::::
@@ -441,8 +441,8 @@ target: _blank
     ::::card
     ---
     icon: hugeicons:share-07
-    title: 混合 TreeText + KVCache
-    to: /open_source/getting_started/examples#example-4-hybrid
+    title: TreeTextMemory 与 KVCacheMemory 混合示例（英文）
+    to: { path: /docs/en/open_source/getting_started/examples/, hash: '#example-5-hybrid' }
     ---
     在单一 MemCube 中结合可解释的图记忆与快速 KV cache。
     ::::
@@ -464,8 +464,8 @@ to: /open_source/getting_started/examples#示例-1最简pipeline
 :::card
 ---
 icon: ri:tree-line
-title: 仅使用 TreeTextMemory
-to: /open_source/getting_started/examples#example-2-treetextmemory-only
+title: 配置 TreeTextMemory
+to: /open_source/modules/memories/tree_textual_memory#初始化-treetextmemory
 ---
 使用基于 Neo4j 的层级记忆构建结构化的多跳知识图谱。
 :::
@@ -482,8 +482,8 @@ to: /open_source/getting_started/examples#示例-4仅-kvcachememory
 :::card
 ---
 icon: hugeicons:share-07
-title: 混合使用 TreeText 和 KVCache
-to: /open_source/getting_started/examples#example-4-hybrid
+title: TreeTextMemory 与 KVCacheMemory 混合示例（英文）
+to: { path: /docs/en/open_source/getting_started/examples/, hash: '#example-5-hybrid' }
 ---
 在单一 MemCube 中结合可解释的图记忆与高速KV cache。
 :::
