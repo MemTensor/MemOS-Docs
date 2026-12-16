@@ -20,6 +20,9 @@ MemOS 为 AI 应用提供了两种“记忆”解决方案。您可以选择�
 
 
 
+<span id="_2-selection-guide" class="block scroll-mt-(--ui-header-height)" aria-hidden="true">
+</span>
+
 ## 2. 选择指南
 
 ### 选择 MemOS 云平台
@@ -33,6 +36,9 @@ MemOS 为 AI 应用提供了两种“记忆”解决方案。您可以选择�
 *   **高级功能**：知识库与持续对话能力全量开放于 API，实现更灵活的自定义与深度集成。
 
 
+
+<span id="choose-memos-open-source" class="block scroll-mt-(--ui-header-height)" aria-hidden="true">
+</span>
 
 ### 选择 MemOS 开源方案
 

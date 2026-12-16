@@ -65,6 +65,9 @@ MemOS 支持几种专门的记忆类型以满足不同需求：
  - **应用场景**：多轮对话上下文、频繁访问的背景信息
  - **生命周期**：短期有效，会话级保持
 
+<span id="_3-plaintext-memory" class="block scroll-mt-(--ui-header-height)" aria-hidden="true">
+</span>
+
 #### 3. 明文记忆
 
 结构化或非结构化知识块；可编辑、可追溯，适合快速更新、个性化和多代理共享。
