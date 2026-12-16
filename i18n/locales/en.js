@@ -61,7 +61,8 @@ export default {
     wechatGroup: 'WeChat group'
   },
   homepage: {
-    title: 'Don\'t let your AI forget again, Empower it with MemOS!',
+    title: "MemOS Docs {'|'} Quickstart, API Reference, and Self-Hosting by MemTensor",
+    seoDescription: 'Get started with MemOS Cloud, browse the API reference, or deploy open-source MemOS on your own infrastructure.',
     titlePrefix: 'Don\'t let your AI forget again, Empower it with',
     titleSuffix: '!',
     description: 'Guides from onboarding through production deployment—integrate MemOS in the shortest time.',

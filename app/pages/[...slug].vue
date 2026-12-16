@@ -114,12 +114,12 @@ const links = computed(() => {
   })
 })
 
-useHead({
-  title: page.value?.title,
+useHead(() => ({
+  title: page.value?.seoTitle ?? page.value?.title,
   meta: [
-    { name: 'description', content: page.value?.description }
+    { name: 'description', content: page.value?.seoDescription ?? page.value?.description }
   ]
-})
+}))
 </script>
 
 <template>

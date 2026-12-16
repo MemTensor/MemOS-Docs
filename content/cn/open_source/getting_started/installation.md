@@ -1,6 +1,8 @@
 ---
 title: "安装指南"
 desc: "MemOS 完整安装指南。"
+seoTitle: MemOS 开源版安装指南｜Docker 与本地部署 · 记忆张量
+seoDescription: 按步骤配置并运行 MemOS 开源版，完成 Docker 或本地安装，启动记忆 API 服务。
 ---
 
 

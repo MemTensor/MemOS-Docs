@@ -15,7 +15,10 @@ const { t, rt, tm, locale } = useI18n()
 const { localize: localePath } = useDocsPaths()
 const localeItems = computed(() => tm('homepage.items') as ItemProps[])
 
-useHead({ title: () => t('homepage.title') })
+useHead(() => ({
+  title: t('homepage.title'),
+  meta: [{ name: 'description', content: t('homepage.seoDescription') }]
+}))
 const rawItems = computed<HomeRouteItem[]>(() => [
   { to: '/memos_cloud/introduction/mem_production', icon: 'i-ri-brain-line' },
   { to: '/memos_cloud/getting_started/quick_start', icon: 'i-ri-file-cloud-fill' },

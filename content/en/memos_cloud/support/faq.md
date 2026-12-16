@@ -57,7 +57,7 @@ For upload, binding, and processing status, see [Knowledge Base](/memos_cloud/fe
 First identify which limit was reached:
 
 - Single input or output is too long: reduce the current input, history, or expected output.
-- API call quota is exhausted: wait for quota recovery or request more quota.
+- API call quota is exhausted: During the limited-time free offer, your plan upgrades automatically when your usage meets the upgrade criteria. If you still see a quota error, check your remaining quota in the API Console.
 - Too many requests in a short period: reduce request frequency and avoid repeated retries.
 
 For quota details, see [Quotas and Limits](/memos_cloud/support/limit).

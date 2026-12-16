@@ -8,8 +8,7 @@ desc: Register and log in to enjoy free quota, facilitating quick experience and
 
 ![image.png](https://cdn.memtensor.com.cn/img/1766630472243_emn5fx_compressed.png)
 
-MemOS Cloud Services currently provides multiple pricing plans, from the free tier to the enterprise tier, to meet the needs of teams of different sizes. All plans are currently free for a limited time. Visit [MemOS Pricing page](https://memos.openmem.net/en/pricing) to apply for the plan that fits your needs.
-Take action now and use MemOS Cloud Services to support the growth of your projects.
+During the limited-time free offer, MemOS Cloud automatically upgrades your plan when your usage meets the upgrade criteria. See the [pricing page](https://memos.memtensor.com/en/pricing/) for each plan’s monthly quota.
 
 ::note
 **Note**
