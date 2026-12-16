@@ -452,10 +452,10 @@ results = custom_db.search_by_custom_field("special_value")
 
 ## Reference Resources
 
-- [Apache AGE Official Documentation](https://age.apache.org/)
-- [PostgreSQL Connection Pool Documentation](https://www.psycopg.org/docs/pool.html)
-- [PolarDB Official Documentation](https://www.alibabacloud.com/product/polardb)
-- [MemOS GitHub Repository](https://github.com/MemOS-AI/MemOS)
+- [Apache AGE Official Documentation](https://age.apache.org/){target="_blank"}
+- [PostgreSQL Connection Pool Documentation](https://www.psycopg.org/docs/pool.html){target="_blank"}
+- [PolarDB Official Documentation](https://www.alibabacloud.com/product/polardb){target="_blank"}
+- [MemOS GitHub Repository](https://github.com/MemTensor/MemOS){target="_blank"}
 
 ## Next Steps
 

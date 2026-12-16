@@ -449,10 +449,10 @@ results = custom_db.search_by_custom_field("special_value")
 
 ## 参考资源
 
-- [Apache AGE 官方文档](https://age.apache.org/)
-- [PostgreSQL 连接池文档](https://www.psycopg.org/docs/pool.html)
-- [PolarDB 官方文档](https://www.alibabacloud.com/product/polardb)
-- [MemOS GitHub 仓库](https://github.com/MemOS-AI/MemOS)
+- [Apache AGE 官方文档](https://age.apache.org/){target="_blank"}
+- [PostgreSQL 连接池文档](https://www.psycopg.org/docs/pool.html){target="_blank"}
+- [PolarDB 官方文档](https://www.alibabacloud.com/product/polardb){target="_blank"}
+- [MemOS GitHub 仓库](https://github.com/MemTensor/MemOS){target="_blank"}
 
 ## 下一步
 

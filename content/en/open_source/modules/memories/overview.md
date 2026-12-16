@@ -269,7 +269,7 @@ Fetch real-time information from the web and add to memory:
 
 - [API Reference](/api)
 - [Best Practices Guide](/best-practices)
-- [Example Code Repository](https://github.com/MemOS/examples)
+- [Example Code Repository](https://github.com/MemTensor/MemOS/tree/main/examples)
 - [FAQ](/faq)
 
 ---
