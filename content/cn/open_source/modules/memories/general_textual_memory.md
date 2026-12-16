@@ -11,9 +11,9 @@ desc: "`GeneralTextMemory` 是MemOS中一个灵活的、基于向量的明文记
   - [核心方法](#核心方法)
 - [文件存储](#文件存储)
 - [示例用法](#示例用法)
-- [扩展与进阶](#扩展与进阶)
-  - [互联网检索](#互联网检索)
-  - [MultiModal Reader](#multimodal-reader)
+- [扩展与进阶](./overview#高级功能)
+  - [互联网检索](./tree_textual_memory#从互联网检索记忆可选)
+  - [MultiModal Reader](./tree_textual_memory#使用-multimodalstructmemreader高级)
 - [开发者注意事项](#开发者注意事项)
 
 

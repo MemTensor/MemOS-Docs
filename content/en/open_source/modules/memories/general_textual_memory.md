@@ -12,8 +12,8 @@ desc: "`GeneralTextMemory` is a flexible, vector-based textual memory module in 
   - [Core Methods](#core-methods)
 - [File Storage](#file-storage)
 - [Example Usage](#example-usage)
-- [Extension: Internet Retrieval](#extension-internet-retrieval)
-- [Advanced: Using MultiModal Reader](#advanced-using-multimodal-reader)
+- [Extension: Internet Retrieval](./tree_textual_memory#retrieve-memories-from-the-internet-optional)
+- [Advanced: Using MultiModal Reader](./tree_textual_memory#using-multimodalstructmemreader-advanced)
 - [Developer Notes](#developer-notes)
 
 

@@ -67,17 +67,31 @@ When adding images to your documentation, you can use several methods to referen
 
 For images stored in the `public/assets` directory, use the `Base64Image` component. This component provides better performance by embedding the image directly in the page:
 
+::code-preview
+  :::base64-image{src="/assets/memos-architecture.png" alt="MemOS Architecture"}
+  :::
+
+#code
 ```mdc
 :Base64Image{src="/assets/memos-architecture.png" alt="MemOS Architecture"}
 ```
+::
 
 #### Remote Images with Markdown Syntax
 
 For remote images (hosted on external servers), use standard Markdown image syntax:
 
+::code-preview
+---
+class: "[&>div]:*:my-0"
+---
+  ![MemOS Architecture](https://statics.memtensor.com.cn/memos/memos-architecture.png)
+
+#code
 ```markdown
 ![MemOS Architecture](https://statics.memtensor.com.cn/memos/memos-architecture.png)
 ```
+::
 
 ### Steps
 
@@ -149,8 +163,17 @@ class: "[&>div]:*:w-full"
   Tip:
   
   - If you switch branches or dependencies change, you may need to **re-run `make install`** to keep the environment consistent.
-  :::
   
+  #### Install MemOS
+
+  ```bash
+  pip install MemoryOS
+  ```
+
+  #### Create a Minimal Config
+
+  For this Quick Start, we'll use the built-in GeneralTextMemory.
+
   ```python
   from memos.configs.mem_os import MOSConfig
   

@@ -152,7 +152,21 @@ useHead(() => ({
   link: [
     { rel: 'icon', href: docsIntegrated ? '/docs/icon.svg' : '/icon.svg' },
     { rel: 'author', type: 'text/plain', href: llmsPath.value }
-  ]
+  ],
+  script: docsIntegrated ? [{
+    key: 'memos-website',
+    type: 'application/ld+json',
+    textContent: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': `${docsCanonicalOrigin}/#website`,
+      url: `${docsCanonicalOrigin}/`,
+      name: 'MemOS',
+      publisher: {
+        '@id': 'https://memtensor.com/#organization'
+      }
+    })
+  }] : []
 }))
 
 useHead(() => ({
