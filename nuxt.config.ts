@@ -4,12 +4,13 @@ import type { NuxtConfig } from '@nuxt/schema'
 import { addTemplate } from 'nuxt/kit'
 import pkg from './package.json'
 import { getCnRoutes, getCnApiReferenceRoutes, getEnRoutes, getMemosDocPages } from './scripts/extract-routes.mjs'
-import { legacyDocsOrigin, localizeMemosDashboardLinks, memosDashboardOrigin, memosDocPath, memosDocsOrigins, memosDocsOutput, memosDocsPrefix, memosProductOrigin } from './shared/docs-routing.mjs'
+import { legacyDocsOrigin, localizeMemosDashboardLinks, localizeMemosExampleFileLinks, memosDashboardOrigin, memosDocPath, memosDocsOrigins, memosDocsOutput, memosDocsPrefix, memosProductOrigin } from './shared/docs-routing.mjs'
 
 const cnRoutes = getCnRoutes()
 const cnApiRoutes = getCnApiReferenceRoutes()
 // Get locale from command line arguments or environment variable
 const env = process.env.NUXT_ENV_CONFIG || 'prod'
+const homeDomain = memosProductOrigin(env)
 const dashboardUrl = process.env.NUXT_PUBLIC_DASHBOARD_URL || memosDashboardOrigin(env)
 
 const envConfig = await import(`./envConfig/config.${env}.ts`).then(m => m.default).catch(() => {
@@ -81,7 +82,7 @@ const config: NuxtConfig = {
       dashboardUrl,
       docsIntegrated,
       docsCanonicalOrigin,
-      homeDomain: memosProductOrigin(env),
+      homeDomain,
       version: pkg.version,
       apiBase: 'https://apigw.memtensor.cn'
     }
@@ -158,6 +159,9 @@ const config: NuxtConfig = {
 
   hooks: {
     'content:file:beforeParse'({ file, collection }) {
+      if (file.extension === '.md') {
+        file.body = localizeMemosExampleFileLinks(file.body, homeDomain)
+      }
       if (collection.name === 'dashboardApi') {
         file.body = localizeMemosDashboardLinks(file.body, dashboardUrl)
       }

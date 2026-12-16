@@ -35,6 +35,12 @@ export function localizeMemosDashboardLinks(text, dashboardUrl) {
   return text.replace(dashboardUrlPattern, (_, prefix) => prefix + dashboardUrl)
 }
 
+/** Resolve copyable example attachments using the documentation build's product origin. */
+export function localizeMemosExampleFileLinks(text, homeDomain) {
+  const directory = `/${memosDocsPrefix}/assets/examples/`
+  return text.replaceAll(`@${directory}`, `@${homeDomain}${directory}`)
+}
+
 const platformUrl = /^https?:\/\/memos-(?:dashboard|playground)(?:-pre|-gray)?\.openmem\.net(?=[/?#]|$)/i
 const platformPageWithoutSlash = /^\/(?:cn\/)?(?:quickstart|apikeys|projects|knowledgeBase|memoryList|skill|login|main\/service)$/
 
@@ -174,7 +180,7 @@ export function localizeMemosHtmlLinks(html, localizeLink) {
  * @param {{ docsIntegrated: boolean, homeDomain: string, rootRelative?: boolean, docPages?: Set<string> }} options
  */
 export function localizeMemosMarkdownLinks(text, locale, { docsIntegrated, homeDomain, rootRelative = false, docPages }) {
-  return text.replace(/(\]\()([^\s)]+)(?=\s|\))/g, (_, start, href) => {
+  return localizeMemosExampleFileLinks(text, homeDomain).replace(/(\]\()([^\s)]+)(?=\s|\))/g, (_, start, href) => {
     let path = href
     if (docsIntegrated && (rootRelative || legacyDocsUrl.test(href))) {
       path = docPages ? memosContentDocPath(href, locale, docPages) : memosDocPath(href, locale)
@@ -185,12 +191,13 @@ export function localizeMemosMarkdownLinks(text, locale, { docsIntegrated, homeD
 }
 
 /**
- * Localize Markdown and HTML links in generated documentation outside fenced examples.
+ * Localize example attachments and keep prose link rewrites outside fenced examples.
  * @param {string} text
  * @param {string} locale
  * @param {{ homeDomain: string, docPages?: Set<string> }} options
  */
 export function localizeMemosExportLinks(text, locale, { homeDomain, docPages }) {
+  text = localizeMemosExampleFileLinks(text, homeDomain)
   const rewrite = (prose) => {
     const markdown = localizeMemosMarkdownLinks(prose, locale, {
       docsIntegrated: true, homeDomain, rootRelative: true, docPages
