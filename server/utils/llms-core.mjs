@@ -1,7 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import yaml from 'js-yaml'
-import { legacyDocPath, legacyDocsOrigin, localizeMemosDashboardLinks, localizeMemosExportLinks, localizeMemosMarkdownLinks, memosDashboardOrigin, memosDocPath, memosDocsDirectories, memosProductOrigin } from '../../shared/docs-routing.mjs'
+import { getMemosDocLanguageVersions, legacyDocsOrigin, localizeMemosDashboardLinks, localizeMemosExportLinks, localizeMemosMarkdownLinks, memosDashboardOrigin, memosDocPath, memosDocsDirectories, memosProductOrigin } from '../../shared/docs-routing.mjs'
 import { fileURLToPath } from 'url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -328,35 +328,39 @@ export function generateLlmsFullTxt(locales = ['en', 'cn'], integrated = false, 
   return localizeMemosDashboardLinks(text, dashboardUrl)
 }
 
+function sitemapRoutesForLocale(locale, integrated) {
+  const routes = flattenEntries(parseSettingsNav(locale, integrated).sections).map(entry => entry.url)
+  if (integrated) routes.unshift(memosDocPath('/', locale), memosDocPath('/changelog', locale))
+  return routes.map(route => route.replace(/\/$/, '') + '/')
+}
+
+export function getMemosSitemapRoutes(locales = ['cn', 'en']) {
+  return new Set(locales.flatMap(locale => sitemapRoutesForLocale(locale, true)))
+}
+
 export function generateSitemapXml(siteUrl = legacyDocsOrigin, locales = ['en', 'cn'], integrated = false, hasPage = () => true) {
-  const normalizeRoute = route => route.replace(/\/$/, '') + '/'
-  const routesByLocale = new Map((integrated ? ['cn', 'en'] : locales).map((locale) => {
-    const entries = flattenEntries(parseSettingsNav(locale, integrated).sections)
-    const routes = entries.map(entry => entry.url)
-    if (integrated) routes.unshift(memosDocPath('/', locale), memosDocPath('/changelog', locale))
-    return [locale, new Set(routes.map(normalizeRoute).filter(hasPage))]
-  }))
-  const legacyRoutes = integrated ? [] : ['/', '/cn/', '/changelog/', '/cn/changelog/'].filter(hasPage)
-  const routes = new Set([...legacyRoutes, ...locales.flatMap(locale => [...routesByLocale.get(locale)])])
+  const publishedPages = integrated ? new Set([...getMemosSitemapRoutes()].filter(hasPage)) : new Set()
+  const legacyRoutes = integrated ? [] : ['/', '/cn/', '/changelog/', '/cn/changelog/']
+  const routes = new Set([
+    ...legacyRoutes,
+    ...locales.flatMap(locale => sitemapRoutesForLocale(locale, integrated))
+  ].filter(hasPage))
 
   const escapeXml = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;')
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
   const absoluteUrl = route => escapeXml(new URL(route, siteUrl).href)
   const entries = [...routes].map((route) => {
     const loc = `<loc>${absoluteUrl(route)}</loc>`
-    if (integrated) {
-      const original = legacyDocPath(route).replace(/^\/cn(?=\/|$)/, '') || '/'
-      const chinese = memosDocPath(original, 'cn')
-      const english = memosDocPath(original, 'en')
-      if (routesByLocale.get('cn').has(chinese) && routesByLocale.get('en').has(english)) {
-        return `  <url>
+    const alternates = getMemosDocLanguageVersions(route, publishedPages)
+    if (!alternates.length) return `  <url>${loc}</url>`
+
+    const alternateLinks = alternates.map(({ hreflang, path }) =>
+      `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${absoluteUrl(path)}" />`
+    ).join('\n')
+    return `  <url>
     ${loc}
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="${absoluteUrl(chinese)}" />
-    <xhtml:link rel="alternate" hreflang="en" href="${absoluteUrl(english)}" />
+${alternateLinks}
   </url>`
-      }
-    }
-    return `  <url>${loc}</url>`
   })
 
   const alternateNamespace = integrated ? ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' : ''

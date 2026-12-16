@@ -4,8 +4,8 @@ import { useI18n } from 'vue-i18n'
 import { memosDocPath } from '~~/shared/docs-routing.mjs'
 
 const route = useRoute()
-const { docsIntegrated, legacyPath, localize } = useDocsPaths()
-const { docsCanonicalOrigin } = useRuntimeConfig().public
+const { docsIntegrated, languageVersions, legacyPath, localize } = useDocsPaths()
+const { docsCanonicalOrigin, env } = useRuntimeConfig().public
 const llmsPath = computed(() => docsIntegrated ? localize('/llms.txt') : '/llms.txt')
 const llmsFullPath = computed(() => docsIntegrated ? localize('/llms-full.txt') : '/llms-full.txt')
 
@@ -157,7 +157,14 @@ useHead(() => ({
 
 useHead(() => ({
   link: [
-    { rel: 'canonical', href: `${docsCanonicalOrigin}${route.path.endsWith('/') ? route.path : `${route.path}/`}` }
+    { rel: 'canonical', href: `${docsCanonicalOrigin}${route.path.endsWith('/') ? route.path : `${route.path}/`}` },
+    ...(docsIntegrated && env === 'prod'
+      ? languageVersions(route.path).map(({ hreflang, path }) => ({
+          rel: 'alternate',
+          hreflang,
+          href: docsCanonicalOrigin + path
+        }))
+      : [])
   ],
   htmlAttrs: {
     lang: locale.value === 'cn' ? 'zh-CN' : 'en'

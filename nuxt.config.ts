@@ -3,7 +3,8 @@ import yaml from '@rollup/plugin-yaml'
 import type { NuxtConfig } from '@nuxt/schema'
 import { addTemplate } from 'nuxt/kit'
 import pkg from './package.json'
-import { getCnRoutes, getCnApiReferenceRoutes, getEnRoutes, getMemosDocPages } from './scripts/extract-routes.mjs'
+import { getCnRoutes, getCnApiReferenceRoutes, getMemosDocPages } from './scripts/extract-routes.mjs'
+import { getMemosSitemapRoutes } from './server/utils/llms-core.mjs'
 import { legacyDocsOrigin, localizeMemosDashboardLinks, localizeMemosExampleFileLinks, memosDashboardOrigin, memosDocPath, memosDocsOrigins, memosDocsOutput, memosDocsPrefix, memosProductOrigin } from './shared/docs-routing.mjs'
 
 const cnRoutes = getCnRoutes()
@@ -24,8 +25,15 @@ const docsIntegrated = process.env.NUXT_DOCS_TARGET === 'memos'
 const docsCanonicalOrigin = docsIntegrated ? memosDocsOrigins.prod : legacyDocsOrigin
 const preview = docsIntegrated && env === 'pre'
 const legacyRoutes = ['/', '/cn', ...cnRoutes, ...cnApiRoutes]
+const memosPublishedDocPages = docsIntegrated ? getMemosSitemapRoutes() : new Set<string>()
+if (docsIntegrated) {
+  // Both NebulaGraph articles are public through the memory overview pages.
+  for (const locale of ['cn', 'en']) {
+    memosPublishedDocPages.add(memosDocPath('/open_source/modules/memories/nebula_graph_db', locale))
+  }
+}
 const prerenderRoutes = docsIntegrated
-  ? [...legacyRoutes, ...getEnRoutes(), '/changelog', '/cn/changelog'].map(path => memosDocPath(path))
+  ? [...new Set([...memosPublishedDocPages, ...legacyRoutes.map(path => memosDocPath(path))])]
   : legacyRoutes
 
 const config: NuxtConfig = {
@@ -58,8 +66,12 @@ const config: NuxtConfig = {
       addTemplate({
         filename: 'memos-doc-pages.mjs',
         getContents: () => {
-          const pages = docsIntegrated ? [...getMemosDocPages()] : []
-          return 'export const memosDocPages = new Set(' + JSON.stringify(pages) + ')'
+          const pages = docsIntegrated ? getMemosDocPages() : new Set<string>()
+          const publishedPages = [...memosPublishedDocPages].filter(path => pages.has(path))
+          return [
+            `export const memosDocPages = new Set(${JSON.stringify([...pages])})`,
+            `export const memosPublishedDocPages = new Set(${JSON.stringify(publishedPages)})`
+          ].join('\n')
         },
         write: true
       })

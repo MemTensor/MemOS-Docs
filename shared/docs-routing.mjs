@@ -133,6 +133,26 @@ export function memosDocPath(href, locale = 'en') {
 }
 
 /**
+ * Return both canonical language versions of a published document containing a translation.
+ * @param {string} path The current document path, excluding query and hash.
+ * @param {Set<string>} publishedPages
+ */
+export function getMemosDocLanguageVersions(path, publishedPages) {
+  const current = path.endsWith('/') ? path : path + '/'
+  if (!publishedPages.has(current)) return []
+
+  const contentPath = legacyDocPath(current).replace(/^\/cn(?=\/|$)/, '') || '/'
+  const chinese = memosDocPath(contentPath, 'cn')
+  const english = memosDocPath(contentPath, 'en')
+  if (!publishedPages.has(chinese) || !publishedPages.has(english)) return []
+
+  return [
+    { locale: 'cn', hreflang: 'zh-CN', path: chinese },
+    { locale: 'en', hreflang: 'en', path: english }
+  ]
+}
+
+/**
  * Resolve a document's content link in the source page's language when that page exists.
  * @param {string} href
  * @param {string} locale
