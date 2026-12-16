@@ -1,17 +1,28 @@
 <script setup lang="ts">
+import { memosDocAnchorTranslations } from '#build/memos-doc-pages.mjs'
+
 const { locale, setLocale } = useI18n()
 const route = useRoute()
 const { docsIntegrated, languageVersions, localize } = useDocsPaths()
+
+// The prerendered URL has no fragment or visitor query.
+const locationReady = ref(false)
+onMounted(() => {
+  locationReady.value = true
+})
 
 const targetLocale = computed(() => locale.value === 'cn' ? 'en' : 'cn')
 
 const targetLocation = computed(() => {
   if (!docsIntegrated) return undefined
-  const translation = languageVersions(route.path).find(version => version.locale === targetLocale.value)
+  const versions = languageVersions(route.path)
+  const translation = versions.find(version => version.locale === targetLocale.value)
+  const current = versions.find(version => version.locale === locale.value)
+  const anchor = current && memosDocAnchorTranslations.get(current.path)?.get(route.hash.slice(1))
   return {
     path: translation?.path ?? localize('/', targetLocale.value),
-    query: route.query,
-    hash: translation ? route.hash : ''
+    query: locationReady.value ? route.query : undefined,
+    hash: locationReady.value && anchor ? `#${anchor}` : ''
   }
 })
 

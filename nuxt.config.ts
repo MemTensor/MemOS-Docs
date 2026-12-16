@@ -4,6 +4,7 @@ import type { NuxtConfig } from '@nuxt/schema'
 import { addTemplate } from 'nuxt/kit'
 import pkg from './package.json'
 import { getCnRoutes, getCnApiReferenceRoutes, getMemosDocPages } from './scripts/extract-routes.mjs'
+import { getMemosDocAnchorTranslations } from './scripts/memos-doc-anchors.mjs'
 import { getMemosSitemapRoutes } from './server/utils/llms-core.mjs'
 import { legacyDocsOrigin, localizeMemosDashboardLinks, localizeMemosExampleFileLinks, memosDashboardOrigin, memosDocPath, memosDocsOrigins, memosDocsOutput, memosDocsPrefix, memosProductOrigin } from './shared/docs-routing.mjs'
 
@@ -65,12 +66,14 @@ const config: NuxtConfig = {
     function mountMemosDocs(_options, nuxt) {
       addTemplate({
         filename: 'memos-doc-pages.mjs',
-        getContents: () => {
+        getContents: async () => {
           const pages = docsIntegrated ? getMemosDocPages() : new Set<string>()
-          const publishedPages = [...memosPublishedDocPages].filter(path => pages.has(path))
+          const publishedPages = new Set([...memosPublishedDocPages].filter(path => pages.has(path)))
+          const anchorTranslations = docsIntegrated ? await getMemosDocAnchorTranslations(publishedPages) : []
           return [
             `export const memosDocPages = new Set(${JSON.stringify([...pages])})`,
-            `export const memosPublishedDocPages = new Set(${JSON.stringify(publishedPages)})`
+            `export const memosPublishedDocPages = new Set(${JSON.stringify([...publishedPages])})`,
+            `export const memosDocAnchorTranslations = new Map(${JSON.stringify(anchorTranslations)}.map(([path, entries]) => [path, new Map(entries)]))`
           ].join('\n')
         },
         write: true
