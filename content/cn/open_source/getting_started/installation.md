@@ -348,7 +348,7 @@ touch .env
 ```
 
 2. .env 内容，快速配置请见 docker 安装下的[env 配置](/open_source/getting_started/installation#_2-env-内容)
-.env详细配置请见[env配置](/open_source/getting_started/rest_api_server/#本地运行)
+.env详细配置请见[env配置](/open_source/getting_started/rest_api_server/#_2配置环境变量)
 
 ::note
 **请注意**<br>
@@ -508,7 +508,7 @@ touch .env
 ```
 
 2. 示例 .env 内容
-.env详细配置请见[env配置](/open_source/getting_started/rest_api_server)
+.env详细配置请见[env配置](/open_source/getting_started/rest_api_server/#_2配置环境变量)
 
 有关详细的开发环境设置、工作流程指南和贡献最佳实践，请参阅我们的 [贡献指南](/open_source/contribution/overview)。
 

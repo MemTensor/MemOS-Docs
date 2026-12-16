@@ -3,7 +3,7 @@ title: REST API Server
 desc: MemOS provides a REST API service written using FastAPI. Users can perform all operations via REST interfaces.
 ---
 
-![MemOS Architecture](https://cdn.memtensor.com.cn/img/memos_run_server_success_compressed.png)
+![MemOS Architecture](https://cdn.memtensor.com.cn/img/memos_run_server_success_compressed.png){width="1513" height="1136"}
 <div style="text-align: center; margin-top: 10px">APIs supported by MemOS REST API Server</div>  
 
 ### Features
