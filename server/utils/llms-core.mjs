@@ -225,6 +225,10 @@ export function generateLlmsTxt(locales = ['en', 'cn'], integrated = false, dash
       .replace('- **Locale**: links use their actual language paths. Chinese pages start with `/cn/`; some pages are available in only one language. Chinese documentation index: [/cn/llms.txt](/cn/llms.txt).', '- **Locale**: Chinese pages begin at [/docs/](/docs/) and English pages at [/docs/en/](/docs/en/). Some pages are available in only one language.')
       .replaceAll('/llms-full.txt', memosDocPath('/llms-full.txt', language))
       .replaceAll('/cn/api_docs/api.json', memosDocPath('/api_docs/api.json', language))
+    const quotaRow = language === 'cn'
+      ? '| 查看套餐额度与限制 | [配额和限制](/memos_cloud/support/limit) |'
+      : '| Check plan quotas and limits | [Limits](/memos_cloud/support/limit) |'
+    header = header.replace(/^\| API reference \|[^\r\n]*/m, line => line + '\n' + quotaRow)
     header = localizeMemosMarkdownLinks(header, language, { docsIntegrated: true, homeDomain, rootRelative: true })
   }
   const body = locales.map((locale) => {
