@@ -1,7 +1,7 @@
 import type { ContentNavigationItem } from '@nuxt/content'
 import enSettings from '../../content/en/settings.yml'
 import cnSettings from '../../content/cn/settings.yml'
-import { memosDocPath } from '~~/shared/docs-routing.mjs'
+import { memosBlogUrl, memosDocPath } from '~~/shared/docs-routing.mjs'
 
 interface ParsedTitle {
   icon?: string
@@ -27,7 +27,11 @@ type RawNav = string | Record<string, RawNav[] | string | RawNavGroup>
 
 // Recursively convert yml nav structure to @nuxt/content navigation structure
 const toContentNav = (node: RawNav, locale: string, integrated: boolean): ContentNavigationItem | null => {
-  const navPath = (stem: string) => integrated ? memosDocPath(`/${stem}`, locale) : locale === 'cn' ? `/cn/${stem}` : `/${stem}`
+  const navLink = (stem: string) => {
+    const path = integrated ? memosDocPath(`/${stem}`, locale) : locale === 'cn' ? `/cn/${stem}` : `/${stem}`
+    const blog = memosBlogUrl(path, locale)
+    return blog ? { path, to: blog } : { path }
+  }
 
   // String form: "(icon) title: path.md"
   if (typeof node === 'string') {
@@ -39,7 +43,7 @@ const toContentNav = (node: RawNav, locale: string, integrated: boolean): Conten
 
     return {
       title,
-      path: navPath(stem),
+      ...navLink(stem),
       stem,
       ...(icon ? { icon } : {}),
       framework: null,
@@ -76,7 +80,7 @@ const toContentNav = (node: RawNav, locale: string, integrated: boolean): Conten
     return {
       title,
       stem,
-      ...(childrenOrPath.path ? { path: navPath(stem) } : {}),
+      ...(childrenOrPath.path ? navLink(stem) : {}),
       ...(icon ? { icon } : {}),
       children: (childrenOrPath.children || [])
         .map(item => toContentNav(item, locale, integrated))
@@ -88,18 +92,18 @@ const toContentNav = (node: RawNav, locale: string, integrated: boolean): Conten
 
   const stem = (childrenOrPath as string).replace(/\.md$/, '')
   const isApiReference = stem.includes('api-reference') || stem.includes('dashboard/api')
-  const path = navPath(stem)
+  const link = navLink(stem)
 
   return {
     title,
-    path,
+    ...link,
     stem,
     ...(icon ? { icon } : {}),
     framework: null,
     module: null,
     class: [],
     // A route object preserves the canonical slash on new-tab links.
-    ...(isApiReference && integrated ? { to: { path } } : {}),
+    ...(isApiReference && integrated ? { to: { path: link.path } } : {}),
     target: isApiReference ? '_blank' : undefined
   }
 }
@@ -137,6 +141,14 @@ export const useContentNavigation = (locale: Ref<string>) => {
     }
   })
   return navigation
+}
+
+export function localizeBlogSearchNavigation(items: ContentNavigationItem[], locale: string): ContentNavigationItem[] {
+  return items.map(item => ({
+    ...item,
+    path: item.path ? memosBlogUrl(item.path, locale) ?? item.path : item.path,
+    children: item.children ? localizeBlogSearchNavigation(item.children, locale) : undefined
+  }))
 }
 
 // Flatten navigation tree into a linear list (pages only)
@@ -200,6 +212,7 @@ export const useSurroundWithDesc = async (
 
     return {
       ...item,
+      path: memosBlogUrl(item.path, locale) ?? item.path,
       description: docs[i]?.desc
         // Remove code blocks
         ?.replace(/(?:<code>|`)(.*?)(?:<\/code>|`)/g, '$1')

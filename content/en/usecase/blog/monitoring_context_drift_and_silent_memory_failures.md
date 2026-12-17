@@ -16,7 +16,7 @@ Anthropic’s Siren evaluation examined a separate question: would an agent reac
 
 ## Five signals to add to a memory dashboard
 
-Our [guide to monitoring a production agent memory service](/usecase/blog/production_agent_memory_service_metrics/) covers writes, retrieval, context assembly, and task outcomes. Once those events share a request ID, the following signals can help explain why a successful lookup led to a bad action.
+Our [guide to monitoring a production agent memory service](https://memtensor.com/en/blogs/production-agent-memory-service-metrics/) covers writes, retrieval, context assembly, and task outcomes. Once those events share a request ID, the following signals can help explain why a successful lookup led to a bad action.
 
 | **Metric** | **Failure mode caught** | **Required log fields** | **Practical alert trigger** |
 | --- | --- | --- | --- |

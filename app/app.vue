@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ContentNavigationItem } from '@nuxt/content'
 import { useI18n } from 'vue-i18n'
-import { memosDocPath } from '~~/shared/docs-routing.mjs'
+import { memosBlogUrl, memosDocPath } from '~~/shared/docs-routing.mjs'
 
 const route = useRoute()
 const { docsIntegrated, languageVersions, legacyPath, localize } = useDocsPaths()
@@ -15,7 +15,7 @@ const normalizedPath = computed(() => docsIntegrated ? localeFreePath(route.path
 const contentNavigation = useContentNavigation(locale)
 
 const searchNavigation = computed(() => {
-  return (contentNavigation.value || []).map((item, index) => ({
+  return localizeBlogSearchNavigation(contentNavigation.value || [], locale.value).map((item, index) => ({
     ...item,
     path: item.path || `search-group-${index}`
   }))
@@ -128,10 +128,10 @@ const { data: files } = useLazyAsyncData(`search`, () => queryCollectionSearchSe
 const processedFiles = computed(() => {
   if (!files.value) return []
 
-  return files.value.filter(file => file.id.startsWith(`/${locale.value}`)).map(file => ({
-    ...file,
-    id: docsIntegrated ? memosDocPath(file.id, locale.value) : locale.value === 'en' ? file.id.replace('/en', '') : file.id
-  }))
+  return files.value.filter(file => file.id.startsWith(`/${locale.value}`)).map((file) => {
+    const id = docsIntegrated ? memosDocPath(file.id, locale.value) : locale.value === 'en' ? file.id.replace('/en', '') : file.id
+    return { ...file, id: memosBlogUrl(id, locale.value) ?? id }
+  })
 })
 
 const isSupportCssOklch = (): boolean => {
@@ -169,14 +169,17 @@ useHead(() => ({
   }] : []
 }))
 
+const canonicalUrl = computed(() => memosBlogUrl(route.path, locale.value)
+  ?? `${docsCanonicalOrigin}${route.path.endsWith('/') ? route.path : `${route.path}/`}`)
+
 useHead(() => ({
   link: [
-    { rel: 'canonical', href: `${docsCanonicalOrigin}${route.path.endsWith('/') ? route.path : `${route.path}/`}` },
+    { rel: 'canonical', href: canonicalUrl.value },
     ...(docsIntegrated && env === 'prod'
       ? languageVersions(route.path).map(({ hreflang, path }) => ({
           rel: 'alternate',
           hreflang,
-          href: docsCanonicalOrigin + path
+          href: memosBlogUrl(path, locale.value) ?? docsCanonicalOrigin + path
         }))
       : [])
   ],

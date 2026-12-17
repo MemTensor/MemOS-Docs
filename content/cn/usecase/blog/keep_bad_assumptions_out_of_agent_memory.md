@@ -114,4 +114,4 @@ MemOS Cloud 在[记忆维护](https://memos-docs.openmem.net/cn/changelog/)中�
 
 ## 关于 MemTensor 与 MemOS
 
-MemTensor 为 AI 应用与 Agent 开发记忆基础设施，工作覆盖 [Memory³ 研究、MemOS、Agent 记忆基础设施和记忆原生模型研究](https://memos-docs.openmem.net/cn/usecase/blog/agent_memory_is_not_rag/)。MemOS 通过 API、开源组件和集成方案，将这些工作用于跨任务的信息存储、检索与维护。
+MemTensor 为 AI 应用与 Agent 开发记忆基础设施，工作覆盖 [Memory³ 研究、MemOS、Agent 记忆基础设施和记忆原生模型研究](https://memtensor.com/blogs/agent-memory-is-not-rag/)。MemOS 通过 API、开源组件和集成方案，将这些工作用于跨任务的信息存储、检索与维护。

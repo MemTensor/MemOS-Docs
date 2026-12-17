@@ -91,6 +91,29 @@ export function localizeProductLink(href, locale, memosOrigin) {
 }
 
 const legacyDocsUrl = /^https?:\/\/(?:memos-)?docs\.openmem\.net(?=[/?#]|$)/i
+const legacyBlogDocsUrl = /^https?:\/\/(?:memos-docs-cn\.openmem\.net|memos-docs\.memtensor\.net)(?=[/?#]|$)/i
+
+export function memosBlogIndexUrl(locale) {
+  return locale === 'cn' ? 'https://memtensor.com/blogs/' : 'https://memtensor.com/en/blogs/'
+}
+
+/** Resolve former MemOS blog links to the equivalent MemTensor blog page. */
+export function memosBlogUrl(href, locale) {
+  const relative = href.startsWith('/') && !href.startsWith('//')
+  if (!relative && !productUrl.test(href) && !legacyDocsUrl.test(href) && !legacyBlogDocsUrl.test(href)) return undefined
+
+  const url = new URL(href, legacyDocsOrigin)
+  const pathname = url.pathname.replace(/\/index\.html\/?$/, '').replace(/\/$/, '').replace(/\.md$/, '')
+  const match = pathname.match(/^\/(?:(cn|en)\/)?(?:(docs)\/(?:(cn|en)\/)?)?(?:usecase\/)?blog(?:\/([a-z0-9_-]+))?$/i)
+  if (!match) return undefined
+
+  const [, localePrefix, docsPrefix, docsLocale, slug] = match
+  const defaultLocale = docsPrefix || url.hostname === 'memos-docs-cn.openmem.net' ? 'cn' : relative ? locale : 'en'
+  const language = docsLocale || localePrefix || defaultLocale
+  const article = slug ? slug.replaceAll('_', '-') + '/' : ''
+  return memosBlogIndexUrl(language) + article + url.search + url.hash
+}
+
 const publishedDocsPath = /^\/docs(?:\/|$)/
 const docsFilePath = /\.(?:md|txt|json|xml|svg|png|jpe?g|webp|gif|pdf)$/i
 
@@ -201,6 +224,9 @@ export function localizeMemosHtmlLinks(html, localizeLink) {
  */
 export function localizeMemosMarkdownLinks(text, locale, { docsIntegrated, homeDomain, rootRelative = false, docPages }) {
   return localizeMemosExampleFileLinks(text, homeDomain).replace(/(\]\()([^\s)]+)(?=\s|\))/g, (_, start, href) => {
+    const blog = memosBlogUrl(href, locale)
+    if (blog) return start + blog
+
     let path = href
     if (docsIntegrated && (rootRelative || legacyDocsUrl.test(href))) {
       path = docPages ? memosContentDocPath(href, locale, docPages) : memosDocPath(href, locale)
@@ -223,6 +249,9 @@ export function localizeMemosExportLinks(text, locale, { homeDomain, docPages })
       docsIntegrated: true, homeDomain, rootRelative: true, docPages
     })
     return localizeMemosHtmlLinks(markdown, (href) => {
+      const blog = memosBlogUrl(href, locale)
+      if (blog) return blog
+
       const path = docPages ? memosContentDocPath(href, locale, docPages) : memosDocPath(href, locale)
       return localizeMemosPlatformLink(localizeProductLink(path, locale, homeDomain), locale)
     })

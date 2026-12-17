@@ -5,6 +5,7 @@ const props = defineProps<{
   items: Array<{
     label: string
     to: string
+    external?: boolean
     /** 一个 Tab 对应多个路径前缀时使用，例如合并后的 Agent框架支持 */
     match?: string[]
   }>
@@ -138,9 +139,9 @@ onMounted(() => {
 useEventListener(window, 'resize', debouncedMeasure)
 
 function onChange(index: string | number) {
-  const to = props.items?.[Number(index)]?.to
-  if (to) {
-    navigateTo(to)
+  const item = props.items[Number(index)]
+  if (item?.to) {
+    navigateTo(item.to, { external: item.external })
   }
 }
 </script>
@@ -155,6 +156,7 @@ function onChange(index: string | number) {
     <UTabs
       v-model="active"
       :items="items"
+      activation-mode="manual"
       variant="link"
       :ui="{
         root: 'gap-0',

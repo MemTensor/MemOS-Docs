@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getBlogLandingPath } from '~/utils'
+import { memosBlogIndexUrl } from '~~/shared/docs-routing.mjs'
 
 interface ItemProps {
   title: string
@@ -9,6 +9,7 @@ interface ItemProps {
 interface HomeRouteItem {
   to: string
   icon: string
+  external?: boolean
 }
 
 const { t, rt, tm, locale } = useI18n()
@@ -23,16 +24,19 @@ const rawItems = computed<HomeRouteItem[]>(() => [
   { to: '/memos_cloud/introduction/mem_production', icon: 'i-ri-brain-line' },
   { to: '/memos_cloud/getting_started/quick_start', icon: 'i-ri-file-cloud-fill' },
   { to: '/open_source/getting_started/installation', icon: 'i-ri-open-source-fill' },
-  { to: getBlogLandingPath(locale.value), icon: 'i-ri-article-fill' },
+  { to: memosBlogIndexUrl(locale.value), icon: 'i-ri-article-fill', external: true },
   { to: '/mcp_agent/overview', icon: 'material-symbols:switch-access-3' },
   { to: '/api_docs/start/overview', icon: 'ant-design:api-filled' }
 ])
-const items = computed(() => localeItems.value.map((item, index) => ({
-  title: rt(item.title),
-  description: rt(item.description),
-  ...rawItems.value[index],
-  to: localePath(rawItems.value[index]?.to || '/')
-})))
+const items = computed(() => localeItems.value.map((item, index) => {
+  const route = rawItems.value[index]
+  return {
+    title: rt(item.title),
+    description: rt(item.description),
+    ...route,
+    to: route?.external ? route.to : localePath(route?.to || '/')
+  }
+}))
 </script>
 
 <template>
@@ -89,6 +93,7 @@ const items = computed(() => localeItems.value.map((item, index) => ({
           container: 'gap-y-0 flex h-full min-h-0 flex-1 flex-col !p-0'
         }"
         :to="item.to"
+        :external="item.external"
       >
         <div class="flex min-h-0 flex-1 flex-col">
           <div

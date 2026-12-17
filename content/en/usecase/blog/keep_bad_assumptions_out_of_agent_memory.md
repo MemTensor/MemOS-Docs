@@ -113,4 +113,4 @@ For a first evaluation, save a checked memory, use it in a later task, then chan
 
 ## About MemTensor and MemOS
 
-MemTensor develops memory infrastructure for AI applications and agents. Our work spans [Memory³ research, MemOS, agent-memory infrastructure, and research into models with native memory](https://memos-docs.openmem.net/usecase/blog/agent_memory_is_not_rag/). MemOS brings this work into applications through APIs, open-source components, and integrations for storing, retrieving, and maintaining information across tasks.
+MemTensor develops memory infrastructure for AI applications and agents. Our work spans [Memory³ research, MemOS, agent-memory infrastructure, and research into models with native memory](https://memtensor.com/en/blogs/agent-memory-is-not-rag/). MemOS brings this work into applications through APIs, open-source components, and integrations for storing, retrieving, and maintaining information across tasks.

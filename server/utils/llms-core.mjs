@@ -1,7 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import yaml from 'js-yaml'
-import { getMemosDocLanguageVersions, legacyDocsOrigin, localizeMemosDashboardLinks, localizeMemosExportLinks, localizeMemosMarkdownLinks, memosDashboardOrigin, memosDocPath, memosDocsDirectories, memosProductOrigin } from '../../shared/docs-routing.mjs'
+import { getMemosDocLanguageVersions, legacyDocsOrigin, localizeMemosDashboardLinks, localizeMemosExportLinks, localizeMemosMarkdownLinks, memosBlogUrl, memosDashboardOrigin, memosDocPath, memosDocsDirectories, memosProductOrigin } from '../../shared/docs-routing.mjs'
 import { fileURLToPath } from 'url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -236,7 +236,7 @@ export function generateLlmsTxt(locales = ['en', 'cn'], integrated = false, dash
       ? description => localizeMemosExportLinks(description, locale, { homeDomain, docPages })
       : description => description
     const renderEntry = entry => {
-      const url = integrated ? memosDocPath(entry.url, locale) : entry.url
+      const url = memosBlogUrl(entry.url, locale) ?? (integrated ? memosDocPath(entry.url, locale) : entry.url)
       return renderEntryLine(entry, url, localizeDescription)
     }
     return renderSections(parseSettingsNav(locale, integrated).sections, renderEntry)
@@ -306,7 +306,7 @@ function renderLlmsFullForLocale(locale, integrated, homeDomain, docPages) {
   const localize = text => localizeMemosExportLinks(text, locale, { homeDomain, docPages })
 
   for (const entry of entries) {
-    const url = integrated ? memosDocPath(entry.url, locale) : entry.url
+    const url = memosBlogUrl(entry.url, locale) ?? (integrated ? memosDocPath(entry.url, locale) : entry.url)
     if (entry.kind === 'doc') {
       const cleaned = stripNuxtComponents(entry.body)
       const body = integrated ? localize(cleaned) : localizeMemosMarkdownLinks(cleaned, locale, { docsIntegrated: false, homeDomain })

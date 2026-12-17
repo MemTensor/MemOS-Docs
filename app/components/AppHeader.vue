@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ContentNavigationItem } from '@nuxt/content'
-import { getBlogLandingPath, getHomePath } from '~/utils'
+import { getHomePath } from '~/utils'
+import { memosBlogIndexUrl } from '~~/shared/docs-routing.mjs'
 
 const { t, locale } = useI18n()
 const { header } = useAppConfig()
@@ -15,6 +16,7 @@ const navigation = inject<ContentNavigationItem[]>('navigation', [])
 interface HeaderMenu {
   label: string
   to: string
+  external?: boolean
   /** Tab 高亮匹配的路径前缀，缺省时按 to 的首段路径匹配 */
   match?: string[]
 }
@@ -38,12 +40,13 @@ const localizedMenus = computed(() => {
     },
     {
       label: t('header.menus.blog'),
-      to: getBlogLandingPath(locale.value),
+      to: memosBlogIndexUrl(locale.value),
+      external: true,
       match: ['/usecase/blog']
     },
     { label: t('header.menus.changelog'), to: '/changelog' }
   ]
-  return menus.map(m => ({ ...m, to: localePath(m.to) }))
+  return menus.map(menu => menu.external ? menu : { ...menu, to: localePath(menu.to) })
 })
 
 const dashboardUrl = computed(() => useDashboardLoginUrl('/quickstart/', locale.value))

@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { memosDocAnchorTranslations } from '#build/memos-doc-pages.mjs'
+import { memosBlogUrl } from '~~/shared/docs-routing.mjs'
 
 const { locale, setLocale } = useI18n()
 const route = useRoute()
+const router = useRouter()
 const { docsIntegrated, languageVersions, localize } = useDocsPaths()
 
 // The prerendered URL has no fragment or visitor query.
@@ -19,11 +21,12 @@ const targetLocation = computed(() => {
   const translation = versions.find(version => version.locale === targetLocale.value)
   const current = versions.find(version => version.locale === locale.value)
   const anchor = current && memosDocAnchorTranslations.get(current.path)?.get(route.hash.slice(1))
-  return {
+  const target = {
     path: translation?.path ?? localize('/', targetLocale.value),
     query: locationReady.value ? route.query : undefined,
     hash: locationReady.value && anchor ? `#${anchor}` : ''
   }
+  return memosBlogUrl(router.resolve(target).href, targetLocale.value) ?? target
 })
 
 function switchLegacyLanguage() {
