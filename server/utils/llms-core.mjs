@@ -343,12 +343,16 @@ export function getMemosSitemapRoutes(locales = ['cn', 'en']) {
 }
 
 export function generateSitemapXml(siteUrl = legacyDocsOrigin, locales = ['en', 'cn'], integrated = false, hasPage = () => true) {
-  const publishedPages = integrated ? new Set([...getMemosSitemapRoutes()].filter(hasPage)) : new Set()
+  // On the product site, these legacy blog routes redirect to the MemTensor blog.
+  const migratedBlogPrefixes = Object.keys(memosDocsDirectories).map(locale => memosDocPath('/usecase/blog', locale))
+  const includeRoute = route => hasPage(route)
+    && (!integrated || !migratedBlogPrefixes.some(prefix => route.startsWith(prefix)))
+  const publishedPages = integrated ? new Set([...getMemosSitemapRoutes()].filter(includeRoute)) : new Set()
   const legacyRoutes = integrated ? [] : ['/', '/cn/', '/changelog/', '/cn/changelog/']
   const routes = new Set([
     ...legacyRoutes,
     ...locales.flatMap(locale => sitemapRoutesForLocale(locale, integrated))
-  ].filter(hasPage))
+  ].filter(includeRoute))
 
   const escapeXml = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;')
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
