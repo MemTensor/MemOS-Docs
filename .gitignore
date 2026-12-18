@@ -1,27 +1,28 @@
-# Nuxt dev/build outputs
-.output
-.data
-.nuxt
-.nitro
-.cache
-.vscode
+.next/
+.source/
+.generated/
+/public/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Dependencies and local files
+node_modules/
 .env
-.pnpm-lock.yaml
-dist
-
-# Node dependencies
-node_modules
-
-# Logs
-logs
+.env.local
+.env.*.local
 *.log
-
-# Misc
+logs/
 .DS_Store
-.fleet
-.idea
+.vscode/
+.fleet/
+.idea/
+.history/
 
-# Local env files
-
-# VSC
-.history
+# Build artifacts from earlier checkouts
+/.output/
+/.data/
+/.nuxt/
+/.nitro/
+/.cache/
+/dist

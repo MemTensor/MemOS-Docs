@@ -1,0 +1,8 @@
+{
+  "basePath": "/docs",
+  "publishedOrigin": "https://memos.memtensor.com",
+  "links": {
+    "quickStart": "memos_cloud/getting_started/quick_start",
+    "blog": "usecase/blog/persistent_agent_memory_next_task"
+  }
+}

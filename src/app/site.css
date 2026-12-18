@@ -1,0 +1,244 @@
+@import "tailwindcss";
+@import "fumadocs-ui/css/generated/spacious.css";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+@import "fumadocs-openapi/css/preset.css";
+
+:root {
+  color-scheme: light dark;
+  --memos-blue: #1d4ed8;
+  --color-fd-primary: var(--memos-blue);
+  --color-fd-primary-foreground: #fff;
+  --color-fd-ring: var(--color-fd-primary);
+}
+
+.light {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-fd-primary: color-mix(in oklab, var(--memos-blue) 68%, white);
+  --color-fd-primary-foreground: #02020b;
+  --color-fd-ring: var(--color-fd-primary);
+}
+
+/* Light surfaces from the VitePress preset. */
+:root:not(.dark) {
+  --color-fd-background: #fff;
+  --color-fd-card: #f7f7f8;
+  --color-fd-secondary: var(--color-fd-card);
+}
+
+:root:not(.dark) [data-search-full]:not(:hover) {
+  background-color: var(--color-fd-background);
+}
+
+.docs-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+}
+
+.docs-brand img {
+  flex-shrink: 0;
+}
+
+.docs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.docs-overview {
+  container: overview / inline-size;
+  gap: 0;
+}
+
+.docs-overview-hero {
+  inline-size: min(100%, 70rem);
+  margin-inline: auto;
+  padding-block: 0.75rem 2.375rem;
+  text-align: center;
+}
+
+.docs-overview-hero h1 {
+  font-size: clamp(1.5rem, 4cqi, 2.25rem);
+  font-weight: 900;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.docs-overview-hero p {
+  margin-block-start: 0.5rem;
+  color: var(--color-fd-muted-foreground);
+  font-size: clamp(0.875rem, 1.7cqi, 1rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.docs-overview-hero .docs-actions {
+  justify-content: center;
+  gap: 0.75rem clamp(0.75rem, 3.2cqi, 2rem);
+  margin-block-start: clamp(1.5rem, 3.2cqi, 2rem);
+}
+
+.docs-action {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-fd-primary) 8%, var(--color-fd-card));
+  padding: 0.375rem clamp(1.25rem, 3cqi, 1.75rem);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.docs-action svg {
+  flex-shrink: 0;
+}
+
+.docs-action:hover,
+.docs-overview-link:hover .docs-overview-card {
+  border-color: var(--color-fd-primary);
+}
+
+.docs-action-primary {
+  background: var(--color-fd-primary);
+  background-image: linear-gradient(90deg, var(--color-fd-primary), color-mix(in srgb, var(--color-fd-primary) 85%, var(--color-fd-primary-foreground)));
+  color: var(--color-fd-primary-foreground);
+}
+
+.docs-action-primary:hover {
+  background-image: none;
+}
+
+.docs-action:focus-visible,
+.docs-overview-link:focus-visible {
+  outline: 2px solid var(--color-fd-ring);
+  outline-offset: 2px;
+}
+
+.docs-overview-cards {
+  --overview-columns: 1;
+  --overview-card-gap: 1.125rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--overview-card-gap);
+  inline-size: min(100%, 63.75rem);
+  margin-inline: auto;
+}
+
+.docs-overview-cards > li {
+  flex: 0 0 calc((100% - (var(--overview-columns) - 1) * var(--overview-card-gap)) / var(--overview-columns));
+  min-inline-size: 0;
+}
+
+.docs-overview-link {
+  display: block;
+  block-size: 100%;
+  border-radius: 1rem;
+}
+
+.docs-overview-card {
+  block-size: 100%;
+  border: 1px solid var(--color-fd-border);
+  border-radius: inherit;
+  background: var(--color-fd-background);
+  overflow: clip;
+}
+
+.docs-overview-illustration {
+  --overview-grid-line: color-mix(in srgb, var(--color-fd-primary) 5%, transparent);
+  display: grid;
+  place-items: center;
+  min-block-size: 10rem;
+  color: var(--color-fd-primary);
+  background-color: color-mix(in srgb, var(--color-fd-primary) 8%, var(--color-fd-background));
+  background-image:
+    linear-gradient(to right, var(--overview-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--overview-grid-line) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+}
+
+.docs-overview-card-copy {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.875rem 1rem;
+}
+
+.docs-overview-card-copy h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.docs-overview-card-copy p {
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+
+@container overview (min-width: 34rem) {
+  .docs-overview-cards {
+    --overview-columns: 2;
+  }
+}
+
+@container overview (min-width: 51rem) {
+  .docs-overview-cards {
+    --overview-columns: 3;
+  }
+}
+
+.docs-intro {
+  border-top: 1px solid var(--color-fd-border);
+  margin-top: 0.25rem;
+  padding-top: 1.25rem;
+}
+
+@media (forced-colors: active) {
+  .docs-action-primary {
+    border-color: Highlight;
+  }
+}
+
+.mermaid-diagram {
+  overflow: auto;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.65rem;
+  padding: 0.75rem;
+}
+
+.mermaid-diagram svg {
+  min-width: min(100%, 26rem);
+  margin-inline: auto;
+}
+
+.docs-disclosures {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.docs-disclosure {
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.65rem;
+  padding: 0.65rem 0.9rem;
+}
+
+.docs-disclosure summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.docs-badge {
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.35rem;
+  padding: 0.125rem 0.45rem;
+  color: var(--color-fd-primary);
+}

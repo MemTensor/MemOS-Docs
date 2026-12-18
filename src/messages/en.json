@@ -1,0 +1,65 @@
+{
+  "header": {
+    "switchLanguage": "Switch language (English / 中文)",
+    "toggleColorMode": "Toggle color mode",
+    "community": {
+      "button": "Join the community",
+      "title": "Welcome to the community",
+      "wechat": "WeChat"
+    }
+  },
+  "homepage": {
+    "title": "Don't let your AI forget again, Empower it with MemOS!",
+    "titlePrefix": "Don't let your AI forget again, Empower it with",
+    "titleSuffix": "!",
+    "description": "Guides from onboarding through production deployment—integrate MemOS in the shortest time.",
+    "buttonText": "Write your first memory",
+    "openclawButton": "Agent Framework Guide",
+    "items": [
+      {
+        "title": "Understand memory",
+        "description": "Start with what MemOS solves and how memory production, recall, and lifecycle management fit together."
+      },
+      {
+        "title": "MemOS Cloud",
+        "description": "Production-grade memory hosting, ready out of the box—complete your first integration in five minutes."
+      },
+      {
+        "title": "Open Source",
+        "description": "Self-hosted open-source memory—deploy privately, stay in control, customize and extend freely."
+      },
+      {
+        "title": "Agent Framework Support",
+        "description": "Plugins, MCP, CLI and Coze tools, covering how Agent frameworks connect to MemOS."
+      },
+      {
+        "title": "API Documentation",
+        "description": "Complete REST API and SDK reference covering auth, memory read/write, retrieval, and more."
+      }
+    ]
+  },
+  "changelog": {
+    "title": "Changelog",
+    "description": "All notable changes to MemOS will be documented here",
+    "productLines": {
+      "cloud": "MemOS Cloud",
+      "docs": "Documentation",
+      "playground": "Playground",
+      "plugin": "Plugin",
+      "mcp": "MCP",
+      "opensource": "Open Source"
+    },
+    "categories": {
+      "New Features": "New Features",
+      "Improvements": "Improvements",
+      "Bug Fixes": "Bug Fixes"
+    }
+  },
+  "assistant": {
+    "title": "Assistant",
+    "suggestions": "Suggestions",
+    "inputPlaceholder": "Type your messages here...",
+    "welcome": "Hi, I'm Xiao Yi, your MemOS Knowledge Base Assistant. Feel free to ask me anything you'd like to know!",
+    "systemError": "System is busy, please try again later"
+  }
+}
