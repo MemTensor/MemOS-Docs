@@ -1,4 +1,17 @@
 versions:
+  - name: v2.0.22
+    date: '2026-12-19'
+    products:
+      plugin:
+        New Features:
+          - type: MemOS Local Plugin
+            changedInfo:
+              - '**ChatGPT sign-in and model picking**: You can now sign in with ChatGPT in the Viewer and choose models for summarization and skill evolution'
+        Bug Fixes:
+          - type: MemOS Local Plugin
+            changedInfo:
+              - '**Fact recall retention**: Relevant facts now stay eligible for recall when a memory request has no answer or recall filtering times out'
+              - '**Desktop install checks**: DSH Desktop installs now validate the registered bundle and on-disk patch without requiring CLI startup'
   - name: v1.0.9
     date: '2026-11-16'
     products:
