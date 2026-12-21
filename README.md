@@ -22,4 +22,6 @@ pnpm install --frozen-lockfile
 pnpm run build:pre
 ```
 
-`build:pre` 内置 `SITE_ENV=pre`，使登录入口指向预发控制台。`build` 默认使用正式控制台。
+`build:pre` 使用 `.env.pre`，`build` 默认使用 `.env.prod`。两个文件配置各站点域名，构建也支持通过同名环境变量覆盖。页面跳转和导出的文档使用构建环境对应的站点地址；Canonical 和 Sitemap 使用正式文档域名。
+
+维护文档时统一填写最新的正式站点 URL，保留中英文路径、查询参数及章节锚点。构建会将文档、代码示例和 OpenAPI 描述中的站点 URL 转换成当前环境的地址。

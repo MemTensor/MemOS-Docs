@@ -3,7 +3,7 @@
   "serverInfo": {
     "name": "memos-api-mcp",
     "version": "1.2.1",
-    "homepage": "https://memos-docs.openmem.net/cn/mcp_agent/mcp/guide"
+    "homepage": "https://memos.memtensor.com/docs/mcp_agent/mcp/guide/"
   },
   "transport": {
     "type": "stdio",

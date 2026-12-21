@@ -3,7 +3,7 @@ import { flattenTree, type Root } from 'fumadocs-core/page-tree';
 import { BookOpen, Cloud, Code2, FileClock, Network, NotebookPen, Terminal, Workflow } from 'lucide-react';
 import data from '../../.generated/navigation.json';
 import { getApiReferenceTree } from '@/lib/openapi';
-import { basePath, localPath, type Locale } from '@/lib/site';
+import { basePath, localPath, origins, type Locale } from '@/lib/site';
 import { SiteProvider } from './site-provider';
 
 const sectionIcons = {
@@ -17,13 +17,9 @@ const sectionIcons = {
 };
 
 function dashboardLoginUrl(locale: Locale) {
-  const env = process.env.SITE_ENV ?? process.env.NUXT_ENV_CONFIG;
-  const dashboardUrl = env === 'dev' || env === 'pre'
-    ? 'https://memos-dashboard-pre.openmem.net'
-    : 'https://memos-dashboard.openmem.net';
   const prefix = locale === 'cn' ? '/cn' : '';
   const from = encodeURIComponent(prefix + '/quickstart/');
-  return dashboardUrl + prefix + '/login/?from=' + from;
+  return origins.dashboard + prefix + '/login/?from=' + from;
 }
 
 function docsNavigation(locale: Locale): Root {

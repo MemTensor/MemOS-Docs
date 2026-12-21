@@ -25,7 +25,7 @@ title: Error Codes
 | 40301 | Chat request token quota exceeded | Reduce input content or get more quota |
 | 40302 | Chat response token quota exceeded | Shorten expected output or get more quota |
 | 40303 | Chat length exceeds model limit | Reduce single input/output length |
-| 40304 | Total API call quota exceeded | Apply for a plan with a higher quota on the <a href="https://memos.openmem.net/en/pricing/" target="_blank" rel="noopener">MemOS pricing page</a>. |
+| 40304 | Total API call quota exceeded | Apply for a plan with a higher quota on the <a href="https://memos.memtensor.com/en/pricing/" target="_blank" rel="noopener">MemOS pricing page</a>. |
 | 40305 | Input content exceeds token limit | Reduce input content |
 | 40306 | delete_memory authentication failed | Confirm if you have permission to delete this memory |
 | 40307 | Memory for deletion does not exist | Check if the memory_id is valid |

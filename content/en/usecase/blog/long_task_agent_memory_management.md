@@ -58,19 +58,19 @@ These operations need to form one flow. If a user changes a report format, the s
 
 ## How MemOS separates memory responsibilities from application logic
 
-MemOS organizes memory reads, writes, and maintenance as independent system capabilities. Developers can configure memory processing through [components and interfaces](https://memos-docs.openmem.net/open_source/modules/mos/overview/), managing what is stored, when it is retrieved, and how it is updated and deleted.
+MemOS organizes memory reads, writes, and maintenance as independent system capabilities. Developers can configure memory processing through [components and interfaces](https://memos.memtensor.com/docs/en/open_source/modules/mos/overview/), managing what is stored, when it is retrieved, and how it is updated and deleted.
 
-With MemOS Cloud, applications can call [write, search, update, feedback, and deletion APIs](https://memos-docs.openmem.net/api_docs/start/overview/), using project API keys, user identifiers, and agent filters to set [retrieval scopes](https://memos-docs.openmem.net/memos_cloud/introduction/isolation_filters/). The `conversation_id` increases the retrieval weight of memories related to the current conversation; it does not enforce isolation.
+With MemOS Cloud, applications can call [write, search, update, feedback, and deletion APIs](https://memos.memtensor.com/docs/en/api_docs/start/overview/), using project API keys, user identifiers, and agent filters to set [retrieval scopes](https://memos.memtensor.com/docs/en/memos_cloud/introduction/isolation_filters/). The `conversation_id` increases the retrieval weight of memories related to the current conversation; it does not enforce isolation.
 
-For changing preferences and state, [time awareness](https://memos-docs.openmem.net/memos_cloud/introduction/time_awareness/) uses temporal cues in a query to select current or historical memories. User corrections can trigger updates through [natural-language feedback](https://memos-docs.openmem.net/memos_cloud/mem_operations/add_feedback/); precise edits can [update a specific memory entry](https://memos-docs.openmem.net/memos_cloud/mem_operations/update_memory/). Applications can inspect the processed content and retrieval results.
+For changing preferences and state, [time awareness](https://memos.memtensor.com/docs/en/memos_cloud/introduction/time_awareness/) uses temporal cues in a query to select current or historical memories. User corrections can trigger updates through [natural-language feedback](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/add_feedback/); precise edits can [update a specific memory entry](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/update_memory/). Applications can inspect the processed content and retrieval results.
 
-Tool usage and task experience can also inform later work. After the application writes tool parameters, actual results, and their associations, MemOS Cloud can extract and retain [tool trajectories](https://memos-docs.openmem.net/memos_cloud/features/tool_calling/).
+Tool usage and task experience can also inform later work. After the application writes tool parameters, actual results, and their associations, MemOS Cloud can extract and retain [tool trajectories](https://memos.memtensor.com/docs/en/memos_cloud/features/tool_calling/).
 
-For reusable task methods, [self-evolving memory](https://memos-docs.openmem.net/memos_cloud/features/self-evolving/) can derive skills from historical conversations and accepts uploaded skill files. Selecting the relevant memory types during [search](https://memos-docs.openmem.net/memos_cloud/mem_operations/search_memory/) retrieves trajectories or skills for the agent to consult.
+For reusable task methods, [self-evolving memory](https://memos.memtensor.com/docs/en/memos_cloud/features/self-evolving/) can derive skills from historical conversations and accepts uploaded skill files. Selecting the relevant memory types during [search](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/search_memory/) retrieves trajectories or skills for the agent to consult.
 
-MemOS Cloud can [delete memories by ID](https://memos-docs.openmem.net/memos_cloud/mem_operations/delete_memory/) within the current project, with results verified through queries.
+MemOS Cloud can [delete memories by ID](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/delete_memory/) within the current project, with results verified through queries.
 
-The open-source architecture uses a [Components + Handlers](https://memos-docs.openmem.net/open_source/modules/mos/overview/) pattern separating system components from request handling. [MemCube](https://memos-docs.openmem.net/open_source/modules/mem_cube/) organizes memory modules into containers for users and scenarios. Handlers coordinate adding, searching, feedback, and other operations. [MemScheduler](https://memos-docs.openmem.net/open_source/modules/mem_scheduler/) dispatches updates, organization, and feedback work in the background, providing task status and operation logs for tracking asynchronous processing.
+The open-source architecture uses a [Components + Handlers](https://memos.memtensor.com/docs/en/open_source/modules/mos/overview/) pattern separating system components from request handling. [MemCube](https://memos.memtensor.com/docs/en/open_source/modules/mem_cube/) organizes memory modules into containers for users and scenarios. Handlers coordinate adding, searching, feedback, and other operations. [MemScheduler](https://memos.memtensor.com/docs/en/open_source/modules/mem_scheduler/) dispatches updates, organization, and feedback work in the background, providing task status and operation logs for tracking asynchronous processing.
 
 Applications connect these operations to authentication, business authorization, and monitoring. The application server derives read and write scopes from business rules and handles its own copies and caches.
 
@@ -88,7 +88,7 @@ Validation needs multiple interactions: can a new session find retained informat
 
 As agents participate in more tasks and sessions, memory needs to be designed and maintained alongside models, tools, and execution environments. MemOS makes reading, writing, updating, and deleting memories callable capabilities, allowing information accumulated across sessions to be maintained and used in later tasks as needed.
 
-Learn more: [MemOS website](https://memos.memtensor.net/) | [Documentation](https://memos-docs.openmem.net/) | [GitHub](https://github.com/MemTensor/MemOS)
+Learn more: [MemOS website](https://memos.memtensor.com/en/) | [Documentation](https://memos.memtensor.com/docs/en/) | [GitHub](https://github.com/MemTensor/MemOS)
 
 ## About MemTensor
 

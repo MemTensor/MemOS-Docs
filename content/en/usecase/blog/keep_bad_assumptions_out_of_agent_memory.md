@@ -53,7 +53,7 @@ Read-only checks are often enough to resolve uncertainty. A coding agent can ins
 
 ### Keep the source with the memory
 
-In the open-source service, [MemReader](https://memos-docs.openmem.net/open_source/modules/mem_reader/) processes conversations, documents, and images into memory items with source information. Developers can use the Add API's [metadata](https://memos-docs.openmem.net/api-reference/add-memories/) to attach details such as the source location and application-supplied validation results.
+In the open-source service, [MemReader](https://memos.memtensor.com/docs/en/open_source/modules/mem_reader/) processes conversations, documents, and images into memory items with source information. Developers can use the Add API's [metadata](https://memos.memtensor.com/docs/en/api-reference/add-memories/) to attach details such as the source location and application-supplied validation results.
 
 For the database example, this could include the schema version, the time it was checked, and the business context in which the table should be used. If a later answer looks wrong, the team has a starting point for investigating it.
 
@@ -61,25 +61,25 @@ The verification step needs to cover the extracted claim. Checking an input docu
 
 ### Keep preferences and inferences distinguishable
 
-MemOS Cloud's [memory extraction API](https://memos-docs.openmem.net/api_docs/core/extract_memory/) distinguishes explicit preferences from preferences inferred from behavior and returns the reasoning behind them.
+MemOS Cloud's [memory extraction API](https://memos.memtensor.com/docs/en/api_docs/core/extract_memory/) distinguishes explicit preferences from preferences inferred from behavior and returns the reasoning behind them.
 
 That distinction helps an application handle "I prefer budget hotels" differently from a guess based on one booking. Developers can decide whether the inferred preference is useful for a recommendation or needs confirmation before affecting a more consequential action.
 
 ### Update memories as information changes
 
-MemOS Cloud supports conflict and duplicate handling as part of [memory maintenance](https://memos-docs.openmem.net/changelog/). Its [time-aware memory handling](https://memos-docs.openmem.net/memos_cloud/introduction/time_awareness/) preserves changing states so retrieval can distinguish a current fact from an earlier one.
+MemOS Cloud supports conflict and duplicate handling as part of [memory maintenance](https://memos.memtensor.com/docs/en/changelog/). Its [time-aware memory handling](https://memos.memtensor.com/docs/en/memos_cloud/introduction/time_awareness/) preserves changing states so retrieval can distinguish a current fact from an earlier one.
 
-These features help process changes that reach the memory system. In the database example, the application still needs to detect the schema change or provide the new evidence. It can then use [feedback](https://memos-docs.openmem.net/memos_cloud/mem_operations/add_feedback/) to correct the remembered advice, or update or remove the affected entry through the relevant memory operations.
+These features help process changes that reach the memory system. In the database example, the application still needs to detect the schema change or provide the new evidence. It can then use [feedback](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/add_feedback/) to correct the remembered advice, or update or remove the affected entry through the relevant memory operations.
 
 ### Choose where a memory can be used
 
-The open-source service organizes memories in [MemCubes](https://memos-docs.openmem.net/open_source/modules/mos/overview/). Requests can specify cubes to read from or write to, allowing an application to keep project memories separate or make selected information available across agents. The application must connect these choices to its authorization rules.
+The open-source service organizes memories in [MemCubes](https://memos.memtensor.com/docs/en/open_source/modules/mos/overview/). Requests can specify cubes to read from or write to, allowing an application to keep project memories separate or make selected information available across agents. The application must connect these choices to its authorization rules.
 
-Session context has a different role. In the open-source [Search API](https://memos-docs.openmem.net/api-reference/search-memories/), `session_id` helps prioritize relevant memories; it is not a hard boundary between sessions.
+Session context has a different role. In the open-source [Search API](https://memos.memtensor.com/docs/en/api-reference/search-memories/), `session_id` helps prioritize relevant memories; it is not a hard boundary between sessions.
 
 ### Check the result of background work
 
-Memory writes and corrections can run in the background. The open-source service provides [scheduling and status operations](https://memos-docs.openmem.net/open_source/modules/mos/overview/) to track that work. With MemOS Cloud, the [task-status API](https://memos-docs.openmem.net/api_docs/message/get_status/) reports processing status and, on completion, the affected memory IDs and a summary of what changed.
+Memory writes and corrections can run in the background. The open-source service provides [scheduling and status operations](https://memos.memtensor.com/docs/en/open_source/modules/mos/overview/) to track that work. With MemOS Cloud, the [task-status API](https://memos.memtensor.com/docs/en/api_docs/message/get_status/) reports processing status and, on completion, the affected memory IDs and a summary of what changed.
 
 This gives applications a way to follow a submitted operation through to its result. They can inspect the affected memories and check what subsequent searches return.
 
@@ -113,4 +113,4 @@ For a first evaluation, save a checked memory, use it in a later task, then chan
 
 ## About MemTensor and MemOS
 
-MemTensor develops memory infrastructure for AI applications and agents. Our work spans [Memory³ research, MemOS, agent-memory infrastructure, and research into models with native memory](https://memos-docs.openmem.net/usecase/blog/agent_memory_is_not_rag/). MemOS brings this work into applications through APIs, open-source components, and integrations for storing, retrieving, and maintaining information across tasks.
+MemTensor develops memory infrastructure for AI applications and agents. Our work spans [Memory³ research, MemOS, agent-memory infrastructure, and research into models with native memory](https://memtensor.com/en/blogs/agent-memory-is-not-rag/). MemOS brings this work into applications through APIs, open-source components, and integrations for storing, retrieving, and maintaining information across tasks.

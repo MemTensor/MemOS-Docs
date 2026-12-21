@@ -5,6 +5,7 @@ import { dump, load } from 'js-yaml';
 import { remark } from 'remark';
 import { splitDocument } from './document-source.mjs';
 import { apiReferenceSlug } from './document-paths.mjs';
+import { localizeSiteLinks, siteEnvironment } from './site-environment.mjs';
 import cnCopy from '../src/messages/cn.json' with { type: 'json' };
 import enCopy from '../src/messages/en.json' with { type: 'json' };
 
@@ -49,7 +50,7 @@ function makeNavigation(entries, prefix, routes) {
     const [label, value] = Object.entries(entry)[0];
     const name = label.replace(/^\([^)]*\)\s*/, '');
     if (Array.isArray(value)) return { type: 'folder', name, children: makeNavigation(value, prefix, routes) };
-    if (/^https?:\/\//.test(value)) return { type: 'page', name, url: value, external: true };
+    if (/^https?:\/\//.test(value)) return { type: 'page', name, url: localizeSiteLinks(value), external: true };
     const slug = value.replace(/^\//, '').replace(/\.md$/, '');
     if (!routes.has(slug)) throw new Error('Navigation link does not exist: ' + prefix + '/' + slug);
     // Fumadocs matches ancestor folders using page-tree URLs without a trailing slash.
@@ -107,11 +108,6 @@ function readExamples(raw) {
   return remark().parse(raw).children.flatMap(start);
 }
 
-function normalizeConsoleLink(raw) {
-  return raw.replace(/https:\/\/memos-dashboard\.openmem\.net\/en\/memoryList\/?(?=[\s)\]#?"']|$)/g,
-    'https://memos-dashboard.openmem.net/memoryList/');
-}
-
 await rm(join(generated, 'docs'), { recursive: true, force: true });
 await rm(publicDir, { recursive: true, force: true });
 await mkdir(join(generated, 'docs'), { recursive: true });
@@ -119,7 +115,7 @@ await cp(join(contentDir, 'static'), publicDir, { recursive: true });
 
 const references = apiPages(await readJson(specs.opensource));
 const releases = await readJson(join(contentDir, 'releases.json'));
-await cp(specs.opensource, join(publicDir, 'api.json'));
+await writeFile(join(publicDir, 'api.json'), localizeSiteLinks(await readFile(specs.opensource, 'utf8')));
 for (const [locale, { prefix, copy }] of Object.entries(locales)) {
   const directory = join(contentDir, locale);
   const routeFiles = new Map();
@@ -127,7 +123,7 @@ for (const [locale, { prefix, copy }] of Object.entries(locales)) {
   const files = (await readdir(directory, { recursive: true })).filter((file) => file.endsWith('.md')).sort();
 
   for (const file of files) {
-    const raw = await readFile(join(directory, file), 'utf8');
+    const raw = localizeSiteLinks(await readFile(join(directory, file), 'utf8'));
     const slug = file.slice(0, -3);
     if (slug.startsWith('open_source/open_source_api/') && !slug.startsWith('open_source/open_source_api/start/')) {
       const tail = slug.slice('open_source/open_source_api/'.length);
@@ -137,8 +133,7 @@ for (const [locale, { prefix, copy }] of Object.entries(locales)) {
       snippets[slug.split('/').at(-1)] = readExamples(raw);
       continue;
     }
-    const localized = normalizeConsoleLink(raw);
-    const { data, body } = splitDocument(localized);
+    const { data, body } = splitDocument(raw);
     if (typeof data.title !== 'string') throw new Error('Missing document title: ' + file);
     routeFiles.set(slug, markdown(data, body));
   }
@@ -149,7 +144,7 @@ for (const [locale, { prefix, copy }] of Object.entries(locales)) {
 
   const changes = await readYaml(join(directory, 'changelog.yml'));
   const pluginChanges = await readYaml(join(directory, 'plugin-changelog.yml'));
-  routeFiles.set('changelog', markdown(
+  routeFiles.set('changelog', localizeSiteLinks(markdown(
     { title: copy.changelog.title, description: copy.changelog.description },
     [
       '[GitHub](https://github.com/MemTensor/MemOS/releases)', '',
@@ -157,7 +152,7 @@ for (const [locale, { prefix, copy }] of Object.entries(locales)) {
       '## ' + releaseTabs[1], '', releaseNotes(pluginChanges.versions, copy.changelog),
       '## ' + releaseTabs[2], '', openSourceNotes(releases.versions),
     ].join('\n'),
-  ));
+  )));
 
   for (const [slug, raw] of routeFiles) {
     const target = join(generated, 'docs', locale, slug + '.md');
@@ -179,7 +174,7 @@ for (const [locale, { prefix, copy }] of Object.entries(locales)) {
   const apiSpec = join(directory, 'api_docs/api.json');
   const apiTarget = join(publicDir, prefix, 'api_docs/api.json');
   await mkdir(dirname(apiTarget), { recursive: true });
-  await cp(apiSpec, apiTarget);
+  await writeFile(apiTarget, localizeSiteLinks(await readFile(apiSpec, 'utf8')));
   console.log(locale + ': ' + files.length + ' Markdown files, ' + Object.keys(snippets).length + ' request example files, ' + routeFiles.size + ' pages');
 }
 
@@ -189,6 +184,7 @@ const files = {
   routes: sourceByLocale,
   redirects,
   snippets: snippetData,
+  'site-environment': siteEnvironment,
   home: { cn: cnCopy.homepage, en: enCopy.homepage },
 };
 for (const [name, value] of Object.entries(files)) {

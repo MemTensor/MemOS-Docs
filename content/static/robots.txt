@@ -6,4 +6,5 @@ Allow: /
 # llms-full.txt - full text of all documentation pages
 # skill.md - agent skill definition
 
-Sitemap: https://memos-docs.openmem.net/sitemap.xml
+Sitemap: https://memos.memtensor.com/docs/sitemap.xml
+Sitemap: https://memos.memtensor.com/docs/en/sitemap.xml

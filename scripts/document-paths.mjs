@@ -1,5 +1,3 @@
-const legacyHost = /^(?:memos-)?docs\.openmem\.net$/;
-const productHost = /^memos(?:-pre)?\.(?:openmem\.net|memtensor\.(?:com|net))$/;
 const documentFile = /\.(?:md|txt|json|xml|svg|png|jpe?g|webp|gif|pdf)$/i;
 const configurationSlug = 'open_source/modules/mos/users_configurations';
 const configurationAnchors = {
@@ -29,8 +27,8 @@ export function localPath(locale, slug = '') {
   return (locale === 'en' ? '/en' : '') + '/' + (slug ? slug.replace(/\/$/, '') + '/' : '');
 }
 
-/** @param {{basePath: string, routes: Record<Locale, string[]>, redirects: Record<string, string>}} config */
-export function createDocumentPaths({ basePath, routes, redirects }) {
+/** @param {{basePath: string, routes: Record<Locale, string[]>, redirects: Record<string, string>, memosOrigin: string}} config */
+export function createDocumentPaths({ basePath, routes, redirects, memosOrigin }) {
   const pages = { cn: new Set(routes.cn), en: new Set(routes.en) };
 
   /** @param {Locale} locale */
@@ -53,14 +51,7 @@ export function createDocumentPaths({ basePath, routes, redirects }) {
     let requestedLocale = locale;
     if (/^https?:\/\//i.test(href)) {
       const url = new URL(href);
-      if (url.pathname === '/' && url.hostname === 'memmy.bot') {
-        return 'https://memmy.memtensor.com' + localPath(locale) + url.search + url.hash;
-      }
-      if (url.pathname === '/' && url.hostname === 'memos.memtensor.net') {
-        return 'https://memos.memtensor.com' + localPath(locale) + url.search + url.hash;
-      }
-      if (legacyHost.test(url.hostname)) requestedLocale = 'en';
-      else if (!productHost.test(url.hostname) || !(url.pathname === basePath || url.pathname.startsWith(basePath + '/'))) return href;
+      if (url.origin !== memosOrigin || !(url.pathname === basePath || url.pathname.startsWith(basePath + '/'))) return href;
       target = url.pathname + url.search + url.hash;
     } else if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return href;
     else if (!href.startsWith('/')) target = new URL(href, 'https://docs.local/' + currentSlug).href.slice('https://docs.local'.length);

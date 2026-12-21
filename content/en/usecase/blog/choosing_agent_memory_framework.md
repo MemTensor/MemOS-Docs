@@ -25,11 +25,11 @@ The options cover different parts of this path:
 | [LangGraph](https://docs.langchain.com/oss/python/concepts/memory){target="_blank"} | Thread state and long-term stores | Which memory rules belong in the workflow? |
 | [Graphiti](https://github.com/getzep/graphiti){target="_blank"} | Time-aware facts and relationships | Does the task depend on how relationships change? |
 | [Mem0](https://docs.mem0.ai/open-source/overview){target="_blank"} | A dedicated memory layer | How much of the write-and-retrieve path does it cover? |
-| [MemOS](https://memos-docs.openmem.net/open_source/modules/mos/overview) | Memory processing, retrieval and correction components | Where can the required behavior be extended? |
+| [MemOS](https://memos.memtensor.com/docs/en/open_source/modules/mos/overview/) | Memory processing, retrieval and correction components | Where can the required behavior be extended? |
 
 A small preference store may be enough for a simple assistant. For a support workflow with changing agreements, look at how each option handles the information your application needs to maintain.
 
-With MemOS, teams can choose how they want to deploy and maintain that memory. The [open-source framework](https://memos-docs.openmem.net/open_source/modules/mos/overview/) lets teams configure and extend the components in their own environment. [MemOS Cloud](https://memos-docs.openmem.net/memos_cloud/getting_started/cloud_and_opensource/) provides a managed service for adding memory through APIs.
+With MemOS, teams can choose how they want to deploy and maintain that memory. The [open-source framework](https://memos.memtensor.com/docs/en/open_source/modules/mos/overview/) lets teams configure and extend the components in their own environment. [MemOS Cloud](https://memos.memtensor.com/docs/en/memos_cloud/getting_started/cloud_and_opensource/) provides a managed service for adding memory through APIs.
 
 Both give applications a way to carry information into later interactions. The choice depends on how much of the infrastructure and customization the team wants to manage.
 
@@ -39,9 +39,9 @@ In the returns example, the assistant can retrieve the relevant agreement and ex
 
 Identity matters here, too. Resolve the customer through the authenticated session, then select the information that customer is allowed to use. The model can interpret the question using the information the application provides.
 
-In MemOS Cloud, the standard return policy can be stored as shared information in a [knowledge base](https://memos-docs.openmem.net/memos_cloud/features/knowledge_base/), while customer-specific information can be organized within the appropriate [user and project scope](https://memos-docs.openmem.net/memos_cloud/introduction/isolation_filters/). The application can bring both into the same request after it has determined which customer is asking and what they are allowed to access.
+In MemOS Cloud, the standard return policy can be stored as shared information in a [knowledge base](https://memos.memtensor.com/docs/en/memos_cloud/features/knowledge_base/), while customer-specific information can be organized within the appropriate [user and project scope](https://memos.memtensor.com/docs/en/memos_cloud/introduction/isolation_filters/). The application can bring both into the same request after it has determined which customer is asking and what they are allowed to access.
 
-In a self-hosted MemOS implementation, the [Components and Handlers architecture](https://memos-docs.openmem.net/open_source/modules/mos/overview/) separates these steps. MemReader processes conversations or documents into memory items. MemCube organizes memory for users and application scenarios. SearchHandler retrieves relevant memories, while FeedbackHandler handles corrections.
+In a self-hosted MemOS implementation, the [Components and Handlers architecture](https://memos.memtensor.com/docs/en/open_source/modules/mos/overview/) separates these steps. MemReader processes conversations or documents into memory items. MemCube organizes memory for users and application scenarios. SearchHandler retrieves relevant memories, while FeedbackHandler handles corrections.
 
 That separation gives the team a place to start when the assistant gives the wrong answer. If the 60-day term was missed, inspect how the agreement was processed. If the term is saved but doesn’t appear for the customer, check retrieval and scope. If the saved term is outdated, send a correction and verify the result.
 
@@ -59,7 +59,7 @@ Keep the input, retrieved information, and results together. If the answer is wr
 
 In the self-hosted MemOS architecture, requests marked as feedback can enter the correction path. Use an explicit correction when you intend to change a saved fact. An ordinary conversation message and a correction to an existing memory can serve different purposes.
 
-For teams using MemOS Cloud, there are two ways to submit a correction. If the application knows which record contains the 60-day exception, it can [update that memory directly](https://memos-docs.openmem.net/memos_cloud/mem_operations/update_memory/). If an authorized user explains the change in a conversation, the application can submit [natural-language feedback](https://memos-docs.openmem.net/memos_cloud/mem_operations/add_feedback/) with the conversation context.
+For teams using MemOS Cloud, there are two ways to submit a correction. If the application knows which record contains the 60-day exception, it can [update that memory directly](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/update_memory/). If an authorized user explains the change in a conversation, the application can submit [natural-language feedback](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/add_feedback/) with the conversation context.
 
 After the update, search again to check that the current agreement is returned for the right customer. Keep the historical order case in the test as well.
 

@@ -95,7 +95,7 @@ Oracle 的建议与此一致：持久保存需要明确选择，记忆需要来�
 
 MemTensor 为 AI 应用构建记忆基础设施，并研究长期记忆与持续学习。工作包括 Memory³ 研究、MemOS 记忆系统，以及记忆原生基座模型研究，目标是帮助应用保留有用背景、支持个性化，并持续利用信息。
 
-MemOS 面向跨对话、跨任务的背景保留。Cloud API 支持从对话生成记忆、检索相关信息、更新和删除记录，以及通过反馈纠正记忆。这些能力帮助应用记住偏好，将相关背景带入后续交互。MemOS 同时提供托管 Cloud 与开源部署方案，公开能力见 [MemOS Cloud 概述](https://memos-docs.openmem.net/cn/memos_cloud/getting_started/overview/)和 [API 概览](https://memos-docs.openmem.net/cn/api_docs/start/overview/)。
+MemOS 面向跨对话、跨任务的背景保留。Cloud API 支持从对话生成记忆、检索相关信息、更新和删除记录，以及通过反馈纠正记忆。这些能力帮助应用记住偏好，将相关背景带入后续交互。MemOS 同时提供托管 Cloud 与开源部署方案，公开能力见 [MemOS Cloud 概述](https://memos.memtensor.com/docs/memos_cloud/getting_started/overview/)和 [API 概览](https://memos.memtensor.com/docs/api_docs/start/overview/)。
 
 对用户而言，良好的记忆管理意味着减少重复说明，并随着偏好与项目变化保持连续性。独立记忆层则为应用提供明确的检索、更新与删除操作，持续管理这些背景。
 

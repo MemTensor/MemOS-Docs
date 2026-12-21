@@ -7,13 +7,13 @@ import { localPath, type Locale } from './site';
 
 const openapi = createOpenAPI({
   input: {
-    cn: resolve('content/cn/api_docs/api.json'),
-    en: resolve('content/en/api_docs/api.json'),
+    cn: resolve('public/api_docs/api.json'),
+    en: resolve('public/en/api_docs/api.json'),
   },
 });
 
 const referenceApi = createOpenAPI({
-  input: { opensource: resolve('content/api.json') },
+  input: { opensource: resolve('public/api.json') },
 });
 
 let referenceSource: ReturnType<typeof referenceApi.staticSource> | undefined;

@@ -14,15 +14,15 @@ title: "有了向量库，Agent 为什么还需要记忆管理？"
 
 一次成功的工具调用、已经确认的项目决策、用户长期保持的偏好，都可能帮助 Agent 完成下一次任务。临时尝试和未经确认的推测，则需要保留对应的背景，避免被当成通用规则反复使用。
 
-MemOS Cloud 的 [Add Message](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/add_message/) 接收对话、文件、工具调用等输入，自动提取信息，并处理已有记忆中的重复与冲突。应用可以根据业务节奏实时提交消息，也可以按对话轮次或批量导入。
+MemOS Cloud 的 [Add Message](https://memos.memtensor.com/docs/memos_cloud/mem_operations/add_message/) 接收对话、文件、工具调用等输入，自动提取信息，并处理已有记忆中的重复与冲突。应用可以根据业务节奏实时提交消息，也可以按对话轮次或批量导入。
 
-我们还通过[不同种类的记忆](https://memos-docs.openmem.net/cn/memos_cloud/introduction/memory_types/)组织这些信息。例如，一次测试失败可以保留为事件，用户的工作习惯可以形成偏好，可复用的任务步骤则可以沉淀为技能。这样的组织方式，让后续任务更容易找到合适的经验。
+我们还通过[不同种类的记忆](https://memos.memtensor.com/docs/memos_cloud/introduction/memory_types/)组织这些信息。例如，一次测试失败可以保留为事件，用户的工作习惯可以形成偏好，可复用的任务步骤则可以沉淀为技能。这样的组织方式，让后续任务更容易找到合适的经验。
 
 ## 2. 下一次任务找回了什么？
 
 当用户问“现在应该怎样运行测试”，Agent 需要找到当前项目适用的流程，并获得完成任务所需的上下文。检索设计应同时考虑相关性、适用范围和信息的新旧变化。
 
-MemOS Cloud 的 [Search Memory](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/search_memory/) 支持选择记忆种类、设置过滤条件，并让知识库内容参与召回。研发助手可以结合开发者此前遇到的问题与项目测试文档；客服 Agent 也可以同时参考客户历史和产品手册。
+MemOS Cloud 的 [Search Memory](https://memos.memtensor.com/docs/memos_cloud/mem_operations/search_memory/) 支持选择记忆种类、设置过滤条件，并让知识库内容参与召回。研发助手可以结合开发者此前遇到的问题与项目测试文档；客服 Agent 也可以同时参考客户历史和产品手册。
 
 接入时，选择几组真实任务观察结果：关键事实是否被找回，是否混入无关内容，以及送入模型的上下文能否帮助它完成工作。
 
@@ -30,9 +30,9 @@ MemOS Cloud 的 [Search Memory](https://memos-docs.openmem.net/cn/memos_cloud/me
 
 项目流程更新后，Agent 应当使用新的做法；用户询问此前为何采用另一条命令时，历史记录仍有参考价值。记忆管理需要同时支持当前任务和历史回顾。
 
-MemOS Cloud 提供两种纠错方式。[修改记忆](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/update_memory/)适合按 ID 编辑一条已知记录；[自然语言反馈](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/add_feedback/)允许用户直接描述变化，由系统定位并更新相关记忆。管理员可以精确维护内容，普通用户也能在对话中完成纠正。
+MemOS Cloud 提供两种纠错方式。[修改记忆](https://memos.memtensor.com/docs/memos_cloud/mem_operations/update_memory/)适合按 ID 编辑一条已知记录；[自然语言反馈](https://memos.memtensor.com/docs/memos_cloud/mem_operations/add_feedback/)允许用户直接描述变化，由系统定位并更新相关记忆。管理员可以精确维护内容，普通用户也能在对话中完成纠正。
 
-结合[时间感知](https://memos-docs.openmem.net/cn/memos_cloud/introduction/time_awareness/)，检索可以区分当前有效信息和历史版本，让“现在怎么做”与“以前怎么做”得到各自需要的依据。
+结合[时间感知](https://memos.memtensor.com/docs/memos_cloud/introduction/time_awareness/)，检索可以区分当前有效信息和历史版本，让“现在怎么做”与“以前怎么做”得到各自需要的依据。
 
 ## 4. 记忆什么时候该停止使用？
 
@@ -40,13 +40,13 @@ MemOS Cloud 提供两种纠错方式。[修改记忆](https://memos-docs.openmem
 
 我们建议在产品设计时明确这些处理方式：哪些内容按期限清理，哪些保留历史，哪些允许用户随时删除。
 
-MemOS Cloud 的[删除能力](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/delete_memory/)支持在项目内删除指定记忆或某个用户的记忆；开启 Agent 独立记忆后，也支持按 Agent 删除。应用可以将这些操作接入用户设置和数据管理流程，并同步处理自己保存的相关摘要或缓存，让用户能够管理长期保留的信息。
+MemOS Cloud 的[删除能力](https://memos.memtensor.com/docs/memos_cloud/mem_operations/delete_memory/)支持在项目内删除指定记忆或某个用户的记忆；开启 Agent 独立记忆后，也支持按 Agent 删除。应用可以将这些操作接入用户设置和数据管理流程，并同步处理自己保存的相关摘要或缓存，让用户能够管理长期保留的信息。
 
 ## 5. 谁能读到这条记忆？
 
 项目测试规范适合在团队内共享，某位开发者的个人习惯则应留在相应的用户范围。多个 Agent 协作时，需要按照任务和身份取得各自有权使用的内容。
 
-MemOS Cloud 的[多用户与多 Agent 记忆管理](https://memos-docs.openmem.net/cn/memos_cloud/introduction/isolation_filters/)通过项目 API Key 和用户标识区分记忆范围，也支持按 Agent 过滤。开启独立记忆后，Agent 可以积累自己的长期经验，服务于跨用户、跨会话的协作场景。
+MemOS Cloud 的[多用户与多 Agent 记忆管理](https://memos.memtensor.com/docs/memos_cloud/introduction/isolation_filters/)通过项目 API Key 和用户标识区分记忆范围，也支持按 Agent 过滤。开启独立记忆后，Agent 可以积累自己的长期经验，服务于跨用户、跨会话的协作场景。
 
 应用负责将这些范围与实际登录身份、业务权限关联。明确的共享规则，能让团队经验得到复用，同时保护个人信息和项目边界。
 
@@ -56,7 +56,7 @@ MemOS Cloud 的[多用户与多 Agent 记忆管理](https://memos-docs.openmem.n
 
 团队可以选择一组跨会话任务，对比使用记忆前后的完成情况，重点观察任务成功率、重复提问和错误信息的变化。再加入一次纠错与删除，就能看到这套架构如何应对日常变化。
 
-MemOS Cloud 提供[调用日志与调用链分析](https://memos-docs.openmem.net/cn/memos_cloud/getting_started/cloud_and_opensource/)，帮助开发者追踪记忆请求与处理过程。在本地 Agent 场景中，[MemOS Local Plugin 的可视化管理界面](https://docs.openmem.net/openclaw/local_plugin/)提供任务轨迹、Analytics 和 Logs 等视图，便于查看积累了哪些经验。结合应用侧的任务结果，这些记录可以帮助团队发现问题并持续优化。
+MemOS Cloud 提供[调用日志与调用链分析](https://memos.memtensor.com/docs/memos_cloud/getting_started/cloud_and_opensource/)，帮助开发者追踪记忆请求与处理过程。在本地 Agent 场景中，[MemOS Local Plugin 的可视化管理界面](https://memos.memtensor.com/docs/openclaw/local_plugin/)提供任务轨迹、Analytics 和 Logs 等视图，便于查看积累了哪些经验。结合应用侧的任务结果，这些记录可以帮助团队发现问题并持续优化。
 
 从一条具体的用户旅程开始，把写入、找回、纠正、隔离和删除串起来。随着场景成熟，再扩展到更多用户和 Agent。MemOS 将这些记忆操作组织为可持续维护的能力，让每一次交互积累的经验，能够在下一次任务中发挥作用。
 

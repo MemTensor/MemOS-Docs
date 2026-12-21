@@ -206,8 +206,8 @@ print(f"MemOS Version: {memos.__version__}")
 - **GitHub Issues**: Submit technical issues and bug reports at [MemOS Issues](https://github.com/MemTensor/MemOS/issues)
 - **GitHub Discussions**: Exchange experiences and ask questions at [MemOS Discussions](https://github.com/MemTensor/MemOS/discussions)
 - **Discord Community**: Join [MemOS Discord Server](https://discord.gg/Txbx3gebZR) for real-time communication
-- **Official Documentation**: Check [MemOS Official Documentation](https://memos-docs.openmem.net/open_source/home/overview/) for detailed usage guides
-- **API Reference**: Check [MemOS API Documentation](https://memos-docs.openmem.net/api-reference/search-memories/) for interface details
+- **Official Documentation**: Check [MemOS Official Documentation](https://memos.memtensor.com/docs/en/open_source/home/overview/) for detailed usage guides
+- **API Reference**: Check [MemOS API Documentation](https://memos.memtensor.com/docs/en/api-reference/search-memories/) for interface details
 - **WeChat Group**: Scan [QR Code](https://cdn.memtensor.com.cn/img/qrcode-wechat_compressed.png) to join WeChat technical exchange group
 
 ---

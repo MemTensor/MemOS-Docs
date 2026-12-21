@@ -35,19 +35,19 @@ RAG 可以使用向量数据库，也可以结合关键词、图谱等检索方�
 
 ## MemOS 怎样接上这条链路
 
-在 [MemOS Cloud](https://memos-docs.openmem.net/cn/memos_cloud/getting_started/overview/) 中，开发者可以提交对话消息，由系统处理并保存为记忆，再在后续请求中检索使用。围绕上面的旅行场景，可以把这一过程理解为三个环节。
+在 [MemOS Cloud](https://memos.memtensor.com/docs/memos_cloud/getting_started/overview/) 中，开发者可以提交对话消息，由系统处理并保存为记忆，再在后续请求中检索使用。围绕上面的旅行场景，可以把这一过程理解为三个环节。
 
 **把不同用途的信息组织起来。**
 
-MemOS 支持[事实、偏好、属性、事件、技能、工具和知识库记忆](https://memos-docs.openmem.net/cn/memos_cloud/introduction/memory_types/)。事实和事件可以记录行程条件与相关安排，偏好用于辅助个性化推荐，知识库则可以提供公司的差旅制度。检索时，应用可以选择需要的记忆种类，并让用户记忆与知识库内容共同参与，为酒店推荐提供更完整的依据。
+MemOS 支持[事实、偏好、属性、事件、技能、工具和知识库记忆](https://memos.memtensor.com/docs/memos_cloud/introduction/memory_types/)。事实和事件可以记录行程条件与相关安排，偏好用于辅助个性化推荐，知识库则可以提供公司的差旅制度。检索时，应用可以选择需要的记忆种类，并让用户记忆与知识库内容共同参与，为酒店推荐提供更完整的依据。
 
 **让记忆跟上用户的变化。**
 
-MemOS 的[时间感知](https://memos-docs.openmem.net/cn/memos_cloud/introduction/time_awareness/)帮助检索区分当前信息与历史记录。预算调整后，当前任务应使用新的条件；回顾最初计划时，仍可以查询此前的信息。对于需要纠正的内容，开发者可以[按记忆 ID 修改](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/update_memory/)，也可以通过[自然语言反馈](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/add_feedback/)提交“这次预算已经改了”这样的说明，由系统定位并更新相关记忆。
+MemOS 的[时间感知](https://memos.memtensor.com/docs/memos_cloud/introduction/time_awareness/)帮助检索区分当前信息与历史记录。预算调整后，当前任务应使用新的条件；回顾最初计划时，仍可以查询此前的信息。对于需要纠正的内容，开发者可以[按记忆 ID 修改](https://memos.memtensor.com/docs/memos_cloud/mem_operations/update_memory/)，也可以通过[自然语言反馈](https://memos.memtensor.com/docs/memos_cloud/mem_operations/add_feedback/)提交“这次预算已经改了”这样的说明，由系统定位并更新相关记忆。
 
 **让用户能够管理被记住的内容。**
 
-MemOS Cloud 提供[记忆删除能力](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/delete_memory/)，支持在项目内删除指定记忆或某个用户的记忆；开启 Agent 独立记忆后，也支持按 Agent 删除。应用可以将这些能力接入用户设置或客服流程，并同步处理自己保存的相关副本，让记忆管理成为产品体验的一部分。
+MemOS Cloud 提供[记忆删除能力](https://memos.memtensor.com/docs/memos_cloud/mem_operations/delete_memory/)，支持在项目内删除指定记忆或某个用户的记忆；开启 Agent 独立记忆后，也支持按 Agent 删除。应用可以将这些能力接入用户设置或客服流程，并同步处理自己保存的相关副本，让记忆管理成为产品体验的一部分。
 
 ## 先从一个真正需要记忆的任务开始
 

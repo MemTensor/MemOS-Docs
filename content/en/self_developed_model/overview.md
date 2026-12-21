@@ -13,4 +13,4 @@ General-purpose LLMs excel at dialogue and reasoning, but turning conversations 
 - **Same integration model as MemOS Cloud**: Auth, base URL, and calling patterns match [Quick Start](/memos_cloud/getting_started/quick_start)—predictable and easy to adopt.
 - **Composable with cloud memory**: Use extraction and other in-house capabilities alongside existing MemOS Cloud features and grow usage as your product needs evolve.
 
-For pricing and model specs, see the [MemOS pricing page](https://memos.openmem.net/en/pricing). If you already use the cloud service, see [Usage Examples](/self_developed_model/extraction_usage_example) and the [Extract Memory](/api_docs/core/extract_memory) API reference.
+For pricing and model specs, see the [MemOS pricing page](https://memos.memtensor.com/en/pricing/). If you already use the cloud service, see [Usage Examples](/self_developed_model/extraction_usage_example) and the [Extract Memory](/api_docs/core/extract_memory) API reference.

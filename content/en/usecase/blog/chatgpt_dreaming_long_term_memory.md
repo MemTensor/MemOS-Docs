@@ -80,11 +80,11 @@ The following table connects these requirements to publicly documented MemOS cap
 
 | Production question | Public MemOS capability | Official reference |
 | --- | --- | --- |
-| How do conversations enter memory? | Add Message accepts messages into memory processing | [Add Message](https://memos-docs.openmem.net/memos_cloud/mem_operations/add_message/) |
-| How does a task retrieve relevant content? | Search Memory supports query-based retrieval | [Search Memory](https://memos-docs.openmem.net/memos_cloud/mem_operations/search_memory/) |
-| How can usage feedback correct memory? | Add Feedback sends feedback into memory processing | [Add Feedback](https://memos-docs.openmem.net/memos_cloud/mem_operations/add_feedback/) |
-| How is unwanted information handled? | Delete Memory provides an explicit deletion operation | [Delete Memory](https://memos-docs.openmem.net/memos_cloud/mem_operations/delete_memory/) |
-| How are memory capabilities connected to agents? | Open-source MOS organizes and invokes memory modules | [MOS architecture](https://memos-docs.openmem.net/open_source/modules/mos/overview/) |
+| How do conversations enter memory? | Add Message accepts messages into memory processing | [Add Message](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/add_message/) |
+| How does a task retrieve relevant content? | Search Memory supports query-based retrieval | [Search Memory](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/search_memory/) |
+| How can usage feedback correct memory? | Add Feedback sends feedback into memory processing | [Add Feedback](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/add_feedback/) |
+| How is unwanted information handled? | Delete Memory provides an explicit deletion operation | [Delete Memory](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/delete_memory/) |
+| How are memory capabilities connected to agents? | Open-source MOS organizes and invokes memory modules | [MOS architecture](https://memos.memtensor.com/docs/en/open_source/modules/mos/overview/) |
 
 An API establishes an available operation; it does not automatically satisfy every enterprise governance requirement. Permission models, approval rules, log retention, isolation, and compliance policies still require design around the deployment and business systems.
 
@@ -106,7 +106,7 @@ A production memory system therefore extends beyond a particular database. Vecto
 
 MemOS provides APIs and management capabilities across the memory lifecycle.
 
-Information enters through [`/add/message`](https://memos-docs.openmem.net/memos_cloud/mem_operations/add_message/) and is processed into memory. Applications retrieve it with [`/search/memory`](https://memos-docs.openmem.net/memos_cloud/mem_operations/search_memory/). New feedback enters the update flow through [`/add/feedback`](https://memos-docs.openmem.net/memos_cloud/mem_operations/add_feedback/). When information becomes invalid or a user requests removal, [`/delete/memory`](https://memos-docs.openmem.net/memos_cloud/mem_operations/delete_memory/) provides deletion.
+Information enters through [`/add/message`](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/add_message/) and is processed into memory. Applications retrieve it with [`/search/memory`](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/search_memory/). New feedback enters the update flow through [`/add/feedback`](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/add_feedback/). When information becomes invalid or a user requests removal, [`/delete/memory`](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/delete_memory/) provides deletion.
 
 APIs are only part of long-term memory, but they make writing, retrieval, feedback, and deletion explicit system actions that an application can invoke and manage.
 

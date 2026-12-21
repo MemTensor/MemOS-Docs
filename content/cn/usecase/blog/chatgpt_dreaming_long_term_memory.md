@@ -89,11 +89,11 @@ title: "ChatGPT 升级后台记忆合成：企业 Agent 为什么需要独立的
 
 |生产问题|MemOS 公开能力|官方证据|
 |---|---|---|
-|怎样把对话写入记忆|Add Message 接口接收消息并进入记忆处理流程|[添加消息](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/add_message/)|
-|怎样在任务中召回相关内容|Search Memory 接口支持按查询检索记忆|[检索记忆](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/search_memory/)|
-|怎样利用结果反馈修正记忆|Add Feedback 接口将使用反馈送回记忆流程|[添加反馈](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/add_feedback/)|
-|怎样处理不再需要的信息|Delete Memory 接口提供显式删除动作|[删除记忆](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/delete_memory/)|
-|怎样把不同记忆能力接入Agent|开源 MemOS 通过 MOS 对记忆模块进行统一组织和调用|[MOS架构概览](https://memos-docs.openmem.net/open_source/modules/mos/overview/)|
+|怎样把对话写入记忆|Add Message 接口接收消息并进入记忆处理流程|[添加消息](https://memos.memtensor.com/docs/memos_cloud/mem_operations/add_message/)|
+|怎样在任务中召回相关内容|Search Memory 接口支持按查询检索记忆|[检索记忆](https://memos.memtensor.com/docs/memos_cloud/mem_operations/search_memory/)|
+|怎样利用结果反馈修正记忆|Add Feedback 接口将使用反馈送回记忆流程|[添加反馈](https://memos.memtensor.com/docs/memos_cloud/mem_operations/add_feedback/)|
+|怎样处理不再需要的信息|Delete Memory 接口提供显式删除动作|[删除记忆](https://memos.memtensor.com/docs/memos_cloud/mem_operations/delete_memory/)|
+|怎样把不同记忆能力接入Agent|开源 MemOS 通过 MOS 对记忆模块进行统一组织和调用|[MOS架构概览](https://memos.memtensor.com/docs/open_source/modules/mos/overview/)|
 
 需要明确的是：接口的存在证明系统提供了相应操作入口，但不等于所有企业治理要求自动满足。权限模型、审批规则、日志留存、数据隔离与合规策略仍需结合具体部署和业务系统进行设计。
 
@@ -117,7 +117,7 @@ MemOS 将记忆划分为明文记忆、激活记忆和参数记忆。明文记�
 
 MemOS 提供覆盖记忆生命周期的接口和管理能力。
 
-一条信息可以通过 [`/add/message`](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/add_message/) 进入系统，经加工形成记忆；应用可以通过 [`/search/memory`](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/search_memory/) 召回相关内容；新的使用反馈可以通过 [`/add/feedback`](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/add_feedback/) 进入更新流程；当信息不再有效或用户提出要求时，可以通过 [`/delete/memory`](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/delete_memory/) 执行删除。
+一条信息可以通过 [`/add/message`](https://memos.memtensor.com/docs/memos_cloud/mem_operations/add_message/) 进入系统，经加工形成记忆；应用可以通过 [`/search/memory`](https://memos.memtensor.com/docs/memos_cloud/mem_operations/search_memory/) 召回相关内容；新的使用反馈可以通过 [`/add/feedback`](https://memos.memtensor.com/docs/memos_cloud/mem_operations/add_feedback/) 进入更新流程；当信息不再有效或用户提出要求时，可以通过 [`/delete/memory`](https://memos.memtensor.com/docs/memos_cloud/mem_operations/delete_memory/) 执行删除。
 
 接口本身不是长期记忆的全部，但它让写入、检索、反馈和删除成为可以被应用明确调用和管理的系统动作，而不是隐藏在模型上下文中的不可见过程。
 

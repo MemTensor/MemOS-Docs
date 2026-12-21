@@ -14,7 +14,7 @@ title: "从数据归属到记忆删除：企业自托管 Agent 记忆的四个�
 
 部署前，可以先梳理一次完整的数据流：消息从哪个业务系统进入，经过哪些模型和嵌入服务处理，生成的记忆、索引和日志分别存在哪里。模型服务、运维访问和备份位置也应纳入同一张图。
 
-MemOS 的[自托管方案](https://docs.openmem.net/open_source/getting_started/rest_api_server/)通过 REST API 提供记忆写入、检索、获取和反馈等能力，并支持配置模型与嵌入服务。参考部署包含 Neo4j、Qdrant 等组件，企业可以结合已有环境规划服务连接和存储位置，让记忆能力融入现有技术架构。
+MemOS 的[自托管方案](https://memos.memtensor.com/docs/open_source/getting_started/rest_api_server/)通过 REST API 提供记忆写入、检索、获取和反馈等能力，并支持配置模型与嵌入服务。参考部署包含 Neo4j、Qdrant 等组件，企业可以结合已有环境规划服务连接和存储位置，让记忆能力融入现有技术架构。
 
 如果业务要求数据在内网处理，就把模型、嵌入和其他外部调用一并纳入部署设计。这样，数据边界从方案阶段就有明确依据。
 
@@ -24,7 +24,7 @@ MemOS 的[自托管方案](https://docs.openmem.net/open_source/getting_started/
 
 我们建议先区分个人、项目和组织级信息，再明确写入、读取、修改、删除与共享的负责人。例如，个人偏好由相关用户维护，项目流程由项目负责人确认，组织级规则经过审核后供更多团队使用。
 
-在 MemOS 中，[MemCube](https://memos-docs.openmem.net/cn/open_source/modules/mem_cube/) 用于组织和管理记忆空间，支持单个空间的操作，也支持通过组合视图跨多个空间检索。应用可以结合用户身份和业务权限，为每次请求确定可读、可写的记忆范围，让多个 Agent 在授权范围内复用信息。
+在 MemOS 中，[MemCube](https://memos.memtensor.com/docs/open_source/modules/mem_cube/) 用于组织和管理记忆空间，支持单个空间的操作，也支持通过组合视图跨多个空间检索。应用可以结合用户身份和业务权限，为每次请求确定可读、可写的记忆范围，让多个 Agent 在授权范围内复用信息。
 
 接入企业身份系统时，把账号、角色与这些记忆空间关联起来。员工离职、项目结束或共享权限撤销后，相应的访问范围也应及时调整。试点时，用不同用户和项目各做一次访问测试，就能较早发现权限配置中的遗漏。
 
@@ -32,7 +32,7 @@ MemOS 的[自托管方案](https://docs.openmem.net/open_source/getting_started/
 
 用户确认过的偏好、模型从聊天中推断的信息、工具返回的业务记录，需要保留各自的来源。Agent 答错时，团队才能沿着线索判断：信息是否记错、检索是否选错，还是正确的内容没有被用于回答。
 
-MemOS 的[记忆调度模块](https://memos-docs.openmem.net/cn/open_source/modules/mem_scheduler/)负责协调记忆的流转与更新，并提供任务状态、处理时间和记忆操作日志。企业可以将这些记录接入现有监控系统，把业务请求、记忆处理和 Agent 回答关联起来，缩短排查路径。
+MemOS 的[记忆调度模块](https://memos.memtensor.com/docs/open_source/modules/mem_scheduler/)负责协调记忆的流转与更新，并提供任务状态、处理时间和记忆操作日志。企业可以将这些记录接入现有监控系统，把业务请求、记忆处理和 Agent 回答关联起来，缩短排查路径。
 
 例如，系统将用户一次临时选择记成长期偏好。用户纠正后，团队可以检查反馈处理过程、相关记忆的变化以及下一次检索结果，确认新信息是否进入了后续交互。
 
@@ -42,7 +42,7 @@ MemOS 的[记忆调度模块](https://memos-docs.openmem.net/cn/open_source/modu
 
 记忆管理需要区分纠错、过期和删除。客户换了联系方式，应更新当前信息；临时任务结束后，可以按保存期限清理；用户要求删除历史信息时，则需要明确涉及哪些记录和副本。
 
-我们在 MemOS Cloud 中提供了[按记忆、用户或 Agent 删除的能力](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/delete_memory/)，操作限定在当前项目内，Agent 级删除适用于已开启独立记忆的 Agent。企业采用自托管时，可以围绕实际使用的记忆模块和存储组件，将清理流程接入自己的数据管理体系。
+我们在 MemOS Cloud 中提供了[按记忆、用户或 Agent 删除的能力](https://memos.memtensor.com/docs/memos_cloud/mem_operations/delete_memory/)，操作限定在当前项目内，Agent 级删除适用于已开启独立记忆的 Agent。企业采用自托管时，可以围绕实际使用的记忆模块和存储组件，将清理流程接入自己的数据管理体系。
 
 实施时，把业务侧额外生成的摘要、缓存和备份纳入清理计划，约定处理时间与负责人。删除完成后，再通过相关业务入口检索一次，检查旧信息是否仍会进入 Agent 的上下文。
 

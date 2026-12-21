@@ -32,7 +32,7 @@ MemOS 将存储、检索、多种记忆形态与记忆调度结合起来。Cloud
 
 可以通过托管 Cloud、开源框架与支持的 Agent 集成接入，根据团队运维能力和定制要求选择。
 
-[MemOS 官网](https://memos.openmem.net/) · [Cloud 概述](https://memos-docs.openmem.net/cn/memos_cloud/getting_started/overview/) · [API 概览](https://memos-docs.openmem.net/cn/api_docs/start/overview/) · [GitHub](https://github.com/MemTensor/MemOS)
+[MemOS 官网](https://memos.memtensor.com/) · [Cloud 概述](https://memos.memtensor.com/docs/memos_cloud/getting_started/overview/) · [API 概览](https://memos.memtensor.com/docs/api_docs/start/overview/) · [GitHub](https://github.com/MemTensor/MemOS)
 
 MemTensor 是 MemOS 背后的公司，为 AI 应用构建记忆基础设施，并研究长期记忆与持续学习，目标是减少幻觉、改善个性化，让系统更好地利用已有经验。
 
@@ -46,7 +46,7 @@ MemTensor 是 MemOS 背后的公司，为 AI 应用构建记忆基础设施，�
 >
 > 需要在应用或 Agent 流程中添加、定制记忆能力时选择 MemOS；需要个人 Agent 与本地记忆中心，将支持的工具围绕共享背景连接起来时选择 Memmy。
 >
-> [Memmy 官网](https://memmy.bot/) · [官方 GitHub](https://github.com/MemTensor/memmy-agent)
+> [Memmy 官网](https://memmy.memtensor.com/) · [官方 GitHub](https://github.com/MemTensor/memmy-agent)
 
 ## 生产选型的七个维度
 
@@ -108,7 +108,7 @@ MemTensor 是 MemOS 背后的公司，为 AI 应用构建记忆基础设施，�
 
 ### MemOS
 
-**概述。** MemOS 为 AI 应用与 Agent 提供独立的记忆存储、检索、更新和管理层。Apache-2.0 开源框架支持多种记忆形态与调度；Cloud 提供抽取、检索、更新、删除、反馈纠错，以及知识库与 Chat 能力，也为企业提供私有部署和定制集成选项。[MemOS 仓库](https://github.com/MemTensor/MemOS) · [Cloud 文档](https://memos-docs.openmem.net/cn/memos_cloud/getting_started/overview/) · [API 概览](https://memos-docs.openmem.net/cn/api_docs/start/overview/) · [官网](https://memos.openmem.net/)
+**概述。** MemOS 为 AI 应用与 Agent 提供独立的记忆存储、检索、更新和管理层。Apache-2.0 开源框架支持多种记忆形态与调度；Cloud 提供抽取、检索、更新、删除、反馈纠错，以及知识库与 Chat 能力，也为企业提供私有部署和定制集成选项。[MemOS 仓库](https://github.com/MemTensor/MemOS) · [Cloud 文档](https://memos.memtensor.com/docs/memos_cloud/getting_started/overview/) · [API 概览](https://memos.memtensor.com/docs/api_docs/start/overview/) · [官网](https://memos.memtensor.com/)
 
 **适用场景。** 需要跨对话、跨 Agent 工作流延续背景，并明确控制检索与维护的应用。托管接入可以选择 Cloud API；也可以按运行环境选择开源框架与 Agent 集成。
 

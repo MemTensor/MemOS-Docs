@@ -91,11 +91,11 @@ MemOS 位于 Agentic AI 与大语言模型之间，将记忆写入、检索、�
 
 |治理目标|MemOS 公开能力|能解决什么|官方证据|
 |---|---|---|---|
-|让写入成为显式动作|Add Message|应用可明确控制哪些消息进入记忆流程|[添加消息](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/add_message/)|
-|让召回受查询和作用域约束|Search Memory|应用可在任务阶段按需调用记忆，而非拼接全部历史|[检索记忆](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/search_memory/)|
-|为纠错建立反馈入口|Add Feedback|将“不准确、已变化、不应复用”等结果送回记忆流程|[添加反馈](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/add_feedback/)|
-|为处置建立删除入口|Delete Memory|对错误、过期或不应保留的记忆执行显式删除|[删除记忆](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/delete_memory/)|
-|统一组织记忆模块|开源 MOS|为 Agent 调用和管理不同记忆模块提供编排层|[MOS架构概览](https://memos-docs.openmem.net/open_source/modules/mos/overview/)|
+|让写入成为显式动作|Add Message|应用可明确控制哪些消息进入记忆流程|[添加消息](https://memos.memtensor.com/docs/memos_cloud/mem_operations/add_message/)|
+|让召回受查询和作用域约束|Search Memory|应用可在任务阶段按需调用记忆，而非拼接全部历史|[检索记忆](https://memos.memtensor.com/docs/memos_cloud/mem_operations/search_memory/)|
+|为纠错建立反馈入口|Add Feedback|将“不准确、已变化、不应复用”等结果送回记忆流程|[添加反馈](https://memos.memtensor.com/docs/memos_cloud/mem_operations/add_feedback/)|
+|为处置建立删除入口|Delete Memory|对错误、过期或不应保留的记忆执行显式删除|[删除记忆](https://memos.memtensor.com/docs/memos_cloud/mem_operations/delete_memory/)|
+|统一组织记忆模块|开源 MOS|为 Agent 调用和管理不同记忆模块提供编排层|[MOS架构概览](https://memos.memtensor.com/docs/open_source/modules/mos/overview/)|
 
 这些能力提供的是治理基础，而不是“自动免疫 Memory Poisoning”的承诺。公开接口也不能单独证明某项企业级控制已经完成部署。要形成闭环，MemOS 仍需与统一身份、最小权限、输入验证、人工审批、DLP、SIEM、业务日志和事件响应流程协同。
 
@@ -103,7 +103,7 @@ MemOS 位于 Agentic AI 与大语言模型之间，将记忆写入、检索、�
 
 在简单原型中，开发者通常最关注“添加记忆”和“检索记忆”。但从安全与治理角度看，更新与删除同样重要。
 
-MemOS 提供 [`/add/message`](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/add_message/)、[`/search/memory`](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/search_memory/)、[`/add/feedback`](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/add_feedback/) 和 [`/delete/memory`](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/delete_memory/) 等核心接口。
+MemOS 提供 [`/add/message`](https://memos.memtensor.com/docs/memos_cloud/mem_operations/add_message/)、[`/search/memory`](https://memos.memtensor.com/docs/memos_cloud/mem_operations/search_memory/)、[`/add/feedback`](https://memos.memtensor.com/docs/memos_cloud/mem_operations/add_feedback/) 和 [`/delete/memory`](https://memos.memtensor.com/docs/memos_cloud/mem_operations/delete_memory/) 等核心接口。
 
 其中，反馈接口让应用能够把“这条记忆不准确”“用户偏好已经变化”“当前结果不应再次使用”等信息送回系统；删除接口则把清除错误、过期或不应保存的信息变成明确操作。
 

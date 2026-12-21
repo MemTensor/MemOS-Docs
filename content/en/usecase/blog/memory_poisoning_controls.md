@@ -87,11 +87,11 @@ MemOS sits between agentic AI and large language models, separating memory write
 
 | Governance goal | MemOS capability | Contribution | Official reference |
 | --- | --- | --- | --- |
-| Make writes explicit | Add Message | Applications choose which messages enter memory processing | [Add Message](https://memos-docs.openmem.net/memos_cloud/mem_operations/add_message/) |
-| Constrain retrieval by query and scope | Search Memory | Applications retrieve as needed at a task stage | [Search Memory](https://memos-docs.openmem.net/memos_cloud/mem_operations/search_memory/) |
-| Provide a correction channel | Add Feedback | Sends inaccurate, changed, or unsuitable information back into the memory flow | [Add Feedback](https://memos-docs.openmem.net/memos_cloud/mem_operations/add_feedback/) |
-| Provide a removal channel | Delete Memory | Explicitly removes incorrect, expired, or unwanted memories | [Delete Memory](https://memos-docs.openmem.net/memos_cloud/mem_operations/delete_memory/) |
-| Organize memory modules | Open-source MOS | Orchestrates agents' access to different memory modules | [MOS architecture](https://memos-docs.openmem.net/open_source/modules/mos/overview/) |
+| Make writes explicit | Add Message | Applications choose which messages enter memory processing | [Add Message](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/add_message/) |
+| Constrain retrieval by query and scope | Search Memory | Applications retrieve as needed at a task stage | [Search Memory](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/search_memory/) |
+| Provide a correction channel | Add Feedback | Sends inaccurate, changed, or unsuitable information back into the memory flow | [Add Feedback](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/add_feedback/) |
+| Provide a removal channel | Delete Memory | Explicitly removes incorrect, expired, or unwanted memories | [Delete Memory](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/delete_memory/) |
+| Organize memory modules | Open-source MOS | Orchestrates agents' access to different memory modules | [MOS architecture](https://memos.memtensor.com/docs/en/open_source/modules/mos/overview/) |
 
 These capabilities provide a governance foundation. They do not promise automatic immunity to memory poisoning, and an API alone does not establish that an enterprise control has been deployed. A complete flow also needs identity management, least privilege, input validation, human approvals, DLP, SIEM, business logs, and incident response.
 
@@ -99,7 +99,7 @@ These capabilities provide a governance foundation. They do not promise automati
 
 Prototypes often focus on adding and retrieving memories. Updates and deletion are equally important for security and governance.
 
-MemOS provides [`/add/message`](https://memos-docs.openmem.net/memos_cloud/mem_operations/add_message/), [`/search/memory`](https://memos-docs.openmem.net/memos_cloud/mem_operations/search_memory/), [`/add/feedback`](https://memos-docs.openmem.net/memos_cloud/mem_operations/add_feedback/), and [`/delete/memory`](https://memos-docs.openmem.net/memos_cloud/mem_operations/delete_memory/).
+MemOS provides [`/add/message`](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/add_message/), [`/search/memory`](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/search_memory/), [`/add/feedback`](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/add_feedback/), and [`/delete/memory`](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/delete_memory/).
 
 Feedback lets applications report that a memory is inaccurate, a preference has changed, or a result should no longer be reused. Deletion makes removal of incorrect, stale, or unsuitable information an explicit operation.
 

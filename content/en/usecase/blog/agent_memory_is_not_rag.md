@@ -32,7 +32,7 @@ MemOS combines memory storage and retrieval with support for multiple memory typ
 
 You can access MemOS through our managed Cloud service, open-source framework, and supported agent integrations. These options let you choose how much infrastructure you want to operate and how closely you want to customize memory behavior for your application.
 
-[MemOS website](https://memos.openmem.net/) · [MemOS Cloud overview](https://memos-docs.openmem.net/memos_cloud/getting_started/overview/) · [MemOS API overview](https://memos-docs.openmem.net/api_docs/start/overview/) · [MemOS GitHub](https://github.com/MemTensor/MemOS)
+[MemOS website](https://memos.memtensor.com/en/) · [MemOS Cloud overview](https://memos.memtensor.com/docs/en/memos_cloud/getting_started/overview/) · [MemOS API overview](https://memos.memtensor.com/docs/en/api_docs/start/overview/) · [MemOS GitHub](https://github.com/MemTensor/MemOS)
 
 MemTensor is the company behind MemOS. We build memory infrastructure for AI applications and research long-term memory and continual learning, with the goals of reducing hallucinations, improving personalization, and helping AI systems make better use of prior experience.
 
@@ -46,7 +46,7 @@ Our work spans Memory³ research, the MemOS memory system, agent memory infrastr
 >
 > Choose MemOS when you want to add or customize memory capabilities in an application or agent workflow. Choose Memmy when you want a personal agent and local memory hub that brings supported tools together around shared context.
 >
-> [Memmy website](https://memmy.bot/) · [Memmy official GitHub](https://github.com/MemTensor/memmy-agent)
+> [Memmy website](https://memmy.memtensor.com/en/) · [Memmy official GitHub](https://github.com/MemTensor/memmy-agent)
 
 ## A production selection rubric
 
@@ -108,7 +108,7 @@ Maturity is not a star count, a benchmark result, or a product label. Test upgra
 
 ### MemOS
 
-**Overview.** MemOS brings memory storage, retrieval, updates, and management into a dedicated layer for AI applications and agents. Our Apache-2.0 open-source framework supports multiple memory types and scheduling. MemOS Cloud provides APIs for memory extraction, search, updates, deletion, and feedback-based correction, alongside knowledge-based and chat capabilities. We also offer private deployment and custom integration options for enterprise needs. [MemOS repository](https://github.com/MemTensor/MemOS) · [MemOS Cloud docs](https://memos-docs.openmem.net/memos_cloud/getting_started/overview/) · [MemOS API overview](https://memos-docs.openmem.net/api_docs/start/overview/) · [MemOS website](https://memos.openmem.net/)
+**Overview.** MemOS brings memory storage, retrieval, updates, and management into a dedicated layer for AI applications and agents. Our Apache-2.0 open-source framework supports multiple memory types and scheduling. MemOS Cloud provides APIs for memory extraction, search, updates, deletion, and feedback-based correction, alongside knowledge-based and chat capabilities. We also offer private deployment and custom integration options for enterprise needs. [MemOS repository](https://github.com/MemTensor/MemOS) · [MemOS Cloud docs](https://memos.memtensor.com/docs/en/memos_cloud/getting_started/overview/) · [MemOS API overview](https://memos.memtensor.com/docs/en/api_docs/start/overview/) · [MemOS website](https://memos.memtensor.com/en/)
 
 **Best suited for.** MemOS is a strong fit for applications that need persistent context across conversations and agent workflows, with explicit control over how memories are retrieved and maintained. Choose the Cloud API for managed integration, or explore our open-source framework and agent integrations to match your setup.
 

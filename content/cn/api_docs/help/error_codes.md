@@ -25,7 +25,7 @@ title: 错误码
 | 40301 | 超过请求 Token 调用上限 | 减少输入内容或获取更多额度 |
 | 40302 | 超过响应 Token 调用上限 | 缩短预期输出或获取更多额度 |
 | 40303 | 单次对话长度超过限制 | 缩减单次输入/输出长度 |
-| 40304 | 账户总 API 调用次数耗尽 | 前往 <a href="https://memos.openmem.net/cn/pricing/" target="_blank" rel="noopener">MemOS 官网定价页</a>申请更高额度的套餐 |
+| 40304 | 账户总 API 调用次数耗尽 | 前往 <a href="https://memos.memtensor.com/pricing/" target="_blank" rel="noopener">MemOS 官网定价页</a>申请更高额度的套餐 |
 | 40305 | 输入超过单次 Token 上限 | 缩减输入内容 |
 | 40306 | 删除记忆鉴权失败 | 确认是否有权删除该记忆 |
 | 40307 | 删除记忆不存在 | 检查 memory_id 是否有效 |

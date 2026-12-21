@@ -14,7 +14,7 @@ At MemTensor, we offer MemOS Cloud and an open-source self-hosted path. Enterpri
 
 Before deployment, map the complete data flow: which business system supplies messages, which model and embedding services process them, and where the resulting memories, indexes, and logs reside. Include model services, operational access, and backup locations in the same map.
 
-The MemOS [self-hosted deployment](https://docs.openmem.net/open_source/getting_started/rest_api_server/) provides REST APIs for adding, searching, retrieving, and providing feedback on memories, with configurable model and embedding services. The reference deployment includes components such as Neo4j and Qdrant. Enterprises can plan service connections and storage locations around their existing environment.
+The MemOS [self-hosted deployment](https://memos.memtensor.com/docs/en/open_source/getting_started/rest_api_server/) provides REST APIs for adding, searching, retrieving, and providing feedback on memories, with configurable model and embedding services. The reference deployment includes components such as Neo4j and Qdrant. Enterprises can plan service connections and storage locations around their existing environment.
 
 If data must be processed on an internal network, include model, embedding, and other external calls in the deployment design. This establishes the data boundary during planning.
 
@@ -24,7 +24,7 @@ Agents within one enterprise often have different responsibilities. Support agen
 
 Start by distinguishing personal, project, and organization-wide information, then assign responsibility for writing, reading, updating, deleting, and sharing. For example, users maintain their personal preferences, project owners confirm project procedures, and organization-wide rules are reviewed before broader use.
 
-In MemOS, [MemCube](https://memos-docs.openmem.net/open_source/modules/mem_cube/) organizes and manages memory spaces. It supports operations within a single space and retrieval across multiple spaces through composed views. Applications can combine identity and business permissions to determine the readable and writable memory scope of each request, allowing agents to reuse information within authorized boundaries.
+In MemOS, [MemCube](https://memos.memtensor.com/docs/en/open_source/modules/mem_cube/) organizes and manages memory spaces. It supports operations within a single space and retrieval across multiple spaces through composed views. Applications can combine identity and business permissions to determine the readable and writable memory scope of each request, allowing agents to reuse information within authorized boundaries.
 
 Connect enterprise accounts and roles to these memory spaces. Adjust access when employees leave, projects end, or sharing is revoked. During a pilot, test access with different users and projects to catch missing permission rules early.
 
@@ -32,7 +32,7 @@ Connect enterprise accounts and roles to these memory spaces. Adjust access when
 
 User-confirmed preferences, model inferences from chats, and business records returned by tools need to retain their respective sources. When an agent gives a wrong answer, those sources help determine whether the information was stored incorrectly, the wrong memory was retrieved, or the correct content was not used in the response.
 
-The MemOS [memory scheduler](https://memos-docs.openmem.net/open_source/modules/mem_scheduler/) coordinates memory flow and updates, providing task status, processing times, and memory operation logs. Enterprises can connect these records to their monitoring systems and correlate business requests, memory processing, and agent responses.
+The MemOS [memory scheduler](https://memos.memtensor.com/docs/en/open_source/modules/mem_scheduler/) coordinates memory flow and updates, providing task status, processing times, and memory operation logs. Enterprises can connect these records to their monitoring systems and correlate business requests, memory processing, and agent responses.
 
 For example, a system might mistake a user's one-time choice for a lasting preference. After the user corrects it, the team can inspect feedback processing, changes to the relevant memory, and the next retrieval result to confirm that subsequent interactions use the new information.
 
@@ -42,7 +42,7 @@ Prefer memory IDs, source references, and operation records in logs, with detail
 
 Memory management should distinguish correction, expiration, and deletion. A changed contact detail calls for an update; a completed temporary task can be cleaned up according to retention rules; a request to delete historical information requires identifying the affected records and copies.
 
-MemOS Cloud provides [deletion by memory, user, or agent](https://memos-docs.openmem.net/memos_cloud/mem_operations/delete_memory/) within the current project. Agent-level deletion applies to agents with independent memory enabled. For self-hosted deployments, enterprises can integrate cleanup into their own data management processes around the memory modules and storage components they use.
+MemOS Cloud provides [deletion by memory, user, or agent](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/delete_memory/) within the current project. Agent-level deletion applies to agents with independent memory enabled. For self-hosted deployments, enterprises can integrate cleanup into their own data management processes around the memory modules and storage components they use.
 
 Include application-generated summaries, caches, and backups in the cleanup plan, and define processing times and owners. After deletion, search through the relevant business entry points to check whether old information still enters the agent's context.
 

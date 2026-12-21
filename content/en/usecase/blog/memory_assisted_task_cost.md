@@ -30,7 +30,7 @@ Now suppose the history changes often enough to require four full preparations a
 
 In this example, the same memory setup costs less when the history stays stable and more when it has to be prepared four times.
 
-For a real pilot, replace full preparation with the update path your application actually uses. In MemOS Cloud, a team can [update a known memory](https://memos-docs.openmem.net/memos_cloud/mem_operations/update_memory/) directly or submit [natural-language feedback](https://memos-docs.openmem.net/memos_cloud/mem_operations/add_feedback/) to correct relevant information.
+For a real pilot, replace full preparation with the update path your application actually uses. In MemOS Cloud, a team can [update a known memory](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/update_memory/) directly or submit [natural-language feedback](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/add_feedback/) to correct relevant information.
 
 Measure those operations under your own workload. Updating an existing record may involve less work than preparing the full history again, but the result depends on how the application uses and updates memory.
 
@@ -50,9 +50,9 @@ Also set essential quality conditions. A system that applies another customer’
 
 A memory-assisted request can involve processing, retrieval, generation, storage, and updates. Record the services used in each stage, then apply their actual billed units.
 
-[MemOS Cloud’s async mode](https://memos-docs.openmem.net/memos_cloud/features/async_mode/) makes one distinction especially relevant: initial processing can make information available while refinement continues in the background. The time until the application receives a response and the time needed to finish processing are therefore worth measuring separately.
+[MemOS Cloud’s async mode](https://memos.memtensor.com/docs/en/memos_cloud/features/async_mode/) makes one distinction especially relevant: initial processing can make information available while refinement continues in the background. The time until the application receives a response and the time needed to finish processing are therefore worth measuring separately.
 
-For an asynchronous operation that returns a `task_id`, associate that ID with the business task. The [task-status interface](https://memos-docs.openmem.net/api_docs/message/get_status/) reports processing status and, after completion, summarizes memory changes and the relevant memory IDs. Use usage and billing records to assess cost; task status helps explain what happened during processing.
+For an asynchronous operation that returns a `task_id`, associate that ID with the business task. The [task-status interface](https://memos.memtensor.com/docs/en/api_docs/message/get_status/) reports processing status and, after completion, summarizes memory changes and the relevant memory IDs. Use usage and billing records to assess cost; task status helps explain what happened during processing.
 
 For hosted services, use the units shown in usage and billing records. For self-hosting, state how shared compute and storage are allocated.
 

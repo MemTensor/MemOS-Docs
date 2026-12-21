@@ -129,7 +129,7 @@ MemOS can understand information such as **relationships, time, and preferences*
 MemOS Cloud Service currently offers multiple pricing plans from free to enterprise versions for all developers. Different versions have different limits on knowledge base capacity and quantity.
 
 ::note
-Currently, all versions are free for a limited time. Visit [Official Website - Pricing](https://memos.openmem.net/pricing) to apply for the version that suits your needs.
+Currently, all versions are free for a limited time. Visit [Official Website - Pricing](https://memos.memtensor.com/en/pricing/) to apply for the version that suits your needs.
 ::
 
 | **Version**   | **Knowledge Base Storage Limit**                        |

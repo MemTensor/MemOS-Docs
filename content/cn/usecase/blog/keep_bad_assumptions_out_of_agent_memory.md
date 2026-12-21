@@ -53,7 +53,7 @@ Agent 答错时，人们通常先检查召回内容。但问题可能更早就�
 
 ### 让记忆保留来源
 
-开源服务中的 [MemReader](https://memos-docs.openmem.net/cn/open_source/modules/mem_reader/)将对话、文档与图片处理为带来源信息的记忆条目。开发者可以使用添加接口的[元数据](https://memos-docs.openmem.net/cn/api-reference/add-memories/)附带来源位置、应用提供的验证结果等信息。
+开源服务中的 [MemReader](https://memos.memtensor.com/docs/open_source/modules/mem_reader/)将对话、文档与图片处理为带来源信息的记忆条目。开发者可以使用添加接口的[元数据](https://memos.memtensor.com/docs/api-reference/add-memories/)附带来源位置、应用提供的验证结果等信息。
 
 对数据库示例，可以记录数据库模式版本、核查时间，以及这张表适用的业务背景。后续回答异常时，团队就有排查起点。
 
@@ -61,25 +61,25 @@ Agent 答错时，人们通常先检查召回内容。但问题可能更早就�
 
 ### 区分偏好与推断
 
-MemOS Cloud 的[记忆抽取接口](https://memos-docs.openmem.net/cn/api_docs/core/extract_memory/)区分明确偏好与根据行为推断的偏好，并返回推断依据。
+MemOS Cloud 的[记忆抽取接口](https://memos.memtensor.com/docs/api_docs/core/extract_memory/)区分明确偏好与根据行为推断的偏好，并返回推断依据。
 
 这样，应用可以分别处理“我喜欢经济型酒店”和根据一次预订作出的猜测。开发者可判断推断是否适合推荐，或是否需要用户确认后再用于影响更大的操作。
 
 ### 信息变化时更新记忆
 
-MemOS Cloud 在[记忆维护](https://memos-docs.openmem.net/cn/changelog/)中支持冲突与重复处理。[时间感知机制](https://memos-docs.openmem.net/cn/memos_cloud/introduction/time_awareness/)保留变化状态，帮助检索区分当前事实与早期记录。
+MemOS Cloud 在[记忆维护](https://memos.memtensor.com/docs/changelog/)中支持冲突与重复处理。[时间感知机制](https://memos.memtensor.com/docs/memos_cloud/introduction/time_awareness/)保留变化状态，帮助检索区分当前事实与早期记录。
 
-这些能力处理已经进入记忆系统的变化。数据库示例中，应用仍需发现模式变更或提供新证据，再通过[反馈](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/add_feedback/)纠正建议，或使用相应记忆操作更新、删除受影响条目。
+这些能力处理已经进入记忆系统的变化。数据库示例中，应用仍需发现模式变更或提供新证据，再通过[反馈](https://memos.memtensor.com/docs/memos_cloud/mem_operations/add_feedback/)纠正建议，或使用相应记忆操作更新、删除受影响条目。
 
 ### 确定记忆可以在哪里使用
 
-开源服务通过 [MemCube](https://memos-docs.openmem.net/cn/open_source/modules/mos/overview/)组织记忆。请求可以指定读取或写入的空间，让应用隔离项目记忆，或向多个 Agent 开放选定信息。应用负责将这些选择与授权规则关联。
+开源服务通过 [MemCube](https://memos.memtensor.com/docs/open_source/modules/mos/overview/)组织记忆。请求可以指定读取或写入的空间，让应用隔离项目记忆，或向多个 Agent 开放选定信息。应用负责将这些选择与授权规则关联。
 
-会话上下文承担不同职责。在开源[检索接口](https://memos-docs.openmem.net/cn/api-reference/search-memories/)中，`session_id` 帮助优先返回相关记忆，不构成会话间的强制隔离边界。
+会话上下文承担不同职责。在开源[检索接口](https://memos.memtensor.com/docs/api-reference/search-memories/)中，`session_id` 帮助优先返回相关记忆，不构成会话间的强制隔离边界。
 
 ### 检查后台处理结果
 
-记忆写入和纠错可以在后台运行。开源服务提供[调度与状态操作](https://memos-docs.openmem.net/cn/open_source/modules/mos/overview/)来跟踪处理。MemOS Cloud 的[任务状态接口](https://memos-docs.openmem.net/cn/api_docs/message/get_status/)报告处理状态，并在完成后返回受影响的记忆 ID 与变更摘要。
+记忆写入和纠错可以在后台运行。开源服务提供[调度与状态操作](https://memos.memtensor.com/docs/open_source/modules/mos/overview/)来跟踪处理。MemOS Cloud 的[任务状态接口](https://memos.memtensor.com/docs/api_docs/message/get_status/)报告处理状态，并在完成后返回受影响的记忆 ID 与变更摘要。
 
 应用由此可以从提交跟踪到结果，再查看受影响条目，核对后续检索返回的内容。
 
@@ -114,4 +114,4 @@ MemOS Cloud 在[记忆维护](https://memos-docs.openmem.net/cn/changelog/)中�
 
 ## 关于 MemTensor 与 MemOS
 
-MemTensor 为 AI 应用与 Agent 开发记忆基础设施，工作覆盖 [Memory³ 研究、MemOS、Agent 记忆基础设施和记忆原生模型研究](https://memos-docs.openmem.net/cn/usecase/blog/agent_memory_is_not_rag/)。MemOS 通过 API、开源组件和集成方案，将这些工作用于跨任务的信息存储、检索与维护。
+MemTensor 为 AI 应用与 Agent 开发记忆基础设施，工作覆盖 [Memory³ 研究、MemOS、Agent 记忆基础设施和记忆原生模型研究](https://memtensor.com/blogs/agent-memory-is-not-rag/)。MemOS 通过 API、开源组件和集成方案，将这些工作用于跨任务的信息存储、检索与维护。

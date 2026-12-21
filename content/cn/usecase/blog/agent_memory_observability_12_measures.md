@@ -37,16 +37,16 @@ Agent 可能给出了正确答案，却依赖一条过期偏好；也可能检�
 
 将每次请求与认证后的访问范围、查询、返回的记忆 ID、实际注入的记忆 ID、回答和反馈关联起来。对于写入、更新和删除，记录受影响的记忆 ID、来源引用、操作主体和时间。敏感内容保留在指定存储中，遥测系统通过引用查询。
 
-MemOS Cloud 的[异步写入](https://memos-docs.openmem.net/cn/memos_cloud/features/async_mode/)会返回任务 ID，处理在后台继续进行。通过[获取任务状态](https://memos-docs.openmem.net/cn/api_docs/message/get_status/)跟踪完成情况，并按类别识别受影响的记忆。同时记录处理完成时间和首次成功检索时间。
+MemOS Cloud 的[异步写入](https://memos.memtensor.com/docs/memos_cloud/features/async_mode/)会返回任务 ID，处理在后台继续进行。通过[获取任务状态](https://memos.memtensor.com/docs/api_docs/message/get_status/)跟踪完成情况，并按类别识别受影响的记忆。同时记录处理完成时间和首次成功检索时间。
 
-[Cloud 控制台](https://memos-docs.openmem.net/cn/memos_cloud/getting_started/cloud_and_opensource/)提供调用日志与调用链查看，便于排查 API 行为。[MemOS Local Plugin Viewer](https://docs.openmem.net/cn/openclaw/local_plugin/)把记忆、任务、Analytics 和 Logs 汇集到同一个界面，便于检查本地运行情况。采用[开源部署](https://memos-docs.openmem.net/cn/memos_cloud/getting_started/cloud_and_opensource/)时，也可以在自己的基础设施中扩展服务端观测。
+[Cloud 控制台](https://memos.memtensor.com/docs/memos_cloud/getting_started/cloud_and_opensource/)提供调用日志与调用链查看，便于排查 API 行为。[MemOS Local Plugin Viewer](https://memos.memtensor.com/docs/openclaw/local_plugin/)把记忆、任务、Analytics 和 Logs 汇集到同一个界面，便于检查本地运行情况。采用[开源部署](https://memos.memtensor.com/docs/memos_cloud/getting_started/cloud_and_opensource/)时，也可以在自己的基础设施中扩展服务端观测。
 
 ## 发布前演练三类失败
 
-**尝试越权读取。** 使用不同用户和项目的测试账号，也测试篡改标识符的请求。MemOS Cloud 的[项目与用户隔离](https://memos-docs.openmem.net/cn/memos_cloud/introduction/isolation_filters/)通过项目 API Key 和 `user_id` 区分记录。在后端将这些 ID 绑定到已认证的调用者，再检查未授权请求是否会暴露其他范围的记录。
+**尝试越权读取。** 使用不同用户和项目的测试账号，也测试篡改标识符的请求。MemOS Cloud 的[项目与用户隔离](https://memos.memtensor.com/docs/memos_cloud/introduction/isolation_filters/)通过项目 API Key 和 `user_id` 区分记录。在后端将这些 ID 绑定到已认证的调用者，再检查未授权请求是否会暴露其他范围的记录。
 
-**纠正一条偏好，再执行同一任务。** [修改记忆](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/update_memory/)按 ID 编辑已知记录；[添加反馈](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/add_feedback/)理解自然语言纠正，定位相关记忆并更新。按约定期限衡量传播时间；历史记录可以保留，但应被识别为历史状态。
+**纠正一条偏好，再执行同一任务。** [修改记忆](https://memos.memtensor.com/docs/memos_cloud/mem_operations/update_memory/)按 ID 编辑已知记录；[添加反馈](https://memos.memtensor.com/docs/memos_cloud/mem_operations/add_feedback/)理解自然语言纠正，定位相关记忆并更新。按约定期限衡量传播时间；历史记录可以保留，但应被识别为历史状态。
 
-**删除测试记忆，再次检索。** [删除记忆](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/delete_memory/)支持在 API Key 所属项目内删除指定条目或用户的记忆。按 Agent 删除需要开启 Agent 独立记忆。查询应用使用的每一条检索路径，并在删除策略覆盖的底层存储中验证完成情况，包括应用保存的副本。
+**删除测试记忆，再次检索。** [删除记忆](https://memos.memtensor.com/docs/memos_cloud/mem_operations/delete_memory/)支持在 API Key 所属项目内删除指定条目或用户的记忆。按 Agent 删除需要开启 Agent 独立记忆。查询应用使用的每一条检索路径，并在删除策略覆盖的底层存储中验证完成情况，包括应用保存的副本。
 
 从一条用户旅程和一小组已标注任务开始。当更多指标能够帮助诊断失败或作出发布决策时，再扩展测量范围。

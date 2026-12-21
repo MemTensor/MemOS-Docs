@@ -58,19 +58,19 @@ title: "长任务 Agent 的记忆管理，从会话恢复到经验复用"
 
 ## MemOS 如何把记忆职责从应用逻辑中拆出来
 
-在 MemOS 中，我们将记忆的读写与维护组织为独立的系统能力。开发者可以通过[组件和接口](https://memos-docs.openmem.net/cn/open_source/modules/mos/overview/)配置记忆处理流程，管理哪些信息被保存、何时召回，以及如何更新和删除。
+在 MemOS 中，我们将记忆的读写与维护组织为独立的系统能力。开发者可以通过[组件和接口](https://memos.memtensor.com/docs/open_source/modules/mos/overview/)配置记忆处理流程，管理哪些信息被保存、何时召回，以及如何更新和删除。
 
-通过 MemOS Cloud 接入时，应用可以调用[写入、检索、修改、反馈和删除接口](https://memos-docs.openmem.net/api_docs/start/overview/)，并通过项目 API Key、用户标识及 Agent 过滤条件设置[记忆的检索范围](https://memos-docs.openmem.net/cn/memos_cloud/introduction/isolation_filters/)。会话标识 `conversation_id` 用于提高当前会话相关记忆的召回权重，不承担强制隔离职责。
+通过 MemOS Cloud 接入时，应用可以调用[写入、检索、修改、反馈和删除接口](https://memos.memtensor.com/docs/api_docs/start/overview/)，并通过项目 API Key、用户标识及 Agent 过滤条件设置[记忆的检索范围](https://memos.memtensor.com/docs/memos_cloud/introduction/isolation_filters/)。会话标识 `conversation_id` 用于提高当前会话相关记忆的召回权重，不承担强制隔离职责。
 
-面对偏好变化和状态更新，MemOS Cloud 的[时间感知](https://memos-docs.openmem.net/cn/memos_cloud/introduction/time_awareness/)能力会结合查询中的时间线索，选择当前或历史记忆。用户纠正信息时，[自然语言反馈](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/add_feedback/)可以触发相关记忆的校正与更新；需要精确修改时，也可以直接[修改指定记忆条目](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/update_memory/)。处理后的内容和检索结果可供应用查询核对。
+面对偏好变化和状态更新，MemOS Cloud 的[时间感知](https://memos.memtensor.com/docs/memos_cloud/introduction/time_awareness/)能力会结合查询中的时间线索，选择当前或历史记忆。用户纠正信息时，[自然语言反馈](https://memos.memtensor.com/docs/memos_cloud/mem_operations/add_feedback/)可以触发相关记忆的校正与更新；需要精确修改时，也可以直接[修改指定记忆条目](https://memos.memtensor.com/docs/memos_cloud/mem_operations/update_memory/)。处理后的内容和检索结果可供应用查询核对。
 
-长任务中的工具使用过程和任务经验，同样可以成为后续工作的参考。应用写入工具调用参数、真实返回结果及其关联信息后，MemOS Cloud 可以提取和保存[工具使用轨迹](https://memos-docs.openmem.net/cn/memos_cloud/features/tool_calling/)。
+长任务中的工具使用过程和任务经验，同样可以成为后续工作的参考。应用写入工具调用参数、真实返回结果及其关联信息后，MemOS Cloud 可以提取和保存[工具使用轨迹](https://memos.memtensor.com/docs/memos_cloud/features/tool_calling/)。
 
-对于可复用的任务方法，MemOS Cloud 的[记忆自进化](https://memos-docs.openmem.net/cn/memos_cloud/features/self-evolving/)功能可以从历史对话中提炼技能，也支持上传已有的技能文件。[检索](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/search_memory/)时选择相应的记忆种类，即可召回相关轨迹或技能，交给 Agent 参考使用。
+对于可复用的任务方法，MemOS Cloud 的[记忆自进化](https://memos.memtensor.com/docs/memos_cloud/features/self-evolving/)功能可以从历史对话中提炼技能，也支持上传已有的技能文件。[检索](https://memos.memtensor.com/docs/memos_cloud/mem_operations/search_memory/)时选择相应的记忆种类，即可召回相关轨迹或技能，交给 Agent 参考使用。
 
-对于不再保留的内容，MemOS Cloud 支持[按记忆 ID 删除](https://memos-docs.openmem.net/cn/memos_cloud/mem_operations/delete_memory/)当前项目中的指定条目，并通过查询核对结果。
+对于不再保留的内容，MemOS Cloud 支持[按记忆 ID 删除](https://memos.memtensor.com/docs/memos_cloud/mem_operations/delete_memory/)当前项目中的指定条目，并通过查询核对结果。
 
-MemOS 的开源架构采用 [Components + Handlers](https://memos-docs.openmem.net/cn/open_source/modules/mos/overview/) 模式，将系统组件与请求处理逻辑分开。[MemCube](https://memos-docs.openmem.net/cn/open_source/modules/mem_cube/) 统一组织记忆模块，支持为不同用户和应用场景划分记忆容器；Handlers 协调组件完成添加、搜索和反馈等操作；[MemScheduler](https://memos-docs.openmem.net/cn/open_source/modules/mem_scheduler/) 在后台分发记忆更新、组织和反馈等任务，并提供任务状态与操作日志，便于跟踪异步处理进度。
+MemOS 的开源架构采用 [Components + Handlers](https://memos.memtensor.com/docs/open_source/modules/mos/overview/) 模式，将系统组件与请求处理逻辑分开。[MemCube](https://memos.memtensor.com/docs/open_source/modules/mem_cube/) 统一组织记忆模块，支持为不同用户和应用场景划分记忆容器；Handlers 协调组件完成添加、搜索和反馈等操作；[MemScheduler](https://memos.memtensor.com/docs/open_source/modules/mem_scheduler/) 在后台分发记忆更新、组织和反馈等任务，并提供任务状态与操作日志，便于跟踪异步处理进度。
 
 接入应用时，这些记忆操作需要与现有的身份认证、业务授权和监控流程关联。应用服务端依据业务规则确定读写范围，并处理自身保存的副本与缓存。
 
@@ -88,7 +88,7 @@ MemOS 的开源架构采用 [Components + Handlers](https://memos-docs.openmem.n
 
 当 Agent 持续参与多个任务和会话，记忆就需要与模型、工具和执行环境一起被设计和维护。通过 MemOS，我们将记忆的读写、更新和删除提供为可调用的系统能力，使跨会话积累的信息能够被持续管理，并在后续任务中按需使用。
 
-了解更多：[MemOS 官方网站](https://memos.memtensor.net/)｜[MemOS 文档](https://memos-docs.openmem.net/)｜[MemOS GitHub](https://github.com/MemTensor/MemOS)
+了解更多：[MemOS 官方网站](https://memos.memtensor.com/)｜[MemOS 文档](https://memos.memtensor.com/docs/)｜[MemOS GitHub](https://github.com/MemTensor/MemOS)
 
 ## 关于记忆张量MemTensor
 

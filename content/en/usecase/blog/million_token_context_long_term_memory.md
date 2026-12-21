@@ -35,19 +35,19 @@ A larger context window gives the model room to understand the full history. Lon
 
 ## How MemOS connects the steps
 
-With [MemOS Cloud](https://memos-docs.openmem.net/memos_cloud/getting_started/overview/), developers submit conversation messages for processing and storage as memories, then retrieve them in subsequent requests. The travel example involves three steps.
+With [MemOS Cloud](https://memos.memtensor.com/docs/en/memos_cloud/getting_started/overview/), developers submit conversation messages for processing and storage as memories, then retrieve them in subsequent requests. The travel example involves three steps.
 
 **Organize information by purpose.**
 
-MemOS supports [fact, preference, profile, event, skill, tool, and knowledge base memories](https://memos-docs.openmem.net/memos_cloud/introduction/memory_types/). Facts and events can capture trip requirements and arrangements; preferences help personalize recommendations; knowledge bases can supply the company's travel policy. During retrieval, applications can select memory types and combine user memories with knowledge base content to provide a fuller basis for hotel recommendations.
+MemOS supports [fact, preference, profile, event, skill, tool, and knowledge base memories](https://memos.memtensor.com/docs/en/memos_cloud/introduction/memory_types/). Facts and events can capture trip requirements and arrangements; preferences help personalize recommendations; knowledge bases can supply the company's travel policy. During retrieval, applications can select memory types and combine user memories with knowledge base content to provide a fuller basis for hotel recommendations.
 
 **Keep memories aligned with changes.**
 
-MemOS [time awareness](https://memos-docs.openmem.net/memos_cloud/introduction/time_awareness/) helps retrieval distinguish current information from historical records. After the budget changes, the current task should use the new conditions; reviewing the original plan can still draw on the earlier record. Developers can [update a memory by ID](https://memos-docs.openmem.net/memos_cloud/mem_operations/update_memory/) or submit [natural-language feedback](https://memos-docs.openmem.net/memos_cloud/mem_operations/add_feedback/), such as “The budget for this trip has changed,” so the system can locate and update relevant memories.
+MemOS [time awareness](https://memos.memtensor.com/docs/en/memos_cloud/introduction/time_awareness/) helps retrieval distinguish current information from historical records. After the budget changes, the current task should use the new conditions; reviewing the original plan can still draw on the earlier record. Developers can [update a memory by ID](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/update_memory/) or submit [natural-language feedback](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/add_feedback/), such as “The budget for this trip has changed,” so the system can locate and update relevant memories.
 
 **Give users control over retained information.**
 
-MemOS Cloud offers [memory deletion](https://memos-docs.openmem.net/memos_cloud/mem_operations/delete_memory/) for specific memories or a user's memories within a project. Agent-level deletion is also available when independent agent memory is enabled. Applications can connect these operations to settings or support workflows and handle their own related copies, making memory management part of the product experience.
+MemOS Cloud offers [memory deletion](https://memos.memtensor.com/docs/en/memos_cloud/mem_operations/delete_memory/) for specific memories or a user's memories within a project. Agent-level deletion is also available when independent agent memory is enabled. Applications can connect these operations to settings or support workflows and handle their own related copies, making memory management part of the product experience.
 
 ## Start with a task that benefits from memory
 

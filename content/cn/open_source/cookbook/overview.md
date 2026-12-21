@@ -206,8 +206,8 @@ print(f"MemOS版本: {memos.__version__}")
 - **GitHub Issues**: 在 [MemOS Issues](https://github.com/MemTensor/MemOS/issues) 提交技术问题和bug报告
 - **GitHub Discussions**: 在 [MemOS Discussions](https://github.com/MemTensor/MemOS/discussions) 进行使用经验交流和提问
 - **Discord社区**: 加入 [MemOS Discord服务器](https://discord.gg/Txbx3gebZR) 实时交流
-- **官方文档**: 查看 [MemOS官方文档](https://memos-docs.openmem.net/open_source/home/overview/) 了解详细使用指南
-- **API参考**: 查看 [MemOS API文档](https://memos-docs.openmem.net/api-reference/search-memories/) 获取接口详情
+- **官方文档**: 查看 [MemOS官方文档](https://memos.memtensor.com/docs/open_source/home/overview/) 了解详细使用指南
+- **API参考**: 查看 [MemOS API文档](https://memos.memtensor.com/docs/api-reference/search-memories/) 获取接口详情
 - **微信群**: 扫描 [二维码](https://cdn.memtensor.com.cn/img/qrcode-wechat_compressed.png) 加入微信技术交流群
 
 ---
