@@ -1,4 +1,17 @@
 versions:
+  - name: v2.0.22
+    date: '2026-12-19'
+    products:
+      plugin:
+        New Features:
+          - type: MemOS 本地插件
+            changedInfo:
+              - '**ChatGPT 登录与模型选择**：现在可在 Viewer 中使用 ChatGPT 登录，并为总结和技能演化选择模型'
+        Bug Fixes:
+          - type: MemOS 本地插件
+            changedInfo:
+              - '**事实召回保留**：当记忆请求未收到回答或召回过滤超时时，相关事实会继续保留在召回候选中'
+              - '**Desktop 安装校验**：DSH Desktop 安装流程会在无需 CLI 启动的情况下校验已注册包和磁盘补丁'
   - name: v1.0.9
     date: '2026-11-16'
     products:
