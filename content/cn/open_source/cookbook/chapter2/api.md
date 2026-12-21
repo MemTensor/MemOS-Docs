@@ -1,5 +1,7 @@
 ---
 title: Linux API版
+seoDescription: "在 Linux API 模型环境中使用 TreeNodeTextualMemoryMetadata 创建结构化记忆，管理生命周期、来源、标签和实体。"
+seoTitle: "第二章：结构化记忆（Linux API 版）| MemOS"
 ---
 
 ## 情景设计

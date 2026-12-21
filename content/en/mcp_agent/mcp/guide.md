@@ -1,5 +1,6 @@
 ---
 title: MemOS MCP Usage Guide
+seoDescription: "Learn how to configure MemOS MCP in clients such as Claude and Cursor for conversation memory, user profiles, and knowledge base management."
 ---
 
 MemOS Memory Management MCP is a powerful AI memory enhancement plugin that supports three core capabilities: **conversation memory access**, **user profile construction**, and **knowledge base full lifecycle management**. 

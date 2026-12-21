@@ -1,6 +1,7 @@
 ---
 title: What is MemOS?
 desc: "**MemOS** is a **Memory Operating System** for large language models (LLMs) and autonomous agents. It treats memory as a **first-class, orchestrated, and explainable resource**, rather than an opaque layer hidden inside model weights."
+seoDescription: "MemOS is a Memory Operating System for large language models (LLMs) and autonomous agents. It treats memory as a first-class, orchestrated, and explainable resource, rather than an opaque layer hidden inside model weights."
 ---
 
 ![MemOS Architecture](https://statics.memtensor.com.cn/memos/memos-architecture.png)

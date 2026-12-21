@@ -6,6 +6,7 @@ desc: >
     **TreeTextMemory** helps you organize, link, and retrieve memories with rich context and explainability.
     <br>
     [Neo4j](/open_source/modules/memories/neo4j_graph_db) is the current backend, with support for additional graph stores planned in the future.
+seoDescription: "Let’s build your first graph-based, tree-structured memory in MemOS! TreeTextMemory helps you organize, link, and retrieve memories with rich context and explainability. Neo4j is the current backend, with support for additional graph stores planned in the future."
 ---
 
 

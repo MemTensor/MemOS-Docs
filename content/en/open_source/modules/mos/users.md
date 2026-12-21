@@ -1,6 +1,7 @@
 ---
 title: User Management
 desc: The **MOS** provides comprehensive user management capabilities to support multi-user, multi-session memory operations. This document details the user management methods available in the MOS.
+seoDescription: "The MOS provides comprehensive user management capabilities to support multi-user, multi-session memory operations. This document details the user management methods available in the MOS."
 ---
 
 ## User Roles

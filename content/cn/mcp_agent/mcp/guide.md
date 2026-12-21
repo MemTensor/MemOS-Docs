@@ -1,5 +1,6 @@
 ---
 title: MemOS MCP 使用指南
+seoDescription: "了解 MemOS MCP 的对话记忆、用户画像和知识库管理能力，并在 Claude、Cursor 等客户端完成配置与使用。"
 ---
 
 MemOS 记忆管理 MCP 是一款强大的 AI 记忆增强插件，支持**对话记忆存取**、**用户画像构建**与**向量知识库全生命周期管理**三大核心能力。

@@ -1,5 +1,7 @@
 ---
 title: 错误码
+seoDescription: "查询 MemOS Cloud API 的参数、认证、配额与限流等错误码及对应的排查方法。"
+seoTitle: "MemOS Cloud API 错误码 | MemOS"
 ---
 
 | 错误码 | 含义 | 推荐解决方法 |

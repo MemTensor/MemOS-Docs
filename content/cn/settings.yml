@@ -172,26 +172,3 @@ nav:
     # - "(ri:customer-service-2-line) 企微客服": usecase/wecom_customer_service.md
     # - "(ri:chrome-line) 浏览器插件": usecase/frameworks/browser_extension.md
     - "(ri:device-line) 端云协同：为智能终端构建长期记忆": usecase/edge_cloud_terminal_memory.md
-
-  - "(ri:article-line) 博客":
-    - "AI 为什么会忘记用户偏好和历史对话？怎样实现可靠的跨会话记忆？": usecase/blog/reliable_cross_session_ai_memory.md
-    - "中国企业私有化部署 AI 记忆系统，如何设计隔离、权限、审计与删除机制？": usecase/blog/private_ai_memory_isolation_access_audit_deletion.md
-    - "哪些开源 Agent 记忆框架适合企业二次开发？": usecase/blog/open_source_agent_memory_frameworks_for_enterprises.md
-    - "AI 记忆、上下文窗口、RAG 和向量数据库分别解决什么问题？": usecase/blog/ai_memory_context_rag_vector_database.md
-    - "多人 Agent 的共享记忆怎么验收？": usecase/blog/shared_agent_memory_acceptance.md
-    - "Agent 工具调用失败后，哪些信息值得写进长期记忆？": usecase/blog/agent_tool_failure_memory.md
-    - "MemT-1.0 与 MemOS 如何分工？从一次编码任务开始选型": usecase/blog/memt_memos_agent_memory.md
-    - "MemOS 异步写入如何验收？从 task_id 查到下一次回答": usecase/blog/memos_async_memory_write_verification.md
-    - "权限撤了，Agent 为什么还记得那份报价？": usecase/blog/revoked_access_agent_memory.md
-    - "企业 Agent 需要独立的长期记忆基础设施": usecase/blog/chatgpt_dreaming_long_term_memory.md
-    - "Memory Poisoning：企业 Agent 必须建立的六道长期记忆控制": usecase/blog/memory_poisoning_controls.md
-    - "长任务 Agent 的记忆管理，从会话恢复到经验复用": usecase/blog/long_task_agent_memory_management.md
-    - "从数据归属到记忆删除：企业自托管 Agent 记忆的四个关键问题": usecase/blog/self_hosted_agent_memory_four_questions.md
-    - "100 万 Token 上下文，为什么还需要长期记忆？": usecase/blog/million_token_context_long_term_memory.md
-    - "有了向量库，Agent 为什么还需要记忆管理？": usecase/blog/vector_database_memory_management.md
-    - "Agent 记忆与 RAG 的区别：2026 年生产实践指南": usecase/blog/agent_memory_is_not_rag.md
-    - "Agent 记忆可观测性：上线后值得关注的 12 项指标": usecase/blog/agent_memory_observability_12_measures.md
-    - "如何为 AI Agent 选择 MemOS 接入方式": usecase/blog/choosing_memos_integration.md
-    - "Claude 让记忆可编辑，生产 Agent 仍需要可治理的记忆层": usecase/blog/claude_editable_memory_governed_layer.md
-    - "如何让错误假设远离 Agent 记忆": usecase/blog/keep_bad_assumptions_out_of_agent_memory.md
-    - "持久化 Agent 记忆，应当让下一次任务更轻松": usecase/blog/persistent_agent_memory_next_task.md

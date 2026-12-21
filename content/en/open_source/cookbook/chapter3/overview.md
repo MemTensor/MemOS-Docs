@@ -1,5 +1,6 @@
 ---
 title: Building an Intelligent Novel Analysis System with MemOS
+seoDescription: "Build a novel analysis system with MemOS, including text preprocessing, memory construction, character relationship analysis, and question answering."
 ---
 
 ### 🆚 Why Choose MemOS? Traditional Methods vs MemOS Comparison

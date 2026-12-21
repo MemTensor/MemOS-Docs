@@ -405,6 +405,9 @@ def chat_handler(args: Args[Input]) -> Output:
 
 ![发布后的插件资源](https://statics.memtensor.com.cn/memos/coze_tools_3.png)
 
+<span id="build-agent-and-test" class="block scroll-m-28" aria-hidden="true">
+</span>
+
 ### 构建智能体并测试
 
 构建最简易智能体后，即可进行记忆操作测试：

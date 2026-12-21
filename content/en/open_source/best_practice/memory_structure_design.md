@@ -1,5 +1,6 @@
 ---
 title: Memory Structure Design Best Practices
+seoDescription: "Choose among tree, preference, general, and naive textual memories in MemOS and plan memory capacity for your application."
 ---
 
 ## Memory Type Selection

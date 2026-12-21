@@ -2,6 +2,7 @@
 title: NebulaGraph-Based Plaintext Memory Backend
 desc: This module provides graph-based memory storage and querying 
   capabilities based on **NebulaGraph** for memory-augmented systems such as RAG pipelines, cognitive agents, or personal assistants. It inherits from `BaseGraphDB`, supports multi-user isolation, structured search, external vector indexing, and is well-suited for large-scale graph construction and reasoning.
+seoDescription: "This module provides graph-based memory storage and querying capabilities based on NebulaGraph for memory-augmented systems such as RAG pipelines, cognitive agents, or personal assistants. It inherits from BaseGraphDB, supports multi-user isolation, structured search, external vector indexing, and is well-suited for large-scale graph construction and reasoning."
 ---
 
 ## Why Choose NebulaGraph?

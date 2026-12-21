@@ -1,5 +1,6 @@
 ---
 title: 开发流程
+seoDescription: "了解 MemOS 开源项目的开发流程，包括同步上游、创建功能分支、测试及提交 Pull Request。"
 ---
 
 按照以下步骤参与项目开发。

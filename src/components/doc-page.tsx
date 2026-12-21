@@ -36,7 +36,24 @@ function headingLabel(node: ReactNode): string {
 
 export async function docMetadata(locale: Locale, { params }: DocProps): Promise<Metadata> {
   const { data, slugs } = await getDoc(locale, params);
-  return documentMetadata(locale, slugs.join('/'), data.title + ' | MemOS', data.description ?? data.desc);
+  const api = data.openapi ? await loadOperation(data.apiSource ?? locale, data.openapi) : undefined;
+  const apiDescription = api?.operation.description
+    ?.replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const product = data.apiSource === 'opensource'
+    ? (locale === 'cn' ? 'MemOS 开源 API' : 'MemOS Open-source API')
+    : api ? 'MemOS Cloud API' : 'MemOS';
+
+  return documentMetadata(locale, slugs.join('/'), {
+    title: data.seoTitle ?? `${api?.operation.summary || data.title} | ${product}`,
+    description: data.seoDescription ?? (apiDescription || data.description || data.desc),
+    shareTitle: data.shareTitle,
+    shareDescription: data.shareDescription,
+    shareImage: data.shareImage,
+    shareImageAlt: data.shareImageAlt,
+  });
 }
 
 export async function DocPage({ locale, params }: DocProps & { locale: Locale }) {

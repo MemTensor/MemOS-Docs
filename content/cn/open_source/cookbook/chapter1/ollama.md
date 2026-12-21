@@ -1,6 +1,8 @@
 ---
 title: Linux Ollama版
 desc: MemCube是MemOS的核心组件，它就像赛博朋克2077中的“记忆芯片”，可以让agent加载不同的“记忆包”来获得不同的知识和能力。在这一章中，我们将通过三个渐进式的配方，帮你掌握MemCube的基础操作。<br />注意，MemOS系统分为两个层级：OS层级和Cube层级，这里先介绍的是更为基础的Cube层级。下面的很多操作，例如add和search操作，OS层级也具有，其区别为：OS管理了多个Cube，可以对多个Cube进行整体的搜索和操作，而Cube仅负责自身的写入和查询。
+seoTitle: "第一章：你的第一个 MemCube（Linux Ollama 版）| MemOS"
+seoDescription: "在 Linux 中配置 Ollama 运行环境，从文档构建 MemCube，并掌握记忆写入、保存、加载、检索及删除等基础操作。"
 ---
 
 ## 第一章：入门：你的第一个 MemCube (Linux Ollama版)

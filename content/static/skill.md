@@ -115,7 +115,7 @@ Delete an entire knowledge base.
 
 ## Documentation
 
-- Full docs: https://memos.memtensor.com/docs/en/
+- Full docs: https://memos.memtensor.com/docs/
 - MCP guide: https://memos.memtensor.com/docs/mcp_agent/mcp/guide/
 - API reference: https://memos.memtensor.com/docs/api_docs/start/overview/
 - Skill repo: https://github.com/MemTensor/MemOS-Cloud-Skill

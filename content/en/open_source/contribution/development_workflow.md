@@ -1,5 +1,6 @@
 ---
 title: Development Workflow
+seoDescription: "Learn the MemOS contribution workflow, from syncing upstream and creating a feature branch to testing changes and opening a pull request."
 ---
 
 Follow these steps to contribute to the project.

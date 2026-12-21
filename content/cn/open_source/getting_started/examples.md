@@ -132,8 +132,8 @@ add_req = APIADDRequest(
                     "type": "file",
                     "file": {
                     "file_id": "file_123",
-                    "filename": "report.md",
-                    "file_data": "@http://139.196.232.20:9090/graph-test/algorithm/2025_11_13/1763043889_1763043782_PM1%E8%BD%A6%E9%97%B4PMT%E9%9D%B4%E5%8E%8B%E8%BE%B9%E5%8E%8B%E5%8E%8B%E5%8A%9B%E6%97%A0%E6%B3%95%E5%BB%BA%E7%AB%8B%E6%95%85%E9%9A%9C%E6%8A%A5%E5%91%8A20240720.md"
+                    "filename": "sample-equipment-incident.md",
+                    "file_data": "@https://memos.memtensor.com/docs/assets/examples/sample-equipment-incident.md"
                     }
                 },
             ]
@@ -180,7 +180,7 @@ add_req = APIADDRequest(
     "content": [
       {
         "type": "text",
-        "text": "You are a professional industrial fault analysis assistant. Please read the PDF, images, and instructions provided by the user and provide a professional technical summary.\n\n<tool_schema>\n[\n  {\n    \"name\": \"file_reader\",\n    \"description\": \"Used to read the content of files uploaded by the user and return the text data (in JSON string format).\",\n    \"parameters\": [\n      {\"name\": \"file_id\", \"type\": \"string\", \"required\": true, \"description\": \"The file ID to be read\"}\n    ],\n    \"returns\": {\"type\": \"text\", \"description\": \"Returns the extracted text content of the file\"}\n  }\n]\n</tool_schema>"
+        "text": "You are a professional industrial fault analysis assistant. Please read the Markdown file, images, and instructions provided by the user and provide a professional technical summary.\n\n<tool_schema>\n[\n  {\n    \"name\": \"file_reader\",\n    \"description\": \"Used to read the content of files uploaded by the user and return the text data (in JSON string format).\",\n    \"parameters\": [\n      {\"name\": \"file_id\", \"type\": \"string\", \"required\": true, \"description\": \"The file ID to be read\"}\n    ],\n    \"returns\": {\"type\": \"text\", \"description\": \"Returns the extracted text content of the file\"}\n  }\n]\n</tool_schema>"
       }
     ]
   },
@@ -195,8 +195,8 @@ add_req = APIADDRequest(
         "type": "file",
         "file": {
           "file_id": "file_123",
-          "filename": "report.pdf",
-          "file_data": "@http://139.196.232.20:9090/graph-test/algorithm/2025_11_13/1763043889_1763043782_PM1%E8%BD%A6%E9%97%B4PMT%E9%9D%B4%E5%8E%8B%E8%BE%B9%E5%8E%8B%E5%8E%8B%E5%8A%9B%E6%97%A0%E6%B3%95%E5%BB%BA%E7%AB%8B%E6%95%85%E9%9A%9C%E6%8A%A5%E5%91%8A20240720.md"
+          "filename": "sample-equipment-incident.md",
+          "file_data": "@https://memos.memtensor.com/docs/assets/examples/sample-equipment-incident.md"
         }
       },
       {

@@ -1,5 +1,6 @@
 ---
 title: 参数记忆 (正在开发中)
+seoDescription: "了解正在开发中的 MemOS 参数记忆模块，以及模型权重、LoRA 适配器和专家模块的架构设计。"
 ---
 
 ::note

@@ -3,7 +3,7 @@ title: 获取建议问题 (Get Suggestions)
 desc: 基于当前对话语境或 Cube 内的近期记忆，自动生成 3 条后续对话建议。
 ---
 
-# 获取建议问题 (Get Suggestion Queries)
+## 获取建议问题 (Get Suggestion Queries)
 
 **接口路径**：`POST /product/suggestions`
 **功能描述**：本接口用于实现“猜你想问”功能。系统会根据提供的对话上下文或目标 **MemCube** 中的近期记忆，通过大语言模型生成 3 个相关的建议问题，帮助用户延续对话。

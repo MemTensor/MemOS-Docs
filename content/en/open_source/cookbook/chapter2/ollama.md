@@ -1,5 +1,7 @@
 ---
 title: Linux Ollama Version
+seoDescription: "Build structured memories with TreeNodeTextualMemoryMetadata and Ollama on Linux, including memory types, status, sources, and entity tags."
+seoTitle: "Chapter 2: Structured Memory (Linux Ollama) | MemOS"
 ---
 
 ## Scenario Design

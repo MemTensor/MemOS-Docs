@@ -1,6 +1,7 @@
 ---
 title: "PreferenceTextMemory: Textual Memory for User Preferences"
 desc: "`PreferenceTextMemory` is a textual memory module in MemOS for storing and managing user preferences. It is suitable for scenarios where memory retrieval needs to be based on user preferences."
+seoDescription: "PreferenceTextMemory is a textual memory module in MemOS for storing and managing user preferences. It is suitable for scenarios where memory retrieval needs to be based on user preferences."
 ---
 
 ## Table of Contents

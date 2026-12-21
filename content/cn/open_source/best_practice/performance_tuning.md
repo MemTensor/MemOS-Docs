@@ -1,5 +1,6 @@
 ---
 title: 性能调优
+seoDescription: "优化 MemOS 的记忆提取提示词、向量嵌入、检索排序及资源容量配置。"
 ---
 
 MemOS 的性能优化主要围绕 **记忆提取 (Mem-Reader)**、**向量嵌入 (Embedding)** 和 **检索排序 (Search Ranking)** 展开。大部分配置可以通过修改 YAML 配置文件（如 `memos_config_w_scheduler.yaml`）或直接调整源代码来实现。

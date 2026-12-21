@@ -1,5 +1,7 @@
 ---
 title: 概述
+seoTitle: MemOS API 概览｜鉴权、记忆写入与检索 · 记忆张量
+seoDescription: 查看 MemOS API 的鉴权方式、请求示例，以及写入和搜索记忆的核心接口。
 ---
 
 ## 1. 接口介绍

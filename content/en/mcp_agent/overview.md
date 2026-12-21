@@ -1,6 +1,7 @@
 ---
 title: Overview
 desc: All four paths call the same memory service; they differ in runtime environment, memory location and integration cost.
+seoTitle: "Agent Integration Overview | MemOS"
 ---
 
 MemOS exposes four integration paths for Agents: MCP services, the MemOS plugin, the CLI and the Coze plugin tool, with the plugin available in cloud and local form. The table lists the applicable clients and memory location for each option; for a recommendation based on the client in use, see Choose by client.

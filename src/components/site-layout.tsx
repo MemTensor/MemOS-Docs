@@ -3,6 +3,7 @@ import { flattenTree, type Root } from 'fumadocs-core/page-tree';
 import { BookOpen, Cloud, Code2, FileClock, Network, NotebookPen, Terminal, Workflow } from 'lucide-react';
 import data from '../../.generated/navigation.json';
 import { getApiReferenceTree } from '@/lib/openapi';
+import { websiteStructuredData } from '@/lib/metadata';
 import { basePath, localPath, origins, type Locale } from '@/lib/site';
 import { SiteProvider } from './site-provider';
 
@@ -31,7 +32,6 @@ function docsNavigation(locale: Locale): Root {
     const [first] = flattenTree([section]);
     if (!first) return [section];
     const path = first.url.replace(/^\/en(?=\/|$)/, '');
-    if (path.startsWith('/usecase/blog/')) return [];
     const segment = path.split('/')[1];
     const Icon = sectionIcons[segment as keyof typeof sectionIcons] ?? BookOpen;
     return [{ ...section, icon: <Icon aria-hidden /> }];
@@ -53,7 +53,12 @@ export async function SiteDocument({ locale, children }: { locale: Locale; child
 
   return (
     <html lang={locale === 'cn' ? 'zh-CN' : 'en'} suppressHydrationWarning>
-      <head><meta name="color-scheme" content="light dark" /></head>
+      <head>
+        <meta name="color-scheme" content="light dark" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{
+          __html: JSON.stringify(websiteStructuredData).replace(/</g, '\\u003c'),
+        }} />
+      </head>
       <body>
         <SiteProvider
           locale={locale}

@@ -1,5 +1,6 @@
 ---
 title: MemOS Scenario Examples
+seoDescription: "Explore practical MemOS Cookbook recipes for your first MemCube, structured memory, novel analysis, and domain-specific knowledge Q&A."
 ---
 
 ## Introduction

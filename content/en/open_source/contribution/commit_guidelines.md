@@ -1,5 +1,6 @@
 ---
 title: Commit Guidelines
+seoDescription: "Follow the Conventional Commits format and commit types when contributing to the MemOS open-source project."
 ---
 
 Please follow the [Conventional Commits](https://www.conventionalcommits.org/) format:

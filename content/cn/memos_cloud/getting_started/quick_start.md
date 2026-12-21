@@ -1,6 +1,8 @@
 ---
 title: 在应用中集成
 desc: 配置 MemOS 云服务账户，在 5 分钟内创建你的第一条记忆。
+seoTitle: MemOS Cloud 快速接入｜为应用添加长期记忆 · 记忆张量
+seoDescription: 获取 API 密钥，在现有 AI 应用中接入 MemOS Cloud，完成首次记忆写入和检索。
 ---
 
 

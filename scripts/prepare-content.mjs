@@ -5,7 +5,10 @@ import { dump, load } from 'js-yaml';
 import { remark } from 'remark';
 import { splitDocument } from './document-source.mjs';
 import { apiReferenceSlug } from './document-paths.mjs';
+import { blogRedirectEdgeScript, createBlogRedirects } from './blog-redirects.mjs';
+import { createDocumentRedirects, documentRedirectEdgeScript } from './document-redirects.mjs';
 import { localizeSiteLinks, siteEnvironment } from './site-environment.mjs';
+import site from '../site.json' with { type: 'json' };
 import cnCopy from '../src/messages/cn.json' with { type: 'json' };
 import enCopy from '../src/messages/en.json' with { type: 'json' };
 
@@ -45,13 +48,17 @@ function apiPages(spec) {
   );
 }
 
-function makeNavigation(entries, prefix, routes) {
-  return entries.map((entry) => {
+function makeNavigation(entries, prefix, routes, unpublished) {
+  return entries.flatMap((entry) => {
     const [label, value] = Object.entries(entry)[0];
     const name = label.replace(/^\([^)]*\)\s*/, '');
-    if (Array.isArray(value)) return { type: 'folder', name, children: makeNavigation(value, prefix, routes) };
+    if (Array.isArray(value)) {
+      const children = makeNavigation(value, prefix, routes, unpublished);
+      return children.length ? [{ type: 'folder', name, children }] : [];
+    }
     if (/^https?:\/\//.test(value)) return { type: 'page', name, url: localizeSiteLinks(value), external: true };
     const slug = value.replace(/^\//, '').replace(/\.md$/, '');
+    if (unpublished.has(slug)) return [];
     if (!routes.has(slug)) throw new Error('Navigation link does not exist: ' + prefix + '/' + slug);
     // Fumadocs matches ancestor folders using page-tree URLs without a trailing slash.
     return { type: 'page', name, url: prefix + '/' + slug };
@@ -119,22 +126,27 @@ await writeFile(join(publicDir, 'api.json'), localizeSiteLinks(await readFile(sp
 for (const [locale, { prefix, copy }] of Object.entries(locales)) {
   const directory = join(contentDir, locale);
   const routeFiles = new Map();
+  const unpublished = new Set();
   const snippets = {};
   const files = (await readdir(directory, { recursive: true })).filter((file) => file.endsWith('.md')).sort();
 
   for (const file of files) {
     const raw = localizeSiteLinks(await readFile(join(directory, file), 'utf8'));
     const slug = file.slice(0, -3);
-    if (slug.startsWith('open_source/open_source_api/') && !slug.startsWith('open_source/open_source_api/start/')) {
-      const tail = slug.slice('open_source/open_source_api/'.length);
-      redirects['/open_source/open_source_api/start/' + tail] = '/' + slug;
-    }
     if (slug.startsWith('api_docs/snippets/')) {
       snippets[slug.split('/').at(-1)] = readExamples(raw);
       continue;
     }
     const { data, body } = splitDocument(raw);
+    if (data.published === false) {
+      unpublished.add(slug);
+      continue;
+    }
     if (typeof data.title !== 'string') throw new Error('Missing document title: ' + file);
+    if (slug.startsWith('open_source/open_source_api/') && !slug.startsWith('open_source/open_source_api/start/')) {
+      const tail = slug.slice('open_source/open_source_api/'.length);
+      redirects['/open_source/open_source_api/start/' + tail] = '/' + slug;
+    }
     routeFiles.set(slug, markdown(data, body));
   }
 
@@ -164,7 +176,7 @@ for (const [locale, { prefix, copy }] of Object.entries(locales)) {
   navigation[locale] = {
     name: 'MemOS',
     children: [
-      ...makeNavigation(settings.nav, prefix, routeFiles),
+      ...makeNavigation(settings.nav, prefix, routeFiles, unpublished),
       { type: 'page', name: copy.changelog.title, url: prefix + '/changelog' },
     ],
   };
@@ -177,16 +189,26 @@ for (const [locale, { prefix, copy }] of Object.entries(locales)) {
   await writeFile(apiTarget, localizeSiteLinks(await readFile(apiSpec, 'utf8')));
   console.log(locale + ': ' + files.length + ' Markdown files, ' + Object.keys(snippets).length + ' request example files, ' + routeFiles.size + ' pages');
 }
+await cp(join(publicDir, 'api.json'), join(publicDir, 'en/api.json'));
 
 redirects['/open_source/open_source_api/start/start/configuration'] = '/open_source/open_source_api/start/configuration';
+const documentRedirects = createDocumentRedirects({
+  basePath: site.basePath, routes: sourceByLocale, redirects, origins: siteEnvironment.origins,
+});
 const files = {
   navigation,
   routes: sourceByLocale,
   redirects,
+  'blog-redirects': createBlogRedirects(site.basePath, siteEnvironment.origins.memtensor),
+  'document-redirects': documentRedirects,
   snippets: snippetData,
-  'site-environment': siteEnvironment,
+  'site-environment': { environment: siteEnvironment.environment, origins: siteEnvironment.origins },
+  'site-seo': siteEnvironment.publishedOrigins,
   home: { cn: cnCopy.homepage, en: enCopy.homepage },
 };
 for (const [name, value] of Object.entries(files)) {
   await writeFile(join(generated, name + '.json'), JSON.stringify(value));
 }
+await writeFile(join(generated, 'blog-redirects.edgescript.txt'), blogRedirectEdgeScript(site.basePath, siteEnvironment.origins));
+await writeFile(join(generated, 'document-redirects.edgescript.txt'),
+  documentRedirectEdgeScript(site.basePath, siteEnvironment.origins.memos, documentRedirects));

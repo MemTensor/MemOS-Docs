@@ -1,6 +1,7 @@
 ---
 title: 基于 NebulaGraph 的明文记忆后端
 desc: "该模块为记忆增强系统（如 RAG、认知代理或个人助手）提供基于 NebulaGraph 的记忆图谱存储与查询能力。继承自 `BaseGraphDB`，支持多用户隔离、结构化搜索、外挂向量索引等能力，适用于大规模图谱构建与推理。"
+seoDescription: "该模块为记忆增强系统（如 RAG、认知代理或个人助手）提供基于 NebulaGraph 的记忆图谱存储与查询能力。继承自 BaseGraphDB，支持多用户隔离、结构化搜索、外挂向量索引等能力，适用于大规模图谱构建与推理。"
 ---
 
 ## 为什么选择 NebulaGraph?

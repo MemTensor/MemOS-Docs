@@ -1,5 +1,6 @@
 ---
 title: 概述
+seoDescription: "了解 MemOS 开源版基于 FastAPI 的 REST API、组件与处理器架构、记忆操作以及请求上下文。"
 ---
 
 ## 1. 接口介绍

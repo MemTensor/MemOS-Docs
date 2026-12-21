@@ -1,6 +1,7 @@
 ---
 title: Agent开发平台插件工具
 desc: 上架的插件工具直接访问MemOS云服务接口，快速为您的Agent添加长期记忆功能，让对话更贴心、更连续。
+seoDescription: "了解 Agent 开发平台如何通过 MemOS 插件工具写入和检索记忆，包含 Coze 插件接口参数及调用示例。"
 ---
 
 

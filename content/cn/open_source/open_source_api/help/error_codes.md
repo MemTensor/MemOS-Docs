@@ -1,5 +1,7 @@
 ---
 title: 错误码
+seoDescription: "MemOS 开源版 API 错误码参考，包含请求参数、权限认证、限流及相关错误的推荐解决方法。"
+seoTitle: "MemOS 开源 API 错误码 | MemOS"
 ---
 
 | 错误码 | 含义 | 推荐解决方法 |

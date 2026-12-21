@@ -1,6 +1,7 @@
 ---
 title: Coze 插件工具
 desc: 上架的插件工具直接访问MemOS云服务接口，快速为您的Agent添加长期记忆功能，让对话更贴心、更连续。
+seoDescription: "在 Coze 商店安装 MemOS 云服务插件，通过 search_memory 和 add_memory 工具为 Agent 接入长期记忆。"
 ---
 ## 1.插件上架信息
 

@@ -1,6 +1,7 @@
 ---
 title: Neo4j Graph Database
 desc: "This module provides graph-based memory storage and querying for memory-augmented systems such as RAG, cognitive agents, or personal memory assistants. <br/>It defines a clean abstraction (`BaseGraphDB`) and includes a production-ready implementation using **Neo4j**."
+seoDescription: "This module provides graph-based memory storage and querying for memory-augmented systems such as RAG, cognitive agents, or personal memory assistants. It defines a clean abstraction (BaseGraphDB) and includes a production-ready implementation using Neo4j."
 ---
 
 ## Why Graph for Memory?

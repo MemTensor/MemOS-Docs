@@ -1,7 +1,6 @@
 {
   "basePath": "/docs",
   "links": {
-    "quickStart": "memos_cloud/getting_started/quick_start",
-    "blog": "usecase/blog/persistent_agent_memory_next_task"
+    "quickStart": "memos_cloud/getting_started/quick_start"
   }
 }

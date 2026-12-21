@@ -1,5 +1,6 @@
 ---
 title: Using MemOS to Build a Production-Grade Knowledge Q&A System
+seoDescription: "Build a domain-specific knowledge Q&A system with MemOS, from concept graph augmentation and QA generation to MemCube deployment and evaluation."
 ---
 ## **Preamble**
 
@@ -3443,15 +3444,15 @@ for i, question in enumerate(question_list):
 
 ---
 
-# 🧠 MemCube Memory Operating System Medical AI Performance Evaluation Report
+## 🧠 MemCube Memory Operating System Medical AI Performance Evaluation Report
 
-## 📋 Executive Summary
+### 📋 Executive Summary
 
 Based on a comparative analysis of 200 medical cases evaluated by strong-model objective judgment, this report comprehensively assesses the effectiveness of MemCube in medical AI applications. Through the domain knowledge pipeline built by MemOS, MemCube significantly enhances the medical reasoning capabilities of AI models.
 
-### **Core Comparative Results and Analysis**
+#### **Core Comparative Results and Analysis**
 
-#### **Direct Win-Loss Statistics**
+##### **Direct Win-Loss Statistics**
 
 | Comparison of Configurations | MemCube Enhanced Edition Wins | Baseline Basic Edition Wins | Draw |
 | ------------------------------------ | :-------------: | :--------------: | :--: |
@@ -3463,17 +3464,17 @@ Here’s the full English translation with all original symbols, code, and forma
 
 ---
 
-#### **Key Insights Analysis**
+##### **Key Insights Analysis**
 
 1. **For large models, precise domain knowledge remains crucial**: Results show that equipping the 32B-parameter model with MemCube gives it an overwhelming advantage (92 wins, 0 losses). This confirms that even for large models with strong baseline capabilities, a structured external domain knowledge base can still deliver a decisive performance boost, especially in professional fields where precision of knowledge is critical.
 2. **Memory system enables “small to beat big”**: In the cross-level comparison between the 7B model and the 32B base model, the 7B model equipped with MemCube achieved a remarkable 57 wins and 3 losses. This clearly demonstrates that a well-designed memory system can effectively compensate for the knowledge limitations of smaller models, enabling them to outperform general-purpose models many times larger in specific domains.
 3. **Memory system has universal effectiveness**: Whether it is the 7B or the 32B model, once equipped with MemCube, their professionalism and accuracy of responses improve significantly. This indicates that the “Concept Graph – Knowledge Distillation – Memory Augmentation” framework proposed in this chapter is a universally applicable and efficient approach to enhancing AI capabilities.
 
-### **In-depth Analysis of Representative Cases**
+#### **In-depth Analysis of Representative Cases**
 
 To better understand the working mechanism of MemCube, we conducted an in-depth analysis of selected evaluation cases.
 
-#### **Case Analysis 1 (7B Model, ID: 9): Retinopathy of Prematurity (ROP) Case**
+##### **Case Analysis 1 (7B Model, ID: 9): Retinopathy of Prematurity (ROP) Case**
 
 **Clinical Question**: Involves a 6-year-old child with retinopathy of prematurity (ROP), who was referred to the cardiovascular department for systemic evaluation due to microvascular changes in the fundus. The question requires assessing which cardiovascular examinations should be conducted, and how the fundus findings affect the cardiovascular evaluation strategy.
 
@@ -3507,9 +3508,9 @@ This reflects the core advantage of MemCube: it is not merely simple information
 
 ---
 
-### 32B Model MemCube Effect Evaluation
+#### 32B Model MemCube Effect Evaluation
 
-#### Case 1: Medical QA Comparison (ID: 146)
+##### Case 1: Medical QA Comparison (ID: 146)
 
 **Clinical Question**: For an adult patient already diagnosed with idiopathic dilated cardiomyopathy (DCM) who presents with palpitations and dizziness, how does the presence of arrhythmia affect their diagnostic and therapeutic strategy?
 **Clinical Question**:
@@ -3543,11 +3544,11 @@ However, the MemCube-enhanced model excels further in terms of **structure, logi
 This case demonstrates that even for a powerful 32B model, MemCube can still serve as a “knowledge coach,” helping the model organize and express its vast internal knowledge in a more structured and clinically logical manner, thereby providing more instructive and professional guidance.
 
 ---
-## 🚀 Practical Experience: Try the Cardiovascular Medicine MemCube Demo
+### 🚀 Practical Experience: Try the Cardiovascular Medicine MemCube Demo
 
 The cardiovascular medicine knowledge Q\&A system presented in this chapter has already been built, and a complete MemCube demo version is provided, containing **211,315 memory entries** and **522,368 semantic associations**.
 
-### 📦 Features of the Demo System
+#### 📦 Features of the Demo System
 
 * **🫀 Domain Expertise**: Cardiovascular medicine knowledge system
 * **📊 Data Scale**: 211,315 high-quality memory entries
@@ -3556,7 +3557,7 @@ The cardiovascular medicine knowledge Q\&A system presented in this chapter has 
 * **🤖 AI Support**: Supports multiple LLM models (GPT-4o, Claude, local models, etc.)
 * **🌐 Deployment Ready**: Production-grade architecture based on Neo4j + MemOS
 
-### 🔍 Try It Now
+#### 🔍 Try It Now
 
 Want to experience firsthand the complete build process and final effect introduced in this chapter? You can visit our demo project:
 
@@ -3569,7 +3570,7 @@ This demo project provides:
 * ✅ **Detailed Technical Documentation**: Learn about the construction methodology and best practices
 * ✅ **Multi-LLM Support**: Flexibly configure different AI model backends
 
-### ⚠️ Important Notes
+#### ⚠️ Important Notes
 
 * **🏥 Medical Disclaimer**: This demo is for technical demonstration and educational purposes only and should not be used as a basis for medical diagnosis or treatment.
 * **🌐 Language Support**: The current version uses an English-optimized embedding model; Chinese queries require translation or replacement with a multilingual embedding model.

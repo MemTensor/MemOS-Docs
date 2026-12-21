@@ -9,6 +9,9 @@ MemOS 是面向 AI 应用与 Agent 的记忆托管平台。把信息写入 MemOS
 
 
 
+<span id="_1-why-memos" class="block scroll-m-28" aria-hidden="true">
+</span>
+
 ## MemOS 带给你什么？
 
 - **让 AI 长期连续**：跨会话保留用户事实、偏好和任务进展，让 AI 不再每次从零开始。

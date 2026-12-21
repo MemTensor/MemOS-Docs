@@ -6,7 +6,7 @@ import siteEnvironment from '../../.generated/site-environment.json';
 import { createDocumentPaths, localPath } from '../../scripts/document-paths.mjs';
 
 export const { basePath, links } = site;
-export const { origins, publishedOrigin } = siteEnvironment;
+export const { environment, origins } = siteEnvironment;
 export const i18n = defineI18n({
   defaultLanguage: 'cn',
   languages: ['cn', 'en'],
@@ -17,5 +17,5 @@ export const i18n = defineI18n({
 export type Locale = typeof i18n.languages[number];
 export { localPath };
 export const { hasDoc, contentLink, contentImage } = createDocumentPaths({
-  routes: routeFiles, redirects, basePath, memosOrigin: origins.memos,
+  routes: routeFiles, redirects, basePath, memosOrigin: origins.memos, memtensorOrigin: origins.memtensor,
 });

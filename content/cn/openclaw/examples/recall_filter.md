@@ -1,5 +1,6 @@
 ---
 title: 记忆召回的二次过滤
+seoDescription: "了解 MemOS OpenClaw 云插件和本地插件的记忆召回二次过滤机制、模型配置及使用场景。"
 ---
 ## 云插件
 

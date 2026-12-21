@@ -1,5 +1,6 @@
 ---
 title: Common Errors and Solutions
+seoDescription: "Troubleshoot common MemOS configuration errors, missing fields, incompatible backends, and service connection issues."
 ---
 
 ## Configuration Errors

@@ -1,6 +1,7 @@
 ---
 title: Your First Memory
 desc: Let’s build your first plaintext memory in MemOS! **GeneralTextMemory** is the easiest way to get hands-on with extracting, embedding, and searching simple text memories.
+seoDescription: "Let’s build your first plaintext memory in MemOS! GeneralTextMemory is the easiest way to get hands-on with extracting, embedding, and searching simple text memories."
 ---
 
 ## What You'll Learn

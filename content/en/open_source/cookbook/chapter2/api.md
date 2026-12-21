@@ -1,5 +1,7 @@
 ---
 title: Linux API Version
+seoDescription: "Use TreeNodeTextualMemoryMetadata with API-based models on Linux to build structured memories with lifecycle, source, tag, and entity metadata."
+seoTitle: "Chapter 2: Structured Memory (Linux API) | MemOS"
 ---
 
 ## Scenario Design

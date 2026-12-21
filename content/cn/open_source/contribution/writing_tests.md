@@ -1,6 +1,7 @@
 ---
 title: 如何编写单元测试
 desc: 本项目使用 [pytest](https://docs.pytest.org/) 进行单元测试。
+seoDescription: "本项目使用 pytest 进行单元测试。"
 ---
 
 ## 编写测试

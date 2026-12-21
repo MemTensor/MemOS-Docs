@@ -1,3 +1,5 @@
+import { createBlogRedirects, normalizeBlogPath } from './blog-redirects.mjs';
+
 const documentFile = /\.(?:md|txt|json|xml|svg|png|jpe?g|webp|gif|pdf)$/i;
 const configurationSlug = 'open_source/modules/mos/users_configurations';
 const configurationAnchors = {
@@ -27,9 +29,14 @@ export function localPath(locale, slug = '') {
   return (locale === 'en' ? '/en' : '') + '/' + (slug ? slug.replace(/\/$/, '') + '/' : '');
 }
 
-/** @param {{basePath: string, routes: Record<Locale, string[]>, redirects: Record<string, string>, memosOrigin: string}} config */
-export function createDocumentPaths({ basePath, routes, redirects, memosOrigin }) {
+/** @param {{basePath: string, routes: Record<Locale, string[]>, redirects: Record<string, string>, memosOrigin: string, memtensorOrigin: string}} config */
+export function createDocumentPaths({ basePath, routes, redirects, memosOrigin, memtensorOrigin }) {
   const pages = { cn: new Set(routes.cn), en: new Set(routes.en) };
+  const blogRedirects = createBlogRedirects(basePath, memtensorOrigin);
+
+  function publishedPath(path) {
+    return path.startsWith('/cn' + basePath + '/') ? path.slice(3) : path;
+  }
 
   /** @param {Locale} locale */
   function hasDoc(locale, slug = '') {
@@ -51,22 +58,36 @@ export function createDocumentPaths({ basePath, routes, redirects, memosOrigin }
     let requestedLocale = locale;
     if (/^https?:\/\//i.test(href)) {
       const url = new URL(href);
-      if (url.origin !== memosOrigin || !(url.pathname === basePath || url.pathname.startsWith(basePath + '/'))) return href;
-      target = url.pathname + url.search + url.hash;
+      if (url.origin !== memosOrigin) return href;
+      const blog = blogRedirects[normalizeBlogPath(url.pathname, basePath)];
+      if (blog) return blog + url.search + url.hash;
+      const pathname = publishedPath(url.pathname);
+      if (!(pathname === basePath || pathname.startsWith(basePath + '/'))) return href;
+      target = pathname + url.search + url.hash;
     } else if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return href;
     else if (!href.startsWith('/')) target = new URL(href, 'https://docs.local/' + currentSlug).href.slice('https://docs.local'.length);
 
-    const [, path, suffix] = target.match(/^([^?#]*)(.*)$/);
+    const [, rawPath, suffix] = target.match(/^([^?#]*)(.*)$/);
+    const publishedBlog = blogRedirects[normalizeBlogPath(rawPath, basePath)];
+    if (publishedBlog) return publishedBlog + suffix;
+    const path = publishedPath(rawPath);
     const builtPath = path === basePath || path.startsWith(basePath + '/');
     const relativePath = builtPath ? path.slice(basePath.length) || '/' : path;
     const linkedLocale = /** @type {Locale | undefined} */ (relativePath.match(/^\/(cn|en)(?=\/|$)/)?.[1]);
     if (linkedLocale) requestedLocale = linkedLocale;
     else if (builtPath) requestedLocale = 'cn';
     const localePath = (linkedLocale ? relativePath.slice(3) : relativePath) || '/';
+    const blog = blogRedirects[normalizeBlogPath(basePath + localPath(requestedLocale, localePath.slice(1)), basePath)];
+    if (blog) return blog + suffix;
     if (/^\/(?:assets\/|\.well-known\/|icon\.svg$)/.test(localePath)) return localePath + suffix;
     const normalized = localePath.replace(/\/$/, '') || '/';
-    const markdownAlias = normalized.endsWith('.md') ? redirects[normalized.slice(0, -3)] : undefined;
-    const slug = (redirects[normalized] ?? (markdownAlias ? markdownAlias + '.md' : normalized)).replace(/^\//, '');
+    const markdownAlias = normalized.endsWith('.md');
+    const alias = markdownAlias ? normalized.slice(0, -3) : normalized.replace(/\/index\.html$/, '');
+    let redirect = redirects[alias];
+    if (!redirect && alias.includes('%')) {
+      try { redirect = redirects[decodeURI(alias)]; } catch { /* Preserve invalid URL encodings. */ }
+    }
+    const slug = (redirect ? encodeURI(redirect) + (markdownAlias ? '.md' : '') : normalized).replace(/^\//, '');
     if (slug === 'open_source/getting_started/examples' && suffix === '#example-5-hybrid') {
       return localPath('en', slug) + suffix;
     }

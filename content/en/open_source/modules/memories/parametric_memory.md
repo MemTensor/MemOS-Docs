@@ -1,5 +1,7 @@
 ---
 title: Parametric Memory *(Coming Soon)*
+seoDescription: "Explore the design of the upcoming MemOS parametric memory module, including model weights, LoRA adapters, and modular expert components."
+seoTitle: "Parametric Memory (Coming Soon) | MemOS"
 ---
 
 ::note

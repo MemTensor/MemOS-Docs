@@ -1,6 +1,7 @@
 ---
 title: Usage Examples
 desc: Rerank memory relevance based on the self-developed memos-reranker small model.
+seoTitle: "Memory Reranker Model Usage Examples | MemOS"
 ---
 
 MemOS provides a memory reranking API based on the **memos-reranker** model series (including 0.6B lightweight and 4B enhanced versions, base model uses qwen-reranker post-training). Developers can directly pass a user query and a list of candidate memories to complete memory relevance reranking in one call.

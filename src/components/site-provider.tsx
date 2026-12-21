@@ -6,11 +6,29 @@ import { RootProvider } from 'fumadocs-ui/provider/next';
 import dynamic from 'next/dynamic';
 import { usePathname, useRouter } from 'next/navigation';
 import { useState, type ReactNode } from 'react';
-import { hasDoc, localPath, type Locale } from '@/lib/site';
+import type { DocumentAnchorTranslations } from '@/lib/document-anchors';
+import { basePath, hasDoc, localPath, type Locale } from '@/lib/site';
 import { DocsHeaderActions, DocsLanguageToggle, DocsMobileHeader, DocsThemeToggle } from './docs-header-actions';
 
 const SearchDialog = dynamic(() => import('./search-dialog'), { ssr: false });
 const AskAiPanel = dynamic(() => import('./ask-ai-panel').then((module) => module.AskAiPanel));
+
+let anchorTranslations: Promise<DocumentAnchorTranslations> | undefined;
+
+async function translatedAnchor(locale: Locale, slug: string, hash: string) {
+  try {
+    anchorTranslations ??= fetch(basePath + '/api/document-anchors.json').then(response => {
+      if (!response.ok) throw new Error('Document anchor index unavailable');
+      return response.json();
+    });
+    const translations = await anchorTranslations;
+    const destination = translations[locale]?.[decodeURIComponent(slug)]?.[decodeURIComponent(hash.slice(1))];
+    return typeof destination === 'string' ? '#' + encodeURIComponent(destination) : '';
+  } catch {
+    anchorTranslations = undefined;
+    return '';
+  }
+}
 const slots = {
   actions: DocsHeaderActions,
   header: DocsMobileHeader,
@@ -69,9 +87,14 @@ export function SiteProvider({ locale, tree, referenceTree, nav, links, children
   // Reopen the active branch on navigation, even if it was manually collapsed.
   const navigationTree = { ...activeTree, $id: activeTree.$id + ':' + slug };
 
-  function changeLocale(language: string) {
+  async function changeLocale(language: string) {
     if ((language !== 'cn' && language !== 'en') || language === locale) return;
-    router.push(localPath(language, hasDoc(language, slug) ? slug : ''));
+    const translated = hasDoc(language, slug);
+    const { href, search, hash } = window.location;
+    const anchor = translated && hash ? await translatedAnchor(locale, slug, hash) : '';
+    // Do not navigate away if the reader changed pages while loading the index.
+    if (window.location.href !== href) return;
+    router.push(localPath(language, translated ? slug : '') + search + anchor);
   }
 
   return (

@@ -1,6 +1,7 @@
 ---
 title: How to Write Unit Tests
 desc: This project uses [pytest](https://docs.pytest.org/) for unit testing.
+seoDescription: "This project uses pytest for unit testing."
 ---
 
 ## Writing a Test

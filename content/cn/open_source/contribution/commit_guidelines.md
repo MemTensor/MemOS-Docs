@@ -1,5 +1,6 @@
 ---
 title: 提交规范
+seoDescription: "了解参与 MemOS 开源项目时应遵循的 Conventional Commits 提交类型与规范。"
 ---
 
 请遵循 [Conventional Commits](https://www.conventionalcommits.org/) 格式：

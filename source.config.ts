@@ -12,6 +12,12 @@ export const docs = defineDocs({
   docs: {
     schema: pageSchema.extend({
       desc: z.string().optional(),
+      seoTitle: z.string().optional(),
+      seoDescription: z.string().optional(),
+      shareTitle: z.string().optional(),
+      shareDescription: z.string().optional(),
+      shareImage: z.string().optional(),
+      shareImageAlt: z.string().optional(),
       openapi: z.string().optional(),
       apiSource: z.literal('opensource').optional(),
       banner: z.string().optional(),

@@ -1,6 +1,7 @@
 ---
 title: "PreferenceTextMemory: 存储和管理用户偏好的明文记忆"
 desc: "`PreferenceTextMemory` 是MemOS中用于存储和管理用户偏好的明文记忆模块。它适用于需要根据用户偏好进行记忆检索的场景。"
+seoDescription: "PreferenceTextMemory 是MemOS中用于存储和管理用户偏好的明文记忆模块。它适用于需要根据用户偏好进行记忆检索的场景。"
 ---
 
 ## 目录

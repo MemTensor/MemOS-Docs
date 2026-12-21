@@ -1,5 +1,6 @@
 ---
 title: Secondary Filtering for Memory Recall
+seoDescription: "Learn how secondary memory recall filtering works in the MemOS OpenClaw cloud and local plugins, including model configuration and usage."
 ---
 
 ## Cloud Plugin

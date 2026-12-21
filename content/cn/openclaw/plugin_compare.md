@@ -33,6 +33,9 @@ desc: 云插件把记忆托管在 MemOS Cloud，适合快速接入和跨设备�
 
 ## 安装速览
 
+<span id="云插件3-步完成" class="block scroll-m-28" aria-hidden="true">
+</span>
+
 ### 云插件
 
 先获取一次 API Key，再按 Agent 完成安装。OpenClaw 与 DeepSeek Harness 共用同一把 Key，不必重复申请。

@@ -1,6 +1,7 @@
 ---
 title: MemOS NEO Version
 desc: Get up and running with MemOS in minutes using `MOS.simple()` - the fastest way to start building memory-enhanced applications.
+seoDescription: "Get up and running with MemOS in minutes using MOS.simple() - the fastest way to start building memory-enhanced applications."
 ---
 
 ## Quick Setup

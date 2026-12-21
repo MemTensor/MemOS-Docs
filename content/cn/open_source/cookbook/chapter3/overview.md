@@ -1,5 +1,6 @@
 ---
 title: 使用 MemOS 构建智能小说分析系统
+seoDescription: "使用 MemOS 构建智能小说分析系统，完成文本预处理、记忆构建、人物关系分析与问答。"
 ---
 
 ### 🆚 为什么选择MemOS？传统方法 vs MemOS对比

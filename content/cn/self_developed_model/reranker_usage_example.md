@@ -1,6 +1,7 @@
 ---
 title: 使用示例
 desc: 基于自研 memos-reranker 模型，提供记忆相关性重排能力。
+seoTitle: "记忆重排模型使用示例 | MemOS"
 ---
 
 MemOS 提供记忆重排接口，基于 **memos-reranker** 系列模型（包括 0.6B 轻量版和 4B 增强版，基础模型采用 qwen-reranker 后训练），开发者可直接传入用户查询与候选记忆列表，一键完成记忆相关性重排。

@@ -1,5 +1,6 @@
 ---
 title: MemOS 场景案例
+seoDescription: "通过 MemOS Cookbook 场景案例学习基础 MemCube 操作、结构化记忆、小说分析及领域知识问答。"
 ---
 
 ## 引言

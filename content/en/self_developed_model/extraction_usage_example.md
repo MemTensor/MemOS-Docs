@@ -1,6 +1,7 @@
 ---
 title: Usage Examples
 desc: Extract fact and preference memories from dialogue using the in-house memos-extractor-0.6b model.
+seoTitle: "Memory Extraction Model Usage Examples | MemOS"
 ---
 
 MemOS exposes a memory extraction API powered by the in-house **memos-extractor-0.6b** model. Pass conversation turns in and get fact and preference memories in one call.

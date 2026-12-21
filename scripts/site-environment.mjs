@@ -34,9 +34,9 @@ const preview = readEnvironment('pre');
 const productionOrigins = readOrigins(production);
 const previewOrigins = readOrigins(preview);
 const origins = readOrigins({ ...(environment === 'prod' ? production : preview), ...process.env });
-const publishedOrigin = environment === 'prod' ? origins.memos : productionOrigins.memos;
+const publishedOrigins = environment === 'prod' ? origins : productionOrigins;
 
-export const siteEnvironment = { environment, origins, publishedOrigin };
+export const siteEnvironment = { environment, origins, publishedOrigins };
 
 // Documents use the production URLs so authors can open the links directly.
 // Both configured environments resolve to the selected origin during generation.

@@ -1,6 +1,7 @@
 ---
 title: Architecture
 desc: MemOS is made up of **core modules** that work together to turn your LLM into a truly **memory-augmented system** — from orchestration to storage to retrieval.
+seoDescription: "MemOS is made up of core modules that work together to turn your LLM into a truly memory-augmented system — from orchestration to storage to retrieval."
 ---
 
 ## Core Modules

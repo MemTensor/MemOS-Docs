@@ -1,6 +1,7 @@
 ---
 title: 使用示例
 desc: 基于自研 memos-extractor-0.6b 模型，从对话中抽取事实与偏好记忆。
+seoTitle: "记忆抽取模型使用示例 | MemOS"
 ---
 
 MemOS 提供记忆抽取接口，基于自研 **memos-extractor-0.6b** 小模型，开发者可直接传入对话内容，一键提取事实记忆与偏好记忆。
