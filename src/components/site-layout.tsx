@@ -17,7 +17,7 @@ const sectionIcons = {
 };
 
 function dashboardLoginUrl(locale: Locale) {
-  const env = process.env.NUXT_ENV_CONFIG;
+  const env = process.env.SITE_ENV ?? process.env.NUXT_ENV_CONFIG;
   const dashboardUrl = env === 'dev' || env === 'pre'
     ? 'https://memos-dashboard-pre.openmem.net'
     : 'https://memos-dashboard.openmem.net';

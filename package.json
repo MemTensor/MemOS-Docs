@@ -2,10 +2,12 @@
   "name": "memos-docs-fumadocs",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.14.0",
   "scripts": {
     "prepare:content": "node scripts/prepare-content.mjs && node scripts/export-documents.mjs",
-    "dev": "npm run prepare:content && next dev --webpack",
-    "build": "npm run prepare:content && next build --webpack"
+    "dev": "pnpm run prepare:content && next dev --webpack",
+    "build": "pnpm run prepare:content && next build --webpack",
+    "build:pre": "SITE_ENV=pre pnpm run build"
   },
   "dependencies": {
     "eventsource-parser": "3.1.1",
