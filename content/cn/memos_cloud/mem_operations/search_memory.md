@@ -195,6 +195,10 @@ data = {
 传入该字段时，`include_preference`、`include_skill`、`include_tool_memory`等旧参数不再生效；此时，`memory_limit_number` 表示所有记忆混排后的总返回条数上限。
 ::
 
+::note
+检索项目记忆须在 `include_memory_view` 中显式传入 `project`，并同时传入 `user_id` 与 `space_ids`，返回结果在 `project_detail_list` 中，详见[项目记忆](/cn/memos_cloud/features/project_memory)。
+::
+
 ### `filter`：精确过滤检索范围
 
 MemOS 支持通过 `filter` 按标签、时间、业务字段等条件缩小检索范围，也支持分别对用户记忆、知识库记忆和公共记忆设置过滤条件。

@@ -16,6 +16,8 @@ title: Error Codes
 | 40010 | User ID too long | user_id length cannot exceed 100 characters |
 | 40011 | Conversation ID too long | conversation_id length cannot exceed 100 characters |
 | 40020 | Invalid Project ID | Confirm the Project ID format is correct |
+| 40085 | Memory ID does not exist | Check that memory_id, topic ID, or entry ID is correct |
+| 40087 | Space does not exist | Check that space_id or space_ids were created by the current project |
 | **Authentication & Permission Errors** | | |
 | 40100 | API Key authentication required | Add a valid API Key to the request header |
 | 40130 | API Key authentication required | Add a valid API Key to the request header |

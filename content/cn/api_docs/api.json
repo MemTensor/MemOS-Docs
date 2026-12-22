@@ -20,7 +20,7 @@
     "/add/message": {
       "post": {
         "summary": "Add Message",
-        "description": "该接口用于添加会话消息，支持多类型内容、批量添加。MemOS 会自动解析消息并处理记忆，用于后续对话时召回参考。",
+        "description": "添加会话消息，支持多类型内容与批量添加，allow_memory_view 包含 project 时同时按 space_ids 整理项目记忆，写入项目记忆时不支持图片与文件消息且始终异步处理。",
         "operationId": "add_message",
         "requestBody": {
           "required": true,
@@ -113,7 +113,7 @@
     "/search/memory": {
       "post": {
         "summary": "Search Memory",
-        "description": "该接口用于检索指定用户或 Agent 的记忆，返回与查询内容最相关的记忆片段。",
+        "description": "检索指定用户或 Agent 的记忆，返回与查询内容最相关的记忆片段，include_memory_view 包含 project 时同时在指定空间中检索项目记忆。",
         "operationId": "search_memory",
         "requestBody": {
           "required": true,
@@ -242,7 +242,7 @@
     "/get/memory": {
       "post": {
         "summary": "Get Memories",
-        "description": "分页获取某个用户或 Agent 的记忆。",
+        "description": "分页获取某个用户或 Agent 的记忆，传 space_id 时读取该空间的项目记忆主题列表，传 topic_id 时读取该主题的条目。",
         "operationId": "get_memory",
         "requestBody": {
           "required": true,
@@ -271,7 +271,7 @@
     "/delete/memory": {
       "post": {
         "summary": "Delete Memory",
-        "description": "删除指定用户或 Agent 的记忆，支持按 memory_ids 精确删除，或按 user_id/agent_id 清空全部记忆。",
+        "description": "删除指定用户或 Agent 的记忆，支持按 memory_ids 精确删除、按 user_id/agent_id 清空全部记忆、按 space_id 清空项目记忆空间，或按 memory_ids 传入主题 ID 删除指定主题。",
         "operationId": "delete_memory",
         "requestBody": {
           "required": true,
@@ -1135,6 +1135,155 @@
           }
         }
       }
+    },
+    "/create/space": {
+      "post": {
+        "summary": "Create Space",
+        "description": "创建项目记忆空间，space_name 必填，instructions 选填，创建成功后返回 MemOS 生成的 space_id，后续读写项目记忆均使用该 ID。",
+        "operationId": "create_space",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpaceResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpaceCreateRequest"
+              },
+              "example": {
+                "space_name": "MemOS 云服务",
+                "instructions": "MemOS 云服务的产品研发项目"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/update/space": {
+      "post": {
+        "summary": "Update Space",
+        "description": "修改项目记忆空间的名称或项目指令，space_id 必填，space_name 与 instructions 至少传一个，instructions 为全文替换，传入空字符串表示清除。",
+        "operationId": "update_space",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpaceOperationResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpaceUpdateRequest"
+              },
+              "example": {
+                "space_id": "6f1c2a8e-0d43-4d9a-9a3b-2f5c8b7e1d20",
+                "instructions": "MemOS 云服务的产品研发项目"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/get/space": {
+      "post": {
+        "summary": "Get Space",
+        "description": "读取项目记忆空间的标识、名称、项目指令与创建、更新时间。",
+        "operationId": "get_space",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpaceResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpaceIdRequest"
+              },
+              "example": {
+                "space_id": "6f1c2a8e-0d43-4d9a-9a3b-2f5c8b7e1d20"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/list/space": {
+      "post": {
+        "summary": "List Spaces",
+        "description": "列出当前项目下的全部项目记忆空间，按创建时间倒序排列，不分页，不返回项目指令。",
+        "operationId": "list_space",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpaceListResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/delete/space": {
+      "post": {
+        "summary": "Delete Space",
+        "description": "删除项目记忆空间及其项目指令与全部主题，空间不存在时同样返回成功。",
+        "operationId": "delete_space",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpaceOperationResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpaceIdRequest"
+              },
+              "example": {
+                "space_id": "6f1c2a8e-0d43-4d9a-9a3b-2f5c8b7e1d20"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1553,10 +1702,11 @@
                 "skill",
                 "profile",
                 "event",
-                "tool_memory"
+                "tool_memory",
+                "project"
               ]
             },
-            "description": "允许抽取的记忆种类，不传时默认抽取所有种类。全部种类及取值说明见 <a href=\"/cn/memos_cloud/introduction/memory_types\">记忆种类</a>。",
+            "description": "允许生成的记忆种类，不传时默认生成除 project 外的全部种类，使用项目记忆时须显式传入 project，全部种类及取值说明见 <a href=\"/cn/memos_cloud/introduction/memory_types\">记忆种类</a>，写入项目记忆时不支持图片与文件消息且始终异步处理。",
             "default": [
               "detail_factual",
               "preference",
@@ -1616,6 +1766,13 @@
             "type": "boolean",
             "description": "是否启用异步添加记忆。开启后，记忆将在后台异步添加，避免阻塞调用链。",
             "default": true
+          },
+          "space_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "本次项目记忆处理的空间 ID 列表，allow_memory_view 包含 project 时必填，最多 20 个，不包含 project 时不能传。"
           }
         },
         "title": "AddMessageRequest"
@@ -1799,7 +1956,7 @@
           "filter": {
             "type": "object",
             "title": "Filter",
-            "description": "记忆过滤条件，用于在语义召回前缩小候选范围。可以直接用 <code>and</code> / <code>or</code> 做全局过滤，也可以按 <code>user</code>、<code>public</code>、<code>knowledgebase</code> 分来源过滤。完整字段和示例见 <a href=\"/cn/memos_cloud/features/filters\">记忆过滤</a>。",
+            "description": "记忆过滤条件，用于在语义召回前缩小候选范围，可以直接用 <code>and</code> / <code>or</code> 做全局过滤，也可以按 <code>user</code>、<code>public</code>、<code>knowledgebase</code>、<code>project</code> 分来源过滤，完整字段和示例见 <a href=\"/cn/memos_cloud/features/filters\">记忆过滤</a>，项目记忆的过滤条件只能使用 create_time 与 update_time。",
             "properties": {
               "and": {
                 "type": "array",
@@ -1887,6 +2044,29 @@
                     }
                   }
                 }
+              },
+              "project": {
+                "type": "object",
+                "title": "Project",
+                "description": "项目记忆的过滤条件，只能使用 create_time 与 update_time。",
+                "properties": {
+                  "and": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "description": "项目记忆的 AND 条件数组。"
+                  },
+                  "or": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "description": "项目记忆的 OR 条件数组。"
+                  }
+                }
               }
             }
           },
@@ -1907,11 +2087,12 @@
                 "skill",
                 "profile",
                 "event",
-                "tool_memory"
+                "tool_memory",
+                "project"
               ]
             },
             "title": "Include Memory View",
-            "description": "允许检索的记忆种类。不传时默认召回事实记忆（detail_factual）和偏好记忆（preference）。详细说明见 <a href=\"/cn/memos_cloud/introduction/memory_types\">记忆种类</a>。",
+            "description": "允许检索的记忆种类，不传时默认召回事实记忆（detail_factual）和偏好记忆（preference），使用项目记忆时须显式传入 project，详细说明见 <a href=\"/cn/memos_cloud/introduction/memory_types\">记忆种类</a>。",
             "default": [
               "detail_factual",
               "preference"
@@ -1931,6 +2112,13 @@
             "title": "Relativity",
             "description": "召回记忆的相关性阈值（0~1）。用于过滤低相关记忆，并与限定返回的事实、偏好记忆最大条数，共同约束最终返回结果。不传时使用系统默认阈值，取值为0时表示不进行相关性过滤。",
             "default": 0.45
+          },
+          "space_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "本次项目记忆处理的空间 ID 列表，include_memory_view 包含 project 时必填，最多 20 个，不包含 project 时不能传。"
           }
         },
         "title": "SearchMemoryRequest"
@@ -2510,6 +2698,10 @@
             "items": {
               "$ref": "#/components/schemas/SkillDetail"
             }
+          },
+          "project_detail_list": {
+            "$ref": "#/components/schemas/ProjectDetailList",
+            "description": "检索项目记忆的结果，仅在 include_memory_view 包含 project 时返回，没有结果时各列表为空数组。"
           }
         }
       },
@@ -2560,13 +2752,13 @@
           "size": {
             "type": "integer",
             "title": "Size",
-            "description": "指定每一类记忆在当前页返回的条目数量，最大值为50。",
+            "description": "每类记忆每页的条数，最大值为 50，按 space_id 读取时为主题数。",
             "default": 10
           },
           "filter": {
             "type": "object",
             "title": "Filter",
-            "description": "记忆过滤的条件，用于在获取记忆前精确限定记忆范围。可用字段包括：\"agent_id\", \"app_id\", \"create_time\", \"update_time\"以及\"info\"中的字段。支持逻辑运算符（and，or）和比较运算符（gte、lte、gt、lt）。对于\"info\"字段，支持过滤传入的\"business_type\", \"biz_id\", \"scene\"和其他自定义字段。",
+            "description": "记忆过滤的条件，用于在获取记忆前精确限定记忆范围，可用字段包括：\"agent_id\", \"app_id\", \"create_time\", \"update_time\"以及\"info\"中的字段，支持逻辑运算符（and，or）和比较运算符（gte、lte、gt、lt）。对于\"info\"字段，支持过滤传入的\"business_type\", \"biz_id\", \"scene\"和其他自定义字段，读取项目记忆时只能使用 create_time 与 update_time。",
             "example": "{\"and\": [{\"create_time\":{\"gte\":\"...\"}}]}"
           },
           "include_memory_view": {
@@ -2583,7 +2775,24 @@
               ]
             },
             "title": "Include Memory View",
-            "description": "允许获取的记忆种类，不传时默认获取所有种类的记忆。全部种类及取值说明见 <a href=\"/cn/memos_cloud/introduction/memory_types\">记忆种类</a>。"
+            "description": "允许获取的记忆种类，不传时默认获取除项目记忆外的全部种类，全部种类及取值说明见 <a href=\"/cn/memos_cloud/introduction/memory_types\">记忆种类</a>，按 space_id 或 topic_id 读取时不生效。"
+          },
+          "space_id": {
+            "type": "string",
+            "description": "按空间读取该空间的项目记忆主题列表并返回 topic_detail_list，与 topic_id、user_id、agent_id 四选一，不能同时传入，传入后 include_memory_view 不生效。"
+          },
+          "topic_id": {
+            "type": "string",
+            "description": "按主题读取该主题的条目并返回 entry_detail_list，与 space_id、user_id、agent_id 四选一，不能同时传入，传入时必须同时传入 type。"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "decision",
+              "experience",
+              "timeline"
+            ],
+            "description": "按主题读取条目时的条目类型，传 topic_id 时必填，可选 decision（决策）、experience（经验）或 timeline（演变轨迹）。"
           }
         },
         "title": "GetMemoryRequest"
@@ -3033,6 +3242,20 @@
           "pages": {
             "type": "integer",
             "description": "获取记忆的总页数。"
+          },
+          "topic_detail_list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectTopic"
+            },
+            "description": "传 space_id 时返回的主题列表。"
+          },
+          "entry_detail_list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectEntry"
+            },
+            "description": "传 topic_id 时返回的条目列表。"
           }
         }
       },
@@ -3068,7 +3291,7 @@
               "type": "string"
             },
             "title": "Memory IDs",
-            "description": "需要删除的记忆 ID 列表。"
+            "description": "需要删除的记忆 ID 列表，project 种类传主题 ID（以 topic_ 开头），只删除对应主题，主题 ID 不能与其他记忆 ID 混用。"
           },
           "user_id": {
             "type": "string",
@@ -3079,6 +3302,10 @@
             "type": "string",
             "title": "Agent ID",
             "description": "删除该 Agent 在当前项目下的全部记忆。仅开启「为 Agent 创建独立记忆」时可用。与 memory_ids、user_id 互斥。"
+          },
+          "space_id": {
+            "type": "string",
+            "description": "清空该空间的项目记忆主题，保留空间、空间名称与项目指令，与 memory_ids、user_id、agent_id、filter 互斥。"
           }
         },
         "title": "DeleteMemoryRequest"
@@ -3259,6 +3486,10 @@
           },
           "tool_memory": {
             "$ref": "#/components/schemas/TaskStatusMemoryViewIds"
+          },
+          "project": {
+            "$ref": "#/components/schemas/TaskStatusMemoryViewIds",
+            "description": "项目记忆视图，memory_ids 为本次新增或更新的主题 ID。"
           }
         }
       },
@@ -4733,8 +4964,109 @@
               "info": {
                 "type": "object",
                 "description": "自定义元信息"
+              },
+              "topics": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ProjectTopicRef"
+                },
+                "description": "条目所属主题（条目 ID 返回）。"
+              },
+              "topic_name": {
+                "type": "string",
+                "description": "主题名称。"
+              },
+              "topic_summary": {
+                "type": "string",
+                "description": "主题摘要。"
+              },
+              "topic_description": {
+                "type": "string",
+                "description": "主题现状。"
+              },
+              "time": {
+                "type": "string",
+                "description": "条目发生时间。"
+              },
+              "update_time": {
+                "type": "string",
+                "description": "最近一次更新时间。"
+              },
+              "user_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "条目相关的成员。"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                },
+                "description": "主题的来源会话或条目的出处。"
+              },
+              "history": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ProjectChange"
+                },
+                "description": "决策被取代的历次内容。"
+              },
+              "conflicts": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ProjectChange"
+                },
+                "description": "决策尚未认可的不同结论。"
+              },
+              "decisions": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ProjectDecision"
+                },
+                "description": "决策条目。"
+              },
+              "experiences": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ProjectExperience"
+                },
+                "description": "经验条目。"
+              },
+              "timeline": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ProjectTimeline"
+                },
+                "description": "演变轨迹条目。"
+              },
+              "task_intent": {
+                "type": "string",
+                "description": "经验的任务意图。"
+              },
+              "exp_status": {
+                "type": "string",
+                "description": "经验状态。"
+              },
+              "confidence": {
+                "type": "number",
+                "description": "经验置信度。"
+              },
+              "lifecycle": {
+                "type": "string",
+                "description": "经验生命周期。"
+              },
+              "card": {
+                "type": "object",
+                "description": "经验的结构化卡片。"
+              },
+              "version": {
+                "type": "integer",
+                "description": "经验版本。"
               }
-            }
+            },
+            "description": "按 ID 读取的单条记忆，project 种类传入主题 ID 或条目 ID，返回对应的主题或条目。"
           },
           "message": {
             "type": "string",
@@ -4776,6 +5108,775 @@
           }
         },
         "title": "SuccessResponse"
+      },
+      "ProjectTopicSource": {
+        "type": "object",
+        "title": "Project Topic Source",
+        "description": "主题的来源会话。",
+        "properties": {
+          "conversation_id": {
+            "type": "string",
+            "description": "来源会话 ID。"
+          },
+          "message_id": {
+            "type": "string",
+            "description": "来源消息 ID。"
+          },
+          "user_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "来源成员的用户 ID 列表。"
+          },
+          "agent_id": {
+            "type": "string",
+            "description": "来源会话所在的 Agent ID。"
+          }
+        }
+      },
+      "ProjectSource": {
+        "type": "object",
+        "title": "Project Source",
+        "description": "条目出处：哪个会话、哪条消息、哪句原话。",
+        "properties": {
+          "conversation_id": {
+            "type": "string",
+            "description": "来源会话 ID。"
+          },
+          "message_id": {
+            "type": "string",
+            "description": "来源消息 ID。"
+          },
+          "quote": {
+            "type": "string",
+            "description": "会话中的原话摘录。"
+          },
+          "content": {
+            "type": "string",
+            "description": "来源消息内容。"
+          }
+        }
+      },
+      "ProjectEvidence": {
+        "type": "object",
+        "title": "Project Evidence",
+        "description": "经验的证据。",
+        "properties": {
+          "conversation_id": {
+            "type": "string",
+            "description": "来源会话 ID。"
+          },
+          "message_id": {
+            "type": "string",
+            "description": "来源消息 ID。"
+          },
+          "user_id": {
+            "type": "string",
+            "description": "来源成员的用户 ID。"
+          },
+          "chat_time": {
+            "type": "string",
+            "description": "消息发生时间。"
+          },
+          "quote": {
+            "type": "string",
+            "description": "原话摘录。"
+          },
+          "content": {
+            "type": "string",
+            "description": "消息内容。"
+          },
+          "segment_id": {
+            "type": "string",
+            "description": "会话片段 ID。"
+          },
+          "signal": {
+            "type": "string",
+            "description": "证据信号类型。"
+          },
+          "action": {
+            "type": "string",
+            "description": "证据对应的动作。"
+          },
+          "quality_score": {
+            "type": "number",
+            "description": "证据质量分。"
+          },
+          "type": {
+            "type": "string",
+            "description": "证据类型。"
+          },
+          "role": {
+            "type": "string",
+            "description": "消息角色。"
+          },
+          "injected": {
+            "type": "boolean",
+            "description": "是否由注入内容产生。"
+          }
+        }
+      },
+      "ProjectChange": {
+        "type": "object",
+        "title": "Project Change",
+        "description": "决策的被取代版本或尚未认可的不同结论。",
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "被取代或冲突的结论内容。"
+          },
+          "time": {
+            "type": "string",
+            "description": "发生时间（get/memory 中返回）。"
+          },
+          "create_time": {
+            "type": "string",
+            "description": "创建时间（search/memory 中返回）。"
+          },
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "提出该结论的成员。"
+          },
+          "reason": {
+            "type": "string",
+            "description": "被取代的原因，仅 history 返回，conflicts 不返回。"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectSource"
+            },
+            "description": "该版本的出处。"
+          },
+          "change_sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectSource"
+            },
+            "description": "触发本次变更的证据，仅 history 返回。"
+          }
+        }
+      },
+      "ProjectTopicRef": {
+        "type": "object",
+        "title": "Project Topic Ref",
+        "description": "条目所属的主题。",
+        "properties": {
+          "topic_id": {
+            "type": "string",
+            "description": "主题 ID。"
+          },
+          "space_id": {
+            "type": "string",
+            "description": "所属空间 ID。"
+          },
+          "topic_name": {
+            "type": "string",
+            "description": "主题名称。"
+          }
+        }
+      },
+      "ProjectDecision": {
+        "type": "object",
+        "title": "Project Decision",
+        "description": "决策条目。",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "条目 ID，前缀标识类型：decision_、experience_、timeline_。"
+          },
+          "topic_id": {
+            "type": "string",
+            "description": "所属主题 ID（search/memory 中返回）。"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectTopicRef"
+            },
+            "description": "所属主题（get/memory/{memory_id} 中返回）。"
+          },
+          "space_id": {
+            "type": "string",
+            "description": "所属空间 ID。"
+          },
+          "content": {
+            "type": "string",
+            "description": "条目内容。"
+          },
+          "time": {
+            "type": "string",
+            "description": "发生时间（get/memory 中返回）。"
+          },
+          "create_time": {
+            "type": "string",
+            "description": "创建时间（search/memory 中返回）。"
+          },
+          "update_time": {
+            "type": "string",
+            "description": "最近一次更新时间。"
+          },
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "作出决定、总结经验或推进进展的成员。"
+          },
+          "relativity": {
+            "type": "number",
+            "description": "与查询的相关性分数（search/memory 中返回）。"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectSource"
+            },
+            "description": "决策出处。"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectChange"
+            },
+            "description": "被取代的历次内容，按时间由早到晚排列。"
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectChange"
+            },
+            "description": "尚未认可的不同结论。"
+          }
+        }
+      },
+      "ProjectExperience": {
+        "type": "object",
+        "title": "Project Experience",
+        "description": "经验条目。",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "条目 ID，前缀标识类型：decision_、experience_、timeline_。"
+          },
+          "topic_id": {
+            "type": "string",
+            "description": "所属主题 ID（search/memory 中返回）。"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectTopicRef"
+            },
+            "description": "所属主题（get/memory/{memory_id} 中返回）。"
+          },
+          "space_id": {
+            "type": "string",
+            "description": "所属空间 ID。"
+          },
+          "content": {
+            "type": "string",
+            "description": "条目内容。"
+          },
+          "time": {
+            "type": "string",
+            "description": "发生时间（get/memory 中返回）。"
+          },
+          "create_time": {
+            "type": "string",
+            "description": "创建时间（search/memory 中返回）。"
+          },
+          "update_time": {
+            "type": "string",
+            "description": "最近一次更新时间。"
+          },
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "作出决定、总结经验或推进进展的成员。"
+          },
+          "relativity": {
+            "type": "number",
+            "description": "与查询的相关性分数（search/memory 中返回）。"
+          },
+          "task_intent": {
+            "type": "string",
+            "description": "经验对应的任务意图。"
+          },
+          "exp_status": {
+            "type": "string",
+            "description": "经验状态。"
+          },
+          "confidence": {
+            "type": "number",
+            "description": "置信度。"
+          },
+          "lifecycle": {
+            "type": "string",
+            "description": "生命周期状态。"
+          },
+          "card": {
+            "type": "object",
+            "description": "经验的结构化卡片。"
+          },
+          "version": {
+            "type": "integer",
+            "description": "经验版本。"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectEvidence"
+            },
+            "description": "经验证据。"
+          }
+        }
+      },
+      "ProjectTimeline": {
+        "type": "object",
+        "title": "Project Timeline",
+        "description": "演变轨迹条目，记录产出的状态变化。",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "条目 ID，前缀标识类型：decision_、experience_、timeline_。"
+          },
+          "topic_id": {
+            "type": "string",
+            "description": "所属主题 ID（search/memory 中返回）。"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectTopicRef"
+            },
+            "description": "所属主题（get/memory/{memory_id} 中返回）。"
+          },
+          "space_id": {
+            "type": "string",
+            "description": "所属空间 ID。"
+          },
+          "content": {
+            "type": "string",
+            "description": "条目内容。"
+          },
+          "time": {
+            "type": "string",
+            "description": "发生时间（get/memory 中返回）。"
+          },
+          "create_time": {
+            "type": "string",
+            "description": "创建时间（search/memory 中返回）。"
+          },
+          "update_time": {
+            "type": "string",
+            "description": "最近一次更新时间。"
+          },
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "作出决定、总结经验或推进进展的成员。"
+          },
+          "relativity": {
+            "type": "number",
+            "description": "与查询的相关性分数（search/memory 中返回）。"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectSource"
+            },
+            "description": "条目出处。"
+          }
+        }
+      },
+      "ProjectEntry": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ProjectDecision"
+          },
+          {
+            "$ref": "#/components/schemas/ProjectExperience"
+          },
+          {
+            "$ref": "#/components/schemas/ProjectTimeline"
+          }
+        ],
+        "title": "Project Entry",
+        "description": "项目记忆条目，按类型分为决策、经验与演变轨迹。"
+      },
+      "ProjectTopic": {
+        "type": "object",
+        "title": "Project Topic",
+        "description": "项目记忆主题，search/memory 中主题摘要使用 content，get/memory 中使用 topic_summary。",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "主题 ID，以 topic_ 开头。"
+          },
+          "space_id": {
+            "type": "string",
+            "description": "所属空间 ID。"
+          },
+          "topic_name": {
+            "type": "string",
+            "description": "主题名称。"
+          },
+          "topic_summary": {
+            "type": "string",
+            "description": "主题摘要（get/memory 中返回）。"
+          },
+          "topic_description": {
+            "type": "string",
+            "description": "现状：当前做法、当前进展与后续计划。"
+          },
+          "content": {
+            "type": "string",
+            "description": "主题摘要（search/memory 中返回）。"
+          },
+          "create_time": {
+            "type": "string",
+            "description": "创建时间。"
+          },
+          "update_time": {
+            "type": "string",
+            "description": "最近一次更新时间。"
+          },
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "参与该主题的成员（search/memory 中返回）。"
+          },
+          "relativity": {
+            "type": "number",
+            "description": "与查询的相关性分数（search/memory 中返回）。"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectTopicSource"
+            },
+            "description": "来源会话。"
+          },
+          "decisions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectDecision"
+            },
+            "description": "决策条目。"
+          },
+          "experiences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectExperience"
+            },
+            "description": "经验条目。"
+          },
+          "timeline": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectTimeline"
+            },
+            "description": "演变轨迹条目。"
+          }
+        }
+      },
+      "ProjectMessage": {
+        "type": "object",
+        "title": "Project Message",
+        "description": "与查询相关的消息片段。",
+        "properties": {
+          "conversation_id": {
+            "type": "string",
+            "description": "会话 ID。"
+          },
+          "message_id": {
+            "type": "string",
+            "description": "消息 ID。"
+          },
+          "content": {
+            "type": "string",
+            "description": "消息内容。"
+          },
+          "relativity": {
+            "type": "number",
+            "description": "与查询的相关性分数。"
+          }
+        }
+      },
+      "ProjectDetailList": {
+        "type": "object",
+        "title": "Project Detail List",
+        "description": "检索项目记忆的结果，仅在 include_memory_view 包含 project 时返回，没有结果时各列表为空数组。",
+        "properties": {
+          "topics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectTopic"
+            },
+            "description": "命中的项目主题。"
+          },
+          "decisions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectDecision"
+            },
+            "description": "命中的决策。"
+          },
+          "experiences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectExperience"
+            },
+            "description": "命中的经验。"
+          },
+          "timelines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectTimeline"
+            },
+            "description": "命中的演变轨迹。"
+          },
+          "episodes": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "片段，当前固定为空数组。"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectMessage"
+            },
+            "description": "命中的消息。"
+          }
+        }
+      },
+      "OpenMemGetProjectMemoryResponse": {
+        "type": "object",
+        "title": "OpenMem Get Project Memory Response",
+        "description": "读取项目记忆的结果，传 space_id 时返回 topic_detail_list，传 topic_id 时返回 entry_detail_list。",
+        "properties": {
+          "topic_detail_list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectTopic"
+            },
+            "description": "主题列表，传 space_id 时返回。"
+          },
+          "entry_detail_list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectEntry"
+            },
+            "description": "条目列表，传 topic_id 时返回。"
+          },
+          "total": {
+            "type": "integer",
+            "description": "符合条件的总数。"
+          },
+          "size": {
+            "type": "integer",
+            "description": "每页条数。"
+          },
+          "current": {
+            "type": "integer",
+            "description": "当前页码。"
+          },
+          "pages": {
+            "type": "integer",
+            "description": "总页数。"
+          }
+        }
+      },
+      "SpaceCreateRequest": {
+        "type": "object",
+        "title": "Space Create Request",
+        "required": [
+          "space_name"
+        ],
+        "properties": {
+          "space_name": {
+            "type": "string",
+            "description": "空间名称，不能为空，不要求唯一。"
+          },
+          "instructions": {
+            "type": "string",
+            "description": "项目指令，最多 10000 字，未设置时为 null。"
+          }
+        }
+      },
+      "SpaceUpdateRequest": {
+        "type": "object",
+        "title": "Space Update Request",
+        "required": [
+          "space_id"
+        ],
+        "properties": {
+          "space_id": {
+            "type": "string",
+            "description": "空间 ID。"
+          },
+          "space_name": {
+            "type": "string",
+            "description": "新的空间名称，传了不能为空，未传保持不变。"
+          },
+          "instructions": {
+            "type": "string",
+            "description": "项目指令，全文替换，最多 10000 字，传入空字符串表示清除，未传保持不变。"
+          }
+        }
+      },
+      "SpaceIdRequest": {
+        "type": "object",
+        "title": "Space ID Request",
+        "required": [
+          "space_id"
+        ],
+        "properties": {
+          "space_id": {
+            "type": "string",
+            "description": "空间 ID。"
+          }
+        }
+      },
+      "SpaceItem": {
+        "type": "object",
+        "title": "Space",
+        "properties": {
+          "space_id": {
+            "type": "string",
+            "description": "空间 ID，由 MemOS 生成。"
+          },
+          "space_name": {
+            "type": "string",
+            "description": "空间名称。"
+          },
+          "instructions": {
+            "type": "string",
+            "nullable": true,
+            "description": "项目指令，未设置时为 null。"
+          },
+          "create_time": {
+            "type": "string",
+            "description": "创建时间，ISO 8601 格式。"
+          },
+          "update_time": {
+            "type": "string",
+            "description": "最近一次更新时间，ISO 8601 格式。"
+          }
+        }
+      },
+      "SpaceListItem": {
+        "type": "object",
+        "title": "Space List Item",
+        "properties": {
+          "space_id": {
+            "type": "string",
+            "description": "空间 ID。"
+          },
+          "space_name": {
+            "type": "string",
+            "description": "空间名称。"
+          },
+          "create_time": {
+            "type": "string",
+            "description": "创建时间，ISO 8601 格式。"
+          },
+          "update_time": {
+            "type": "string",
+            "description": "最近一次更新时间，ISO 8601 格式。"
+          }
+        }
+      },
+      "SpaceResponse": {
+        "type": "object",
+        "title": "Space Response",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "接口状态码，0 表示成功。"
+          },
+          "data": {
+            "$ref": "#/components/schemas/SpaceItem"
+          },
+          "message": {
+            "type": "string",
+            "description": "接口提示信息。"
+          }
+        }
+      },
+      "SpaceListResponse": {
+        "type": "object",
+        "title": "Space List Response",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "接口状态码，0 表示成功。"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "list": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/SpaceListItem"
+                },
+                "description": "当前项目的全部空间，按创建时间倒序排列。"
+              }
+            }
+          },
+          "message": {
+            "type": "string",
+            "description": "接口提示信息。"
+          }
+        }
+      },
+      "SpaceOperationResponse": {
+        "type": "object",
+        "title": "Space Operation Response",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "接口状态码，0 表示成功。"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "success": {
+                "type": "boolean",
+                "description": "是否操作成功。"
+              }
+            }
+          },
+          "message": {
+            "type": "string",
+            "description": "接口提示信息。"
+          }
+        }
       }
     }
   }

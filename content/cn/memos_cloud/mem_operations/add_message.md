@@ -267,7 +267,7 @@ data = {
 
 ### `allow_memory_view`：控制生成的记忆种类
 
-通过 `allow_memory_view` 指定本次添加消息后允许生成的[记忆种类](/memos_cloud/introduction/memory_types)，不传时默认生成所有种类。
+通过 `allow_memory_view` 指定本次添加消息后允许生成的[记忆种类](/memos_cloud/introduction/memory_types)，不传时默认生成除 `project` 外的全部种类。
 
 如下所示，仅生成事件记忆和属性记忆，不会生成事实记忆、偏好记忆等。
 
@@ -282,6 +282,10 @@ data = {
     ]
 }
 ```
+
+::note
+项目记忆（`project`）不包含在默认种类中，须在 `allow_memory_view` 中显式传入，并同时传入 `user_id` 与 `space_ids`。写入与整理规则见[项目记忆](/cn/memos_cloud/features/project_memory)。
+::
 
 ### `custom_extract_prompt`：自定义抽取提示词
 

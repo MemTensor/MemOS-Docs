@@ -190,6 +190,10 @@ data = {
 When this field is passed, older parameters such as `include_preference`, `include_skill`, and `include_tool_memory` no longer take effect. In this case, `memory_limit_number` refers to the total number of results returned after all memory categories are merged and ranked together.
 ::
 
+::note
+To search Project Memory, include `project` explicitly in `include_memory_view` together with `user_id` and `space_ids`. Results are returned in `project_detail_list`. See [Project Memory](/memos_cloud/features/project_memory).
+::
+
 ### `filter`: precisely narrow the retrieval scope
 
 MemOS supports `filter` to narrow retrieval by tags, time, business fields, and other conditions. You can also set separate filters for user memories, knowledge base memories, and public memories.

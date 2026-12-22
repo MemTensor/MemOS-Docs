@@ -89,7 +89,13 @@ Common examples:
 
 Knowledge Base memories can participate in recall together with user memories. For example, when an employee asks "The intranet proxy does not open. Which version should I reinstall?", the knowledge base provides installation instructions, while user fact memory adds that the employee uses an Intel MacBook Pro. Combining both leads to a more accurate answer. See [Knowledge Base](/memos_cloud/features/knowledge_base).
 
-## 8. How to Generate and Use Them
+## 8. Project Memory
+
+Project Memory is organized by project space (Space). It turns members' Agent conversations into topics, where each topic corresponds to a piece of ongoing work and records a summary, current status, decisions, experiences, and a timeline. Members in the same space share one Project Memory, and any member's Agent can retrieve conclusions and latest progress established by others.
+
+Unlike personal memories stored per user, Project Memory is organized by work and does not belong to a single user or keep separate copies for each member. It fits scenarios where multiple people use different Agents to advance the same project. See [Project Memory](/en/memos_cloud/features/project_memory).
+
+## 9. How to Generate and Use Them
 
 ### Generating memories
 
@@ -99,10 +105,11 @@ Currently, MemOS generates all memory categories by default. You can use `allow_
 - Profile memories require creating a template and binding it to the user first. They are then automatically extracted and updated when messages are added.
 - Tool memories require Tool Call information with `"role": "tool"` when adding messages.
 - Knowledge Base memories require creating a knowledge base and uploading documents.
+- Project Memory requires creating a project space first, then explicitly passing `project` and `space_ids` in `allow_memory_view` when adding messages.
 
 ### Using memories
 
-When searching memories, use `include_memory_view` to control which memory categories can be retrieved. If omitted, fact memories and preference memories are recalled by default. The mapping between values is as follows:
+When searching memories, use `include_memory_view` to control which memory categories can be retrieved. If omitted, fact memories and preference memories are recalled by default; Project Memory, like Profile, must be requested explicitly. The mapping between values is as follows:
 
 | Memory Category | Value |
 | --- | --- |
@@ -112,6 +119,7 @@ When searching memories, use `include_memory_view` to control which memory categ
 | Event Memory | `event` |
 | Skill Memory | `skill` |
 | Tool Memory | `tool_memory` |
+| Project Memory | `project` |
 
 For Knowledge Base memories, pass `knowledgebase_ids` when searching to specify which knowledge bases participate in recall. Example usage:
 
@@ -129,7 +137,7 @@ For the full field list, request format, and response format, see the [Search Me
 
 ::
 
-## 9. Start Using Directly
+## 10. Start Using Directly
 
 ::card-group
   :::card

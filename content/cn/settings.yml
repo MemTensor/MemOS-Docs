@@ -41,6 +41,7 @@ nav:
       - "(ri:group-line) 群聊": memos_cloud/features/group_chat.md
       - "(ri:tools-line) 工具记忆": memos_cloud/features/tool_calling.md
       - "(ri:image-add-line) 多模态支持": memos_cloud/features/multimodal.md
+      - "(ri:folder-3-line) 项目记忆": memos_cloud/features/project_memory.md
 
     - "(ri:question-line) 支持与问题排查":
       - "(ri:question-line) 云服务 FAQs": memos_cloud/support/faq.md
@@ -128,6 +129,13 @@ nav:
       - "(ri:delete-bin-line) Delete Memory": api_docs/core/delete_memory.md
       - "(ri:edit-line) Update Memory": api_docs/core/update_memory.md
       - "(ri:feedback-line) Add Feedback": api_docs/message/add_feedback.md
+
+    - "(ri:folder-3-line) 项目记忆":
+      - "(ri:add-box-line) Create Space": api_docs/project_memory/create_space.md
+      - "(ri:edit-line) Update Space": api_docs/project_memory/update_space.md
+      - "(ri:file-search-line) Get Space": api_docs/project_memory/get_space.md
+      - "(ri:file-list-line) List Spaces": api_docs/project_memory/list_space.md
+      - "(ri:delete-bin-line) Delete Space": api_docs/project_memory/delete_space.md
 
     - "(ri:node-tree) 属性记忆":
       - "(ri:add-box-line) Add Profile Template": api_docs/core/add_profile_template.md
