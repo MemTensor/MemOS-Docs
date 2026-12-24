@@ -1,4 +1,36 @@
 versions:
+  - name: v2.0.39
+    date: '2026-12-18'
+    products:
+      cloud:
+        Bug Fixes:
+          - type: Cloud service
+            changedInfo:
+              - Fixed an issue where long text exceeding the Embedding model input limit could be written successfully without generating vectors, preventing recall through semantic retrieval.
+              - Fixed duplicate storage of source messages within the same memory window after long text was chunked.
+              - Fixed URL loss or abnormal placeholders during text chunking.
+              - Fixed an issue where memory extraction failed when a large model returned invalid JSON, but the synchronous write API still returned success.
+              - Fixed an issue where the original fast memory could be incorrectly cleaned up when asynchronous memory extraction failed.
+              - Fixed a format validation error when reading historical memory info metadata stored as a JSON string.
+              - Fixed an issue where shared metadata could be modified during memory retrieval result sorting, causing retrieval results to affect each other.
+              - Fixed inaccurate total memory counts in working memory replacement logs.
+      opensource:
+        New Features:
+          - type: Open-source project
+            changedInfo:
+              - Added Dream memory lifecycle management.
+        Improvements:
+          - type: Open-source project
+            changedInfo:
+              - Improved vector reads during memory retrieval by changing per-item queries to batch queries, reducing database accesses.
+              - Improved concurrent PostgreSQL memory updates to reduce the risk of metadata overwrites.
+        Bug Fixes:
+          - type: Open-source project
+            changedInfo:
+              - Fixed graph-structure reorganization only processing the default tenant, and supported optimizing memory structures tenant by tenant.
+              - Fixed residual associated vectors after memory deletion that could still be retrieved.
+              - Fixed memory content loss during reranking when the source field was missing.
+              - Added support for returning errors and retrying when vector deletion fails.
   - name: v2.0.38
     date: '2026-10-29'
     products:
