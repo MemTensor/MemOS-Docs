@@ -1,6 +1,7 @@
 ---
 title: Integrate into Your App
 desc: Configure a MemOS Cloud account and create your first memory in five minutes.
+seoDescription: Get an API key, add MemOS Cloud to your existing AI application, and write and retrieve your first memory.
 ---
 
 

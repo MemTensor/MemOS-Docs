@@ -1,5 +1,6 @@
 ---
 title: Overview
+seoDescription: Learn how to authenticate MemOS API requests and use the main endpoints to write and search memories.
 ---
 
 ## 1. Interface Introduction

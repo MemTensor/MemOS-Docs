@@ -9,9 +9,7 @@ const { docsCanonicalOrigin, env } = useRuntimeConfig().public
 const llmsPath = computed(() => docsIntegrated ? localize('/llms.txt') : '/llms.txt')
 const llmsFullPath = computed(() => docsIntegrated ? localize('/llms-full.txt') : '/llms-full.txt')
 
-const { locale, defaultLocale } = useI18n()
-const switchLocalePath = useSwitchLocalePath()
-const normalizedPath = computed(() => docsIntegrated ? localeFreePath(route.path) : switchLocalePath(defaultLocale))
+const { locale } = useI18n()
 const contentNavigation = useContentNavigation(locale)
 
 const searchNavigation = computed(() => {
@@ -188,16 +186,16 @@ useHead(() => ({
   }
 }))
 
-function showContentNavigation() {
-  const path = normalizedPath.value
+function showContentNavigation(pagePath: string) {
+  const path = localeFreePath(pagePath)
   return path !== '/'
-    && !isApiPage()
+    && !isApiPage(pagePath)
     && !path.includes('changelog')
     && !path.includes('/dashboard/api')
 }
 
-function isApiPage() {
-  const path = normalizePath(legacyPath(route.path))
+function isApiPage(pagePath = route.path) {
+  const path = normalizePath(legacyPath(pagePath))
   return path.startsWith('/docs/api')
     || path.startsWith('/cn/docs/api')
     || path.startsWith('/api-reference')
@@ -223,17 +221,15 @@ provide('navigation', filteredNavigation)
       >
         <AppHeader v-if="!isApiPage()" />
 
-        <!-- Document pages -->
-        <template v-if="showContentNavigation()">
-          <UMain>
-            <NuxtPage />
+        <NuxtPage v-slot="{ Component, route: pageRoute }">
+          <UMain v-if="showContentNavigation(pageRoute.path)">
+            <component :is="Component" />
           </UMain>
-        </template>
-
-        <!-- Changelog page -->
-        <template v-if="!showContentNavigation()">
-          <NuxtPage />
-        </template>
+          <component
+            :is="Component"
+            v-else
+          />
+        </NuxtPage>
       </div>
     </NuxtLayout>
 

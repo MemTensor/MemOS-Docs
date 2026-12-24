@@ -1,6 +1,7 @@
 ---
 title: "Installation Guide"
 desc: "Complete installation guide for MemOS."
+seoDescription: Install open-source MemOS with Docker or locally, then start the memory API service.
 ---
 
 
