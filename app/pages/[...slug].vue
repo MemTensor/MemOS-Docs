@@ -4,6 +4,7 @@ import DocsProseCard from '~/components/DocsProseCard.vue'
 import DocsProseNote from '~/components/DocsProseNote.vue'
 import type { ContentNavigationItem } from '@nuxt/content'
 import type { FlatPathProps } from '~/utils/openapi'
+import { conciseDocDescription, firstDocParagraph, plainDocDescription } from '~/utils/doc-description'
 
 const route = useRoute()
 const { toc } = useAppConfig()
@@ -34,13 +35,14 @@ const { data: page } = await useAsyncData(
 
 // OpenAPI integration
 const apiData = shallowRef<FlatPathProps | undefined>(undefined)
-if (page.value?.meta?.['openapi']) {
+const openApiOperation = page.value?.meta?.['openapi']
+const openApiLocale = locale.value
+if (typeof openApiOperation === 'string') {
   const { getOpenApi, paths } = useOpenApi('dashboardApi', 'dashboard/api')
   provide('collectionName', 'dashboardApi')
   await getOpenApi()
 
-  const openapi = page.value.meta['openapi'] as string
-  const [method, path] = openapi.split(' ')
+  const [method, path] = openApiOperation.split(' ')
 
   if (method && path) {
     apiData.value = paths.value.find(p => p.path === path && p.method.toLowerCase() === method.toLowerCase()) as unknown as FlatPathProps
@@ -117,7 +119,18 @@ const links = computed(() => {
 useHead(() => ({
   title: page.value?.seoTitle ?? page.value?.title,
   meta: [
-    { name: 'description', content: page.value?.seoDescription ?? page.value?.description }
+    {
+      name: 'description',
+      content: page.value?.seoDescription?.trim() || conciseDocDescription(
+        plainDocDescription(page.value?.description) ||
+        plainDocDescription(page.value?.desc) ||
+        plainDocDescription(page.value?.lead) ||
+        (locale.value === openApiLocale && page.value?.meta?.['openapi'] === openApiOperation
+          ? plainDocDescription(apiData.value?.description)
+          : undefined) ||
+        firstDocParagraph(page.value?.body?.value)
+      )
+    }
   ]
 }))
 </script>

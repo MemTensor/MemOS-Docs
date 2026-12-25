@@ -1,5 +1,6 @@
 ---
 title: Build a Memory-Enhanced Knowledge Base Q&A Assistant
+seoDescription: "Combine long-term memory with knowledge base retrieval so a Q&A assistant can tailor answers to each user’s context."
 desc: Combine long-term memory with a knowledge base to move beyond “one-size-fits-all” retrieval results—deliver personalized, more accurate answers based on each user’s background and preferences, and turn your knowledge base into a consultant that truly understands you.
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: Coze Plugin Tools
+seoDescription: "Connect a Coze Agent to the MemOS Cloud API through the published plugin to add long-term memory without writing code."
 desc: Published plugin tools directly access the MemOS cloud service API, quickly adding long-term memory capabilities to your Agent, making conversations more considerate and continuous.
 ---
 ## 1. Plugin Listing Information

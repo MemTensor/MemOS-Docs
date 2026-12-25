@@ -1,5 +1,6 @@
 ---
 title: 网络问题解决方案
+seoDescription: "排查 MemOS 开发中的模型下载和依赖安装问题，了解 Hugging Face 镜像、ModelScope 与 Poetry 的配置方法。"
 desc: 以下是一些在开发过程中可能遇到的网络问题的应对方案。
 ---
 

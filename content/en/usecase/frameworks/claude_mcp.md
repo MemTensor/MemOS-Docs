@@ -1,5 +1,6 @@
 ---
 title: Claude MCP
+seoDescription: "Connect Claude Desktop to MemOS Cloud through MCP so Claude can retrieve and save user memories during conversations."
 ---
 
 ## 1. Configure MCP and MemOS Cloud

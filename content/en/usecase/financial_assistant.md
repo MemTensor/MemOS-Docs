@@ -1,5 +1,6 @@
 ---
 title: Let the Financial Assistant Understand Customer Preferences Behind Behaviors
+seoDescription: "Use MemOS to retain customer interactions and infer investment preferences for a more personalized financial assistant."
 desc: With MemOS, user operations and conversational behaviors are abstracted into "memories," enabling the identification and extraction of underlying investment preferences to deliver more personalized services.
 ---
 

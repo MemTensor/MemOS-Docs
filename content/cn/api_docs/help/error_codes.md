@@ -1,5 +1,6 @@
 ---
 title: 错误码
+seoDescription: "查阅 MemOS Cloud API 错误码、错误含义和建议处理方法，排查参数、认证与调用问题。"
 ---
 
 | 错误码 | 含义 | 推荐解决方法 |

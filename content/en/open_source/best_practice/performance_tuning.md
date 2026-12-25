@@ -1,5 +1,6 @@
 ---
 title: Performance Tuning
+seoDescription: "Tune MemOS performance by adjusting embeddings, inference settings, memory capacity limits, and batch processing."
 ---
 
 ## Embedding Optimization

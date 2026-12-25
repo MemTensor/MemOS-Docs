@@ -1,5 +1,6 @@
 ---
 title: Network Workarounds
+seoDescription: "Troubleshoot model downloads and dependency installation during MemOS development using Hugging Face mirrors, ModelScope, and Poetry settings."
 desc: Here are some solutions to address the network issues you may encounter during developing.
 ---
 

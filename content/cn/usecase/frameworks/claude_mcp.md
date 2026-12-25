@@ -1,5 +1,6 @@
 ---
 title: Claude MCP
+seoDescription: "在 Claude Desktop 中通过 MCP 连接 MemOS Cloud，让 Claude 在对话中检索并保存用户记忆。"
 ---
 
 

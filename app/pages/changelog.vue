@@ -12,7 +12,10 @@ import {
 
 const { t, locale } = useI18n()
 
-useHead({ title: () => t('changelog.title', '更新日志') })
+useHead(() => ({
+  title: t('changelog.title', '更新日志'),
+  meta: [{ name: 'description', content: t('changelog.seoDescription') }]
+}))
 
 const { data: releasesData } = await useAsyncData('releases', () => import('../../content/releases.json').then(m => m.default))
 const { data: enChangelogData } = await useAsyncData('changelog-en', () => import('../../content/en/changelog.yml').then(m => m.default))

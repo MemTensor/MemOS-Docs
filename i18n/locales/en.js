@@ -97,6 +97,7 @@ export default {
   },
   changelog: {
     title: 'Changelog',
+    seoDescription: 'Read release notes for MemOS Cloud, its documentation, Playground, plugins, MCP, and open-source releases.',
     description: 'All notable changes to MemOS will be documented here',
     releaseNotes: 'Release Notes',
     productLines: {

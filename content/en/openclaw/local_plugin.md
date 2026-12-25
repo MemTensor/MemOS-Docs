@@ -1,5 +1,6 @@
 ---
 title: Local Plugin
+seoDescription: "Set up the MemOS Local Plugin for OpenClaw, Hermes Agent, or DeepSeek Harness to use local memory, retrieval, and learned skills."
 desc: Use @memtensor/memos-local-plugin to bring local-first long-term memory, three-tier retrieval, skill crystallization, and an observable management panel to OpenClaw, Hermes Agent, and DeepSeek Harness.
 ---
 
