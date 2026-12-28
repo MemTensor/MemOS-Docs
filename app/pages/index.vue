@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { getBlogLandingPath } from '~/utils'
-
 interface ItemProps {
   title: string
   description: string
@@ -15,20 +13,28 @@ const { t, rt, tm, locale } = useI18n()
 const localePath = useLocalePath()
 const localeItems = computed(() => tm('homepage.items') as ItemProps[])
 
+if (import.meta.prerender && locale.value === 'en') {
+  // These pages must be generated even when no homepage link points to them.
+  const navigation = useContentNavigation(locale)
+  const useCaseRoutes = flattenNavigation(navigation.value)
+    .map(item => item.path)
+    .filter((path): path is string => path?.startsWith('/usecase/') === true)
+  prerenderRoutes(useCaseRoutes)
+}
+
 useHead({ title: () => t('homepage.title') })
-const rawItems = computed<HomeRouteItem[]>(() => [
+const rawItems: HomeRouteItem[] = [
   { to: '/memos_cloud/introduction/mem_production', icon: 'i-ri-brain-line' },
   { to: '/memos_cloud/getting_started/quick_start', icon: 'i-ri-file-cloud-fill' },
   { to: '/open_source/getting_started/installation', icon: 'i-ri-open-source-fill' },
-  { to: getBlogLandingPath(locale.value), icon: 'i-ri-article-fill' },
   { to: '/mcp_agent/overview', icon: 'material-symbols:switch-access-3' },
   { to: '/api_docs/start/overview', icon: 'ant-design:api-filled' }
-])
+]
 const items = computed(() => localeItems.value.map((item, index) => ({
   title: rt(item.title),
   description: rt(item.description),
-  ...rawItems.value[index],
-  to: localePath(rawItems.value[index]?.to || '/')
+  ...rawItems[index],
+  to: localePath(rawItems[index]?.to || '/')
 })))
 </script>
 

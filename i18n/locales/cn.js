@@ -13,7 +13,6 @@ export default {
       agentFramework: 'Agent框架支持',
       apiDocs: 'API接口文档',
       tutorials: '技术教程',
-      blog: '博客',
       changelog: '更新日志'
     },
     community: {
@@ -79,10 +78,6 @@ export default {
       {
         title: 'MemOS 开源项目',
         description: '自托管开源记忆方案，私有部署、安全可控，支持自由定制与深度扩展。'
-      },
-      {
-        title: '博客',
-        description: '围绕 Agent 长期记忆的思考与实践，涵盖架构、治理与工程细节。'
       },
       {
         title: 'Agent框架支持',

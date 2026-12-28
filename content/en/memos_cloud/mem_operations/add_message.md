@@ -209,7 +209,7 @@ During later retrieval, you can pass `"agent_id":"health_assistant"` in the `fil
 
 #### Create Memory for the Agent
 
-If [Create Independent Memory for an Agent](/memos_cloud/introduction/isolation_filters#create-independent-memory-for-an-agent) is enabled, MemOS not only extracts memories for the user, but also generates a separate memory for the Agent under that `agent_id`. This gives the Agent its own long-term memory, while still supporting simultaneous conversations and memory for multiple users.
+If [Create Independent Memory for an Agent](/memos_cloud/introduction/isolation_filters#create-independent-memory-for-an-agent-new) is enabled, MemOS not only extracts memories for the user, but also generates a separate memory for the Agent under that `agent_id`. This gives the Agent its own long-term memory, while still supporting simultaneous conversations and memory for multiple users.
 
 ### `tags`: classify memories semantically
 

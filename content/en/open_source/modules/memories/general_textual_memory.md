@@ -126,16 +126,18 @@ m.dump("tmp/mem")
 m.load("tmp/mem")
 ```
 
-::note
-**Extension: Internet Retrieval**<br>
-GeneralTextMemory can be combined with Internet Retrieval to extract content from web pages and add to memory.<br>
-View example: [Retrieve Memories from the Internet](./tree_textual_memory#retrieve-memories-from-the-internet-optional)
-::
+## Extension: Internet Retrieval
 
 ::note
-**Advanced: Using MultiModal Reader**<br>
+GeneralTextMemory can be combined with Internet Retrieval to extract content from web pages and add to memory.<br>
+View example: [Retrieve Memories from the Internet](/open_source/modules/memories/tree_textual_memory#retrieve-memories-from-the-internet-optional)
+::
+
+## Advanced: Using MultiModal Reader
+
+::note
 For processing images, URLs, or files within conversations, see the comprehensive MultiModal Reader examples.<br>
-View documentation: [Using MultiModalStructMemReader](./tree_textual_memory#using-multimodalstructmemreader-advanced)
+View documentation: [Using MultiModalStructMemReader](/open_source/modules/memories/tree_textual_memory#using-multimodalstructmemreader-advanced)
 ::
 
 ## Developer Notes

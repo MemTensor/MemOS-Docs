@@ -228,7 +228,7 @@ print(f"✓ Added {len(memories)} memories")
 ::note
 **Advanced: Using MultiModal Reader**<br>
 If you need to process multimodal content such as images, URLs, or files, use `MultiModalStructMemReader`.<br>
-View complete example: [Using MultiModalStructMemReader (Advanced)](./tree_textual_memory#using-multimodalstructmemreader-advanced)
+View complete example: [Using MultiModalStructMemReader (Advanced)](/open_source/modules/memories/tree_textual_memory#using-multimodalstructmemreader-advanced)
 ::
 
 ::
@@ -322,7 +322,7 @@ if memories:
 ::note
 **Extension: Internet Retrieval**<br>
 NaiveTextMemory focuses on local memory management. For retrieving information from the internet and adding it to your memory store, see:<br>
-[Retrieve Memories from the Internet (Optional)](./tree_textual_memory#retrieve-memories-from-the-internet-optional)
+[Retrieve Memories from the Internet (Optional)](/open_source/modules/memories/tree_textual_memory#retrieve-memories-from-the-internet-optional)
 ::
 
 ### File Storage

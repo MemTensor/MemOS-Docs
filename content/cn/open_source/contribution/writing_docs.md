@@ -415,7 +415,7 @@ target: _blank
     ---
     icon: ri:play-line
     title: 最简Pipeline 
-    to: /open_source/getting_started/examples#example-1-minimal-pipeline
+    to: /cn/open_source/getting_started/examples#示例-1最简pipeline
     ---
     最小可用Pipeline  — 添加、搜索、更新和导出明文记忆。
     ::::
@@ -423,8 +423,8 @@ target: _blank
     ::::card
     ---
     icon: ri:tree-line
-    title: 仅 TreeTextMemory
-    to: /open_source/getting_started/examples#example-2-treetextmemory-only
+    title: 仅使用 TreeTextMemory
+    to: /cn/open_source/modules/memories/tree_textual_memory#完整代码示例
     ---
     使用基于 Neo4j 的分层记忆，构建结构化、多跳的知识图谱。
     ::::
@@ -432,8 +432,8 @@ target: _blank
     ::::card
     ---
     icon: ri:database-2-line
-    title: 仅 KVCacheMemory
-    to: /open_source/getting_started/examples#example-3-kvcachememory-only
+    title: 仅使用 KVCacheMemory
+    to: /cn/open_source/getting_started/examples#示例-4仅-kvcachememory
     ---
     通过短期 KV cache加速会话，实现快速上下文注入。
     ::::
@@ -441,8 +441,8 @@ target: _blank
     ::::card
     ---
     icon: hugeicons:share-07
-    title: 混合 TreeText + KVCache
-    to: /open_source/getting_started/examples#example-4-hybrid
+    title: 混合使用 TreeText 和 KVCache（英文示例）
+    to: /open_source/getting_started/examples#example-5-hybrid
     ---
     在单一 MemCube 中结合可解释的图记忆与快速 KV cache。
     ::::
@@ -456,7 +456,7 @@ target: _blank
 ---
 icon: ri:play-line
 title: 最简Pipeline 示例
-to: /open_source/getting_started/examples#example-1-minimal-pipeline
+to: /cn/open_source/getting_started/examples#示例-1最简pipeline
 ---
 最小可运行的Pipeline 示例——添加、搜索、更新及导出明文记忆。
 :::
@@ -465,7 +465,7 @@ to: /open_source/getting_started/examples#example-1-minimal-pipeline
 ---
 icon: ri:tree-line
 title: 仅使用 TreeTextMemory
-to: /open_source/getting_started/examples#example-2-treetextmemory-only
+to: /cn/open_source/modules/memories/tree_textual_memory#完整代码示例
 ---
 使用基于 Neo4j 的层级记忆构建结构化的多跳知识图谱。
 :::
@@ -474,7 +474,7 @@ to: /open_source/getting_started/examples#example-2-treetextmemory-only
 ---
 icon: ri:database-2-line
 title: 仅使用 KVCacheMemory
-to: /open_source/getting_started/examples#example-3-kvcachememory-only
+to: /cn/open_source/getting_started/examples#示例-4仅-kvcachememory
 ---
 通过短期KV cache加速会话，实现快速上下文注入。
 :::
@@ -482,8 +482,8 @@ to: /open_source/getting_started/examples#example-3-kvcachememory-only
 :::card
 ---
 icon: hugeicons:share-07
-title: 混合使用 TreeText 和 KVCache
-to: /open_source/getting_started/examples#example-4-hybrid
+title: 混合使用 TreeText 和 KVCache（英文示例）
+to: /open_source/getting_started/examples#example-5-hybrid
 ---
 在单一 MemCube 中结合可解释的图记忆与高速KV cache。
 :::

@@ -30,7 +30,7 @@ Personality Tags
 ```
 
 :::note
-Profile can also be bound to an AI Agent to maintain a stable persona for that Agent. After enabling [Create Independent Memory for an Agent](/memos_cloud/introduction/isolation_filters#create-independent-memory-for-an-agent), each Agent gets its own Profile.
+Profile can also be bound to an AI Agent to maintain a stable persona for that Agent. After enabling [Create Independent Memory for an Agent](/memos_cloud/introduction/isolation_filters#create-independent-memory-for-an-agent-new), each Agent gets its own Profile.
 
 :::
 
@@ -41,7 +41,7 @@ Profile can also be bound to an AI Agent to maintain a stable persona for that A
 - **Attribute**: a specific field in an instance, such as relationship, interests, communication style, or anniversaries.
 - **Value (`value`)**: the value of a field in an instance. When messages are added, MemOS updates the corresponding field value based on the message content.
 - **Algorithm-updatable flag (`algorithm_updatable`)**: controls whether a field can be automatically updated by the algorithm.
-- **Subject (`user_id`/`agent_id`)**: each user has their own Profile instance. After enabling [Create Independent Memory for an Agent](/memos_cloud/introduction/isolation_filters#create-independent-memory-for-an-agent), you can also create Profile instances for Agents.
+- **Subject (`user_id`/`agent_id`)**: each user has their own Profile instance. After enabling [Create Independent Memory for an Agent](/memos_cloud/introduction/isolation_filters#create-independent-memory-for-an-agent-new), you can also create Profile instances for Agents.
 
 ## 3. How It Works
 

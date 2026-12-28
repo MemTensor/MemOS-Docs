@@ -18,7 +18,7 @@ desc: "Congratulations - you've mastered the Quick Start and built your first wo
   ---
   icon: ri:tree-line
   title: Adding and retrieving multiple information sources
-  to: /open_source/getting_started/examples#example-2-multi-modal
+  to: /open_source/getting_started/examples#example-2-adding-and-retrieving-multi-source-memories
   ---
   Adding multi-source messages—including text, images, files, and tool calls—into memory and enabling their retrieval.
   :::
@@ -27,7 +27,7 @@ desc: "Congratulations - you've mastered the Quick Start and built your first wo
   ---
   icon: ri:apps-line
   title: Multi-Cube addition and retrieval
-  to: /open_source/getting_started/examples#example-3-multi-cube
+  to: /open_source/getting_started/examples#example-3-multi-cube-addition-and-retrieval
   ---
   Add different memories to different Cubes and retrieve them simultaneously during a search.
   :::

@@ -24,7 +24,7 @@ desc: >
     - [Search Memories](#search-memories)
     - [Retrieve Memories from the Internet (Optional)](#retrieve-memories-from-the-internet-optional)
     - [Replace Working Memory](#replace-working-memory)
-    - [Backup & Restore](#backup--restore)
+    - [Backup & Restore](#backup-restore)
     - [Full Code Example](#full-code-example)
 - [Why Choose TreeTextMemory](#why-choose-treetextmemory)
 - [What’s Next](#whats-next)

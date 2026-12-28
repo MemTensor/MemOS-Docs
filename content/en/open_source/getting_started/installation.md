@@ -326,7 +326,7 @@ touch .env
 
 2. .env contents
 Please refer to the Docker installation for quick configuration[env configuration](/open_source/getting_started/installation#from-docker)
-For detailed .env configuration, please refer to [env configuration](/open_source/getting_started/rest_api_server/#local-deployment)
+For detailed .env configuration, please refer to [env configuration](/open_source/getting_started/rest_api_server/#run-locally)
 
 ::note
 **Please Note**<br>

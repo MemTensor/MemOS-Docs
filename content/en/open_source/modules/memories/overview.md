@@ -244,7 +244,7 @@ Supported in TreeTextMemory for processing:
 - 📄 Local files (PDF, DOCX, TXT, Markdown)
 - 🔀 Mixed mode (text+images+URLs)
 
-👉 [View Examples](./tree_textual_memory#using-multimodalstructmemreader-advanced)
+👉 [View Examples](/open_source/modules/memories/tree_textual_memory#using-multimodalstructmemreader-advanced)
 
 ### Internet Retrieval
 Fetch real-time information from the web and add to memory:
@@ -252,7 +252,7 @@ Fetch real-time information from the web and add to memory:
 - 🌍 Google search
 - 🔎 Bing search
 
-👉 [View Examples](./tree_textual_memory#retrieve-memories-from-the-internet-optional)
+👉 [View Examples](/open_source/modules/memories/tree_textual_memory#retrieve-memories-from-the-internet-optional)
 
 ---
 
