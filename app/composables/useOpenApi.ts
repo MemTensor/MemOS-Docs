@@ -47,7 +47,7 @@ const useOpenApi = (collectionName: keyof Collections = 'openapi', parentPath: s
         if (item) {
           singleItems.push({
             title: (item.summary as string) || '',
-            path: item.routePath,
+            path: docsIntegrated ? localize(item.routePath) : item.routePath,
             method: item.method as 'get' | 'post' | 'put' | 'delete'
           })
         }
@@ -58,7 +58,7 @@ const useOpenApi = (collectionName: keyof Collections = 'openapi', parentPath: s
           children: groupItems
             .map(p => ({
               title: (p.summary as string) || '',
-              path: p.routePath,
+              path: docsIntegrated ? localize(p.routePath) : p.routePath,
               method: p.method as 'get' | 'post' | 'put' | 'delete'
             }))
         })
@@ -69,6 +69,7 @@ const useOpenApi = (collectionName: keyof Collections = 'openapi', parentPath: s
   })
 
   const route = useRoute()
+  const { docsIntegrated, localize, legacyPath } = useDocsPaths()
 
   function _getOasInstance() {
     const storeKey = `${collectionName}-${locale.value}`
@@ -95,7 +96,7 @@ const useOpenApi = (collectionName: keyof Collections = 'openapi', parentPath: s
     let doc
 
     if (collectionName === 'dashboardApi') {
-      const targetPath = route.path.startsWith('/cn')
+      const targetPath = legacyPath(route.path).startsWith('/cn')
         ? 'cn/api_docs/api'
         : 'en/api_docs/api'
 
@@ -128,13 +129,13 @@ const useOpenApi = (collectionName: keyof Collections = 'openapi', parentPath: s
   }
 
   function getApiByRoute(route: RouteLocation): OasRoutePath | undefined {
-    let normalizedPath = route.path.replace(/^\/cn/, '').replace(/\/$/, '') || '/'
+    let normalizedPath = legacyPath(route.path).replace(/^\/cn/, '').replace(/\/$/, '') || '/'
     normalizedPath = normalizedPath.split('-').map(s => s.toLowerCase()).join('-')
     return paths.value.find(path => path.routePath === normalizedPath)
   }
 
   function getCurrentRouteIndex(route: RouteLocation): number {
-    let normalizedPath = route.path.replace(/^\/cn/, '').replace(/\/$/, '') || '/'
+    let normalizedPath = legacyPath(route.path).replace(/^\/cn/, '').replace(/\/$/, '') || '/'
     normalizedPath = normalizedPath.split('-').map(s => s.toLowerCase()).join('-')
     return paths.value.findIndex(path => path.routePath === normalizedPath)
   }

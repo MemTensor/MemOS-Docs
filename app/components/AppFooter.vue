@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { checkIsMobile } from '@/utils/index'
+import { memosDocsOrigins } from '~~/shared/docs-routing.mjs'
 
 interface SocialLink {
   icon: string
@@ -35,7 +36,9 @@ const socialData: SocialLink[] = [
 ]
 
 const { t, locale } = useI18n()
-const localePath = useLocalePath()
+const { localize: localePath } = useDocsPaths()
+const { homeDomain } = useRuntimeConfig().public
+const companyUrl = homeDomain === memosDocsOrigins.pre ? 'https://pre.memtensor.com/' : 'https://memtensor.com/'
 const isMobile = ref(Boolean(checkIsMobile()))
 const columns = computed(() => [
   {
@@ -82,7 +85,7 @@ const columns = computed(() => [
       // },
       {
         label: t('footer.pricing'),
-        to: useHomeUrl('/pricing', locale.value),
+        to: useHomeUrl('/pricing/', locale.value),
         target: '_blank'
       }
     ]
@@ -92,13 +95,13 @@ const columns = computed(() => [
     children: [
       {
         label: t('footer.memtensor'),
-        to: 'https://www.memtensor.com.cn/',
+        to: companyUrl,
         target: '_blank'
       },
       ...(!isMobile.value
         ? [{
             label: t('footer.openmem'),
-            to: useOpenMemUrl(),
+            to: useOpenMemUrl(locale.value),
             target: '_blank'
           }]
         : []),
@@ -108,7 +111,9 @@ const columns = computed(() => [
       },
       {
         label: t('footer.joinUs'),
-        to: 'https://www.memtensor.com.cn/h-col-250.html',
+        to: locale.value === 'cn'
+          ? 'https://app.mokahr.com/social-recruitment/memtensor/182130?locale=zh-CN#/'
+          : 'https://app.mokahr.com/social-recruitment/memtensor/182130#/',
         target: '_blank',
         trailingIcon: false
       },

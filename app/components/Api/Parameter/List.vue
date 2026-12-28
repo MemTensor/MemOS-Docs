@@ -7,6 +7,8 @@ defineProps<{
 defineOptions({
   inheritAttrs: false
 })
+
+const { localizeHtmlLinks } = useDocsPaths()
 </script>
 
 <template>
@@ -29,7 +31,7 @@ defineOptions({
             <p
               v-if="param.description"
               class="whitespace-pre-line text-gray-600 dark:text-gray-400 text-sm"
-              v-html="param.description"
+              v-html="localizeHtmlLinks(param.description)"
             />
             <div
               v-if="(param.schema as SchemaObject)?.enum && (param.schema as SchemaObject)?.enum?.length"

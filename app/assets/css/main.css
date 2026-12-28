@@ -237,8 +237,8 @@ html.dark .doc-sidebar-nav {
 }
 
 /* 博客使用完整标题，桌面侧栏和移动导航都允许长标题换行。 */
-.doc-sidebar-nav a[href*="/usecase/blog/"] .truncate,
-.doc-header-nav a[href*="/usecase/blog/"] .truncate {
+:is(.doc-sidebar-nav, .doc-header-nav)
+  a:is([href^="https://memtensor.com/blogs/"], [href^="https://memtensor.com/en/blogs/"]) .truncate {
   white-space: normal;
   overflow: visible;
   text-overflow: clip;

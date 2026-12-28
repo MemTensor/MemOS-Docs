@@ -60,7 +60,8 @@ export default {
     wechatGroup: '微信交流群'
   },
   homepage: {
-    title: '别让你的 AI 再忘来忘去，用 MemOS',
+    title: 'MemOS 文档｜快速接入、API 参考与开源部署 · 记忆张量',
+    seoDescription: '查阅 MemOS Cloud 快速接入、API 参考和开源版部署指南，完成记忆写入与检索。',
     titlePrefix: '别让你的 AI 再忘来忘去，用',
     titleSuffix: '',
     description: '提供从上手入门到生产部署的一切指南，帮你最短时间集成 MemOS',
@@ -91,6 +92,7 @@ export default {
   },
   changelog: {
     title: '更新日志',
+    seoDescription: '查看 MemOS 云服务、文档、Playground、插件、MCP 与开源版本的发布说明和变更。',
     description: '所有值得注意的更新和改进都将记录在这里',
     releaseNotes: '发版说明',
     productLines: {

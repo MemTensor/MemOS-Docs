@@ -10,7 +10,7 @@ interface HomeRouteItem {
 }
 
 const { t, rt, tm, locale } = useI18n()
-const localePath = useLocalePath()
+const { localize: localePath } = useDocsPaths()
 const localeItems = computed(() => tm('homepage.items') as ItemProps[])
 
 if (import.meta.prerender && locale.value === 'en') {
@@ -22,7 +22,10 @@ if (import.meta.prerender && locale.value === 'en') {
   prerenderRoutes(useCaseRoutes)
 }
 
-useHead({ title: () => t('homepage.title') })
+useHead(() => ({
+  title: t('homepage.title'),
+  meta: [{ name: 'description', content: t('homepage.seoDescription') }]
+}))
 const rawItems: HomeRouteItem[] = [
   { to: '/memos_cloud/introduction/mem_production', icon: 'i-ri-brain-line' },
   { to: '/memos_cloud/getting_started/quick_start', icon: 'i-ri-file-cloud-fill' },

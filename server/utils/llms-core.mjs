@@ -1,6 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import yaml from 'js-yaml'
+import { getMemosDocLanguageVersions, legacyDocsOrigin, localizeMemosDashboardLinks, localizeMemosExportLinks, localizeMemosMarkdownLinks, memosBlogUrl, memosDashboardOrigin, memosDocPath, memosDocsDirectories, memosProductOrigin } from '../../shared/docs-routing.mjs'
 import { fileURLToPath } from 'url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -137,9 +138,9 @@ function walkNavItems(items, localePrefix, contentRoot, dashboardApiSpec, restAp
   return { entries, groups }
 }
 
-export function parseSettingsNav(locale) {
+export function parseSettingsNav(locale, integrated = false) {
   const isCn = locale === 'cn'
-  const localePrefix = isCn ? '/cn' : ''
+  const localePrefix = integrated ? '/' + memosDocsDirectories[locale] : isCn ? '/cn' : ''
   const settingsPath = path.join(repoRoot, 'content', locale, 'settings.yml')
   const contentRoot = path.join(repoRoot, 'content', locale)
   const dashboardApiSpec = loadJson(path.join(contentRoot, 'api_docs', 'api.json'))
@@ -170,32 +171,35 @@ function flattenEntries(sections) {
 
 // --- Rendering ---
 
-function renderEntryLine(entry) {
-  let line = `- [${entry.title}](${entry.url})`
+function renderEntryLine(entry, url, localizeDescription) {
+  let line = `- [${entry.title}](${url})`
   if (entry.kind === 'api-doc' || entry.kind === 'api-reference') {
     line += ` \`${entry.method} ${entry.apiPath}\``
   }
-  if (entry.desc) line += `: ${entry.desc.replace(/\s+/g, ' ').slice(0, 200).trim()}`
+  if (entry.desc) {
+    const description = entry.desc.replace(/\s+/g, ' ').slice(0, 200).trim()
+    line += `: ${localizeDescription(description)}`
+  }
   return line
 }
 
-function renderGroup(group, depth = 3) {
+function renderGroup(group, renderEntry, depth = 3) {
   const lines = []
   const heading = '#'.repeat(Math.min(depth, 6))
   lines.push(`${heading} ${group.title}`, '')
-  for (const entry of group.entries) lines.push(renderEntryLine(entry))
+  for (const entry of group.entries) lines.push(renderEntry(entry))
   if (group.entries.length) lines.push('')
-  for (const sub of group.groups || []) lines.push(...renderGroup(sub, depth + 1))
+  for (const sub of group.groups || []) lines.push(...renderGroup(sub, renderEntry, depth + 1))
   return lines
 }
 
-function renderSections(sections) {
+function renderSections(sections, renderEntry) {
   const lines = []
   for (const section of sections) {
     lines.push(`## ${section.title}`, '')
-    for (const entry of section.entries) lines.push(renderEntryLine(entry))
+    for (const entry of section.entries) lines.push(renderEntry(entry))
     if (section.entries.length) lines.push('')
-    for (const group of section.groups || []) lines.push(...renderGroup(group))
+    for (const group of section.groups || []) lines.push(...renderGroup(group, renderEntry))
   }
   return lines.join('\n')
 }
@@ -213,10 +217,31 @@ function loadHeader() {
 
 // --- Public API ---
 
-export function generateLlmsTxt(locales = ['en', 'cn']) {
-  const header = loadHeader()
-  const body = locales.map(locale => renderSections(parseSettingsNav(locale).sections)).join('\n')
-  return `${header.trimEnd()}\n\n${body.trimEnd()}\n`
+export function generateLlmsTxt(locales = ['en', 'cn'], integrated = false, dashboardUrl = memosDashboardOrigin(), homeDomain = memosProductOrigin(), docPages) {
+  const [language] = locales
+  let header = loadHeader()
+  if (integrated) {
+    header = header
+      .replace('- **Locale**: links use their actual language paths. Chinese pages start with `/cn/`; some pages are available in only one language. Chinese documentation index: [/cn/llms.txt](/cn/llms.txt).', '- **Locale**: Chinese pages begin at [/docs/](/docs/) and English pages at [/docs/en/](/docs/en/). Some pages are available in only one language.')
+      .replaceAll('/llms-full.txt', memosDocPath('/llms-full.txt', language))
+      .replaceAll('/cn/api_docs/api.json', memosDocPath('/api_docs/api.json', language))
+    const quotaRow = language === 'cn'
+      ? '| 查看套餐额度与限制 | [配额和限制](/memos_cloud/support/limit) |'
+      : '| Check plan quotas and limits | [Limits](/memos_cloud/support/limit) |'
+    header = header.replace(/^\| API reference \|[^\r\n]*/m, line => line + '\n' + quotaRow)
+    header = localizeMemosMarkdownLinks(header, language, { docsIntegrated: true, homeDomain, rootRelative: true })
+  }
+  const body = locales.map((locale) => {
+    const localizeDescription = integrated
+      ? description => localizeMemosExportLinks(description, locale, { homeDomain, docPages })
+      : description => description
+    const renderEntry = entry => {
+      const url = memosBlogUrl(entry.url, locale) ?? (integrated ? memosDocPath(entry.url, locale) : entry.url)
+      return renderEntryLine(entry, url, localizeDescription)
+    }
+    return renderSections(parseSettingsNav(locale, integrated).sections, renderEntry)
+  }).join('\n')
+  return localizeMemosDashboardLinks(`${header.trimEnd()}\n\n${body.trimEnd()}\n`, dashboardUrl)
 }
 
 export function stripNuxtComponents(text) {
@@ -274,25 +299,26 @@ export function stripNuxtComponents(text) {
   return text.trim()
 }
 
-function renderLlmsFullForLocale(locale) {
-  const { sections, dashboardApiSpec } = parseSettingsNav(locale)
+function renderLlmsFullForLocale(locale, integrated, homeDomain, docPages) {
+  const { sections, dashboardApiSpec } = parseSettingsNav(locale, integrated)
   const entries = flattenEntries(sections)
   const pages = []
+  const localize = text => localizeMemosExportLinks(text, locale, { homeDomain, docPages })
 
   for (const entry of entries) {
+    const url = memosBlogUrl(entry.url, locale) ?? (integrated ? memosDocPath(entry.url, locale) : entry.url)
     if (entry.kind === 'doc') {
       const cleaned = stripNuxtComponents(entry.body)
-      pages.push(`# ${entry.title} (${entry.url})\n\n${cleaned}`)
-    } else if (entry.kind === 'api-doc' && entry.operation) {
+      const body = integrated ? localize(cleaned) : localizeMemosMarkdownLinks(cleaned, locale, { docsIntegrated: false, homeDomain })
+      pages.push(`# ${entry.title} (${url})\n\n${body}`)
+    } else if ((entry.kind === 'api-doc' || entry.kind === 'api-reference') && entry.operation) {
       const rendered = renderOpenApiMarkdown(entry.title, entry.method, entry.apiPath, entry.operation, dashboardApiSpec)
-      pages.push(`${rendered.trim()}\n\nURL: ${entry.url}`)
-    } else if (entry.kind === 'api-reference' && entry.operation) {
-      const rendered = renderOpenApiMarkdown(entry.title, entry.method, entry.apiPath, entry.operation, dashboardApiSpec)
-      pages.push(`${rendered.trim()}\n\nURL: ${entry.url}`)
+      const body = integrated ? localize(rendered) : rendered
+      pages.push(`${body.trim()}\n\nURL: ${url}`)
     } else {
-      const lines = [`# ${entry.title} (${entry.url})`, '']
+      const lines = [`# ${entry.title} (${url})`, '']
       if (entry.method && entry.apiPath) lines.push(`**${entry.method}** \`${entry.apiPath}\``, '')
-      if (entry.desc) lines.push(entry.desc, '')
+      if (entry.desc) lines.push(integrated ? localize(entry.desc) : entry.desc, '')
       if (entry.operation?.operationId) lines.push(`operationId: \`${entry.operation.operationId}\``)
       pages.push(lines.join('\n').trim())
     }
@@ -301,36 +327,62 @@ function renderLlmsFullForLocale(locale) {
   return pages.join('\n\n---\n\n').trimEnd() + '\n'
 }
 
-export function generateLlmsFullTxt(locales = ['en', 'cn']) {
-  return locales.map(locale => renderLlmsFullForLocale(locale).trimEnd()).join('\n\n---\n\n') + '\n'
+export function generateLlmsFullTxt(locales = ['en', 'cn'], integrated = false, homeDomain = memosProductOrigin(), dashboardUrl = memosDashboardOrigin(), docPages) {
+  const text = locales.map(locale => renderLlmsFullForLocale(locale, integrated, homeDomain, docPages).trimEnd()).join('\n\n---\n\n') + '\n'
+  return localizeMemosDashboardLinks(text, dashboardUrl)
 }
 
-export function generateSitemapXml(siteUrl = 'https://memos-docs.openmem.net') {
-  const routes = new Set(['/', '/cn', '/changelog', '/cn/changelog'])
-  for (const locale of ['en', 'cn']) {
-    for (const entry of flattenEntries(parseSettingsNav(locale).sections)) {
-      routes.add(entry.url)
-    }
-  }
+function sitemapRoutesForLocale(locale, integrated) {
+  const routes = flattenEntries(parseSettingsNav(locale, integrated).sections).map(entry => entry.url)
+  if (integrated) routes.unshift(memosDocPath('/', locale), memosDocPath('/changelog', locale))
+  return routes.map(route => route.replace(/\/$/, '') + '/')
+}
+
+export function getMemosSitemapRoutes(locales = ['cn', 'en']) {
+  return new Set(locales.flatMap(locale => sitemapRoutesForLocale(locale, true)))
+}
+
+export function generateSitemapXml(siteUrl = legacyDocsOrigin, locales = ['en', 'cn'], integrated = false, hasPage = () => true) {
+  // On the product site, these legacy blog routes redirect to the MemTensor blog.
+  const migratedBlogPrefixes = Object.keys(memosDocsDirectories).map(locale => memosDocPath('/usecase/blog', locale))
+  const includeRoute = route => hasPage(route)
+    && (!integrated || !migratedBlogPrefixes.some(prefix => route.startsWith(prefix)))
+  const publishedPages = integrated ? new Set([...getMemosSitemapRoutes()].filter(includeRoute)) : new Set()
+  const legacyRoutes = integrated ? [] : ['/', '/cn/', '/changelog/', '/cn/changelog/']
+  const routes = new Set([
+    ...legacyRoutes,
+    ...locales.flatMap(locale => sitemapRoutesForLocale(locale, integrated))
+  ].filter(includeRoute))
 
   const escapeXml = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;')
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
-  const entries = [...routes].map(route => {
-    const url = new URL(`${route.replace(/\/$/, '')}/`, siteUrl).href
-    return `  <url><loc>${escapeXml(url)}</loc></url>`
+  const absoluteUrl = route => escapeXml(new URL(route, siteUrl).href)
+  const entries = [...routes].map((route) => {
+    const loc = `<loc>${absoluteUrl(route)}</loc>`
+    const alternates = getMemosDocLanguageVersions(route, publishedPages)
+    if (!alternates.length) return `  <url>${loc}</url>`
+
+    const alternateLinks = alternates.map(({ hreflang, path }) =>
+      `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${absoluteUrl(path)}" />`
+    ).join('\n')
+    return `  <url>
+    ${loc}
+${alternateLinks}
+  </url>`
   })
 
+  const alternateNamespace = integrated ? ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' : ''
   return '<?xml version="1.0" encoding="UTF-8"?>\n'
-    + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${alternateNamespace}>\n`
     + entries.join('\n') + '\n</urlset>\n'
 }
 
-export function writeStaticLlmsFiles(outputDir, locales = ['en', 'cn']) {
+export function writeStaticLlmsFiles(outputDir, locales = ['en', 'cn'], integrated = false, homeDomain = memosProductOrigin(), dashboardUrl = memosDashboardOrigin(), docPages) {
   fs.mkdirSync(outputDir, { recursive: true })
   const UTF8_BOM = '\uFEFF'
   const files = {
-    'llms.txt': generateLlmsTxt(locales),
-    'llms-full.txt': generateLlmsFullTxt(locales)
+    'llms.txt': generateLlmsTxt(locales, integrated, dashboardUrl, homeDomain, docPages),
+    'llms-full.txt': generateLlmsFullTxt(locales, integrated, homeDomain, dashboardUrl, docPages)
   }
   for (const [name, content] of Object.entries(files)) {
     // BOM helps browsers detect UTF-8 when OSS serves text/plain without charset

@@ -7,7 +7,6 @@ import type { ApiKeyMasked } from '~/composables/useApiKeyResolver'
  */
 
 const { t, locale } = useI18n()
-const config = useRuntimeConfig()
 const { isOpen, context, settle, clearContext } = useApiKeyPicker()
 
 const selectedProjectId = ref<string | undefined>()
@@ -39,11 +38,7 @@ const keyItems = computed(() =>
   keys.value.map(k => ({ label: `${k.keyName} (${k.apiKey})`, value: k.id }))
 )
 
-const dashboardApiKeysUrl = computed(() => {
-  const base = (config.public.dashboardUrl as string) || 'https://memos-dashboard.openmem.net'
-  const prefix = locale.value === 'cn' ? '/cn' : ''
-  return `${base}${prefix}/apikeys/`
-})
+const dashboardApiKeysUrl = computed(() => useDashboardUrl('/apikeys/', locale.value))
 
 async function switchProject(projectId: string | undefined) {
   selectedKeyId.value = undefined

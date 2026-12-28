@@ -5,6 +5,8 @@ const props = defineProps<{
   item: ArrayItemType
 }>()
 
+const { localizeHtmlLinks } = useDocsPaths()
+
 const variantList = computed(() => props.item?.anyOf || props.item?.oneOf || null)
 const selectedVariantIndex = ref<number>(0)
 const selectedVariant = computed((): ArrayItemType | null => {
@@ -65,7 +67,7 @@ const displaySchema = computed((): ArrayItemType | null => {
               <p
                 v-if="subitem.description"
                 class="whitespace-pre-line text-gray-600 dark:text-gray-400 text-sm"
-                v-html="subitem.description"
+                v-html="localizeHtmlLinks(subitem.description)"
               />
               <div
                 v-if="subitem.enum && subitem.enum.length"

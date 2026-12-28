@@ -5,6 +5,7 @@ const props = defineProps<{
   items: Array<{
     label: string
     to: string
+    external?: boolean
     /** 一个 Tab 对应多个路径前缀时使用，例如合并后的 Agent框架支持 */
     match?: string[]
     exclude?: string[]
@@ -15,6 +16,8 @@ const emit = defineEmits<{
 }>()
 
 const { defaultLocale, locale } = useI18n()
+const { legacyPath } = useDocsPaths()
+const comparablePath = (path: string) => legacyPath(path).replace(/^\/cn(?=\/|$)/, '').replace(/\/$/, '') || '/'
 const localeRoute = useLocaleRoute()
 const switchLocalePath = useSwitchLocalePath()
 const normalizedPath = computed(() => switchLocalePath(defaultLocale))
@@ -93,11 +96,12 @@ function matchedPrefix(item: { to: string, match?: string[], exclude?: string[] 
     return ''
   }
 
-  if (itemRoute.path === '/') {
+  const itemPath = comparablePath(itemRoute.path)
+  if (itemPath === '/') {
     return currentPath === '/' ? '/' : ''
   }
 
-  const baseSegment = `/${itemRoute.path.split('/')[1]}`
+  const baseSegment = `/${itemPath.split('/')[1]}`
   return currentPath.startsWith(baseSegment) ? baseSegment : ''
 }
 
@@ -113,7 +117,7 @@ watch([() => props.items, normalizedPath], ([list, path]) => {
   let matchedLength = 0
 
   list.forEach((item, index) => {
-    const hit = matchedPrefix(item, currentRoute.path)
+    const hit = matchedPrefix(item, comparablePath(currentRoute.path))
     if (hit.length > matchedLength) {
       matchedLength = hit.length
       idx = index
@@ -139,9 +143,9 @@ onMounted(() => {
 useEventListener(window, 'resize', debouncedMeasure)
 
 function onChange(index: string | number) {
-  const to = props.items?.[Number(index)]?.to
-  if (to) {
-    navigateTo(to)
+  const item = props.items[Number(index)]
+  if (item?.to) {
+    navigateTo(item.to, { external: item.external })
   }
 }
 </script>
@@ -156,6 +160,7 @@ function onChange(index: string | number) {
     <UTabs
       v-model="active"
       :items="items"
+      activation-mode="manual"
       variant="link"
       :ui="{
         root: 'gap-0',

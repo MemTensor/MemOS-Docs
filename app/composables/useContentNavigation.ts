@@ -1,6 +1,7 @@
 import type { ContentNavigationItem } from '@nuxt/content'
 import enSettings from '../../content/en/settings.yml'
 import cnSettings from '../../content/cn/settings.yml'
+import { memosBlogUrl, memosDocPath } from '~~/shared/docs-routing.mjs'
 
 interface ParsedTitle {
   icon?: string
@@ -25,7 +26,13 @@ interface RawNavGroup {
 type RawNav = string | Record<string, RawNav[] | string | RawNavGroup>
 
 // Recursively convert yml nav structure to @nuxt/content navigation structure
-const toContentNav = (node: RawNav, locale: string): ContentNavigationItem | null => {
+const toContentNav = (node: RawNav, locale: string, integrated: boolean): ContentNavigationItem | null => {
+  const navLink = (stem: string) => {
+    const path = integrated ? memosDocPath(`/${stem}`, locale) : locale === 'cn' ? `/cn/${stem}` : `/${stem}`
+    const blog = memosBlogUrl(path, locale)
+    return blog ? { path, to: blog } : { path }
+  }
+
   // String form: "(icon) title: path.md"
   if (typeof node === 'string') {
     const [rawTitle, mdPath] = node.split(': ')
@@ -36,7 +43,7 @@ const toContentNav = (node: RawNav, locale: string): ContentNavigationItem | nul
 
     return {
       title,
-      path: locale === 'cn' ? `/cn/${stem}` : `/${stem}`,
+      ...navLink(stem),
       stem,
       ...(icon ? { icon } : {}),
       framework: null,
@@ -59,7 +66,7 @@ const toContentNav = (node: RawNav, locale: string): ContentNavigationItem | nul
       title,
       stem,
       ...(icon ? { icon } : {}),
-      children: childrenOrPath.map((item) => { return toContentNav(item, locale) }).filter(Boolean) as ContentNavigationItem[],
+      children: childrenOrPath.map((item) => { return toContentNav(item, locale, integrated) }).filter(Boolean) as ContentNavigationItem[],
       page: false,
       class: []
     } as ContentNavigationItem
@@ -73,10 +80,10 @@ const toContentNav = (node: RawNav, locale: string): ContentNavigationItem | nul
     return {
       title,
       stem,
-      ...(childrenOrPath.path ? { path: locale === 'cn' ? `/cn/${stem}` : `/${stem}` } : {}),
+      ...(childrenOrPath.path ? navLink(stem) : {}),
       ...(icon ? { icon } : {}),
       children: (childrenOrPath.children || [])
-        .map(item => toContentNav(item, locale))
+        .map(item => toContentNav(item, locale, integrated))
         .filter(Boolean) as ContentNavigationItem[],
       page: childrenOrPath.path ? undefined : false,
       class: []
@@ -85,30 +92,34 @@ const toContentNav = (node: RawNav, locale: string): ContentNavigationItem | nul
 
   const stem = (childrenOrPath as string).replace(/\.md$/, '')
   const isApiReference = stem.includes('api-reference') || stem.includes('dashboard/api')
+  const link = navLink(stem)
 
   return {
     title,
-    path: locale === 'cn' ? `/cn/${stem}` : `/${stem}`,
+    ...link,
     stem,
     ...(icon ? { icon } : {}),
     framework: null,
     module: null,
     class: [],
+    // A route object preserves the canonical slash on new-tab links.
+    ...(isApiReference && integrated ? { to: { path: link.path } } : {}),
     target: isApiReference ? '_blank' : undefined
   }
 }
 
-const parseNavigation = (navItems: RawNav[], locale: string): ContentNavigationItem[] => {
+const parseNavigation = (navItems: RawNav[], locale: string, integrated: boolean): ContentNavigationItem[] => {
   if (!Array.isArray(navItems)) {
     console.warn('parseNavigation received non-array input:', navItems)
     return []
   }
   return navItems.map((item) => {
-    return toContentNav(item, locale)
+    return toContentNav(item, locale, integrated)
   }).filter(Boolean) as ContentNavigationItem[]
 }
 
 export const useContentNavigation = (locale: Ref<string>) => {
+  const { docsIntegrated } = useRuntimeConfig().public
   const navigation = computed(() => {
     try {
       const settings = locale.value === 'cn' ? cnSettings : enSettings
@@ -123,13 +134,21 @@ export const useContentNavigation = (locale: Ref<string>) => {
         return []
       }
 
-      return parseNavigation(navItems, locale.value)
+      return parseNavigation(navItems, locale.value, docsIntegrated)
     } catch (error) {
       console.error('Error in useContentNavigation:', error)
       return []
     }
   })
   return navigation
+}
+
+export function localizeBlogSearchNavigation(items: ContentNavigationItem[], locale: string): ContentNavigationItem[] {
+  return items.map(item => ({
+    ...item,
+    path: item.path ? memosBlogUrl(item.path, locale) ?? item.path : item.path,
+    children: item.children ? localizeBlogSearchNavigation(item.children, locale) : undefined
+  }))
 }
 
 // Flatten navigation tree into a linear list (pages only)
@@ -150,7 +169,7 @@ export const getSurround = (
   navItems: ContentNavigationItem[] = []
 ): ContentNavigationItem[] => {
   const flat = flattenNavigation(navItems).filter(item => item.path && item.page !== false)
-  const idx = flat.findIndex(i => i.path === path)
+  const idx = flat.findIndex(i => i.path.replace(/\/$/, '') === path)
   if (idx === -1) return []
 
   const prev = idx > 0 ? flat[idx - 1]! : undefined
@@ -170,8 +189,8 @@ export type SurroundItem = ContentNavigationItem & { description?: string }
 export const useSurroundWithDesc = async (
   path: string,
   navItems: ContentNavigationItem[] = [],
-  locale: string = 'en',
-  _env: string = 'prod'
+  locale: string,
+  legacyPath: (path: string) => string
 ): Promise<SurroundItem[]> => {
   const base = getSurround(path, navItems)
 
@@ -181,7 +200,8 @@ export const useSurroundWithDesc = async (
     base.map((item) => {
       if (!item) return null
 
-      const docsPath = locale === 'cn' ? item.path : `/en${item.path}`
+      const itemPath = legacyPath(item.path).replace(/\/$/, '')
+      const docsPath = locale === 'cn' ? itemPath : `/en${itemPath}`
 
       return queryCollection('docs').path(`${docsPath}`).first()
     })
@@ -192,6 +212,7 @@ export const useSurroundWithDesc = async (
 
     return {
       ...item,
+      path: memosBlogUrl(item.path, locale) ?? item.path,
       description: docs[i]?.desc
         // Remove code blocks
         ?.replace(/(?:<code>|`)(.*?)(?:<\/code>|`)/g, '$1')

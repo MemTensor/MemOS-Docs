@@ -1,13 +1,18 @@
 <script setup lang="ts">
+import DocsProseA from '~/components/DocsProseA.vue'
+import DocsProseCard from '~/components/DocsProseCard.vue'
+import DocsProseNote from '~/components/DocsProseNote.vue'
 import type { ContentNavigationItem } from '@nuxt/content'
 import type { FlatPathProps } from '~/utils/openapi'
+import { conciseDocDescription, firstDocParagraph, plainDocDescription } from '~/utils/doc-description'
 
 const route = useRoute()
 const { toc } = useAppConfig()
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 
 const { t, locale } = useI18n()
-const config = useRuntimeConfig()
+const { legacyPath, localizeHtmlLinks } = useDocsPaths()
+const markdownComponents = { a: DocsProseA, card: DocsProseCard, note: DocsProseNote }
 
 const isDocumentTypeHeading = (link: ContentNavigationItem) => {
   return link.page === false && ['技术教程', '博客', 'Tutorials', 'Blog'].includes(link.title)
@@ -20,7 +25,7 @@ const getDocumentTypeHeadingIcon = (link: ContentNavigationItem) => {
 // Remove trailing slash to match content path. Keep it reactive because this
 // catch-all page is reused during client-side navigation.
 const normalizedPath = computed(() => route.path.replace(/\/$/, '') || '/')
-const docsPath = computed(() => locale.value === 'cn' ? normalizedPath.value : `/en${normalizedPath.value}`)
+const docsPath = computed(() => locale.value === 'cn' ? legacyPath(normalizedPath.value) : `/en${legacyPath(normalizedPath.value)}`)
 
 const { data: page } = await useAsyncData(
   () => `docs-page-${locale.value}-${normalizedPath.value}`,
@@ -30,13 +35,14 @@ const { data: page } = await useAsyncData(
 
 // OpenAPI integration
 const apiData = shallowRef<FlatPathProps | undefined>(undefined)
-if (page.value?.meta?.['openapi']) {
+const openApiOperation = page.value?.meta?.['openapi']
+const openApiLocale = locale.value
+if (typeof openApiOperation === 'string') {
   const { getOpenApi, paths } = useOpenApi('dashboardApi', 'dashboard/api')
   provide('collectionName', 'dashboardApi')
   await getOpenApi()
 
-  const openapi = page.value.meta['openapi'] as string
-  const [method, path] = openapi.split(' ')
+  const [method, path] = openApiOperation.split(' ')
 
   if (method && path) {
     apiData.value = paths.value.find(p => p.path === path && p.method.toLowerCase() === method.toLowerCase()) as unknown as FlatPathProps
@@ -54,7 +60,7 @@ if (!page.value) {
 
 const { data: surround } = await useAsyncData(
   () => `surround-${locale.value}-${normalizedPath.value}`,
-  () => useSurroundWithDesc(normalizedPath.value, navigation?.value || [], locale.value, config.public.env),
+  () => useSurroundWithDesc(normalizedPath.value, navigation?.value || [], locale.value, legacyPath),
   { watch: [locale, navigation, normalizedPath] }
 )
 
@@ -81,13 +87,14 @@ const parentSection = computed(() => {
 
 const description = computed(() => {
   const frontmatterDesc = Object.keys(page.value || {}).includes('desc') ? page.value?.desc : undefined
-  return frontmatterDesc
+  const html = frontmatterDesc
     // Process code blocks
     ?.replace(/(?:<code>|`)(.*?)(?:<\/code>|`)/g, '<code class="px-1.5 py-0.5 text-sm font-mono font-medium rounded-md inline-block border border-muted text-highlighted bg-muted">$1</code>')
     // Process bold text
     .replace(/(?:<strong>|\*\*)(.*?)(?:<\/strong>|\*\*)/g, '<strong style="color: var(--ui-text-highlighted)">$1</strong>')
     // Process links [text](url)
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-primary hover:underline">$1</a>')
+  return localizeHtmlLinks(html)
 })
 
 const links = computed(() => {
@@ -109,12 +116,23 @@ const links = computed(() => {
   })
 })
 
-useHead({
-  title: page.value?.title,
+useHead(() => ({
+  title: page.value?.seoTitle ?? page.value?.title,
   meta: [
-    { name: 'description', content: page.value?.description }
+    {
+      name: 'description',
+      content: page.value?.seoDescription?.trim() || conciseDocDescription(
+        plainDocDescription(page.value?.description) ||
+        plainDocDescription(page.value?.desc) ||
+        plainDocDescription(page.value?.lead) ||
+        (locale.value === openApiLocale && page.value?.meta?.['openapi'] === openApiOperation
+          ? plainDocDescription(apiData.value?.description)
+          : undefined) ||
+        firstDocParagraph(page.value?.body?.value)
+      )
+    }
   ]
-})
+}))
 </script>
 
 <template>
@@ -207,6 +225,7 @@ useHead({
             #markdown
           >
             <ContentRenderer
+              :components="markdownComponents"
               class="wrap-break-word"
               :value="page"
             />
@@ -361,6 +380,7 @@ useHead({
       <!-- Document content -->
       <UPageBody class="doc-page-body max-w-[768px] mx-auto">
         <ContentRenderer
+          :components="markdownComponents"
           v-if="page"
           :value="page"
         />

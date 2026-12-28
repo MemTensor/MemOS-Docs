@@ -1,16 +1,19 @@
 <script setup lang="ts">
 import type { ContentNavigationItem } from '@nuxt/content'
 import { useI18n } from 'vue-i18n'
+import { memosBlogUrl, memosDocPath } from '~~/shared/docs-routing.mjs'
 
 const route = useRoute()
+const { docsIntegrated, languageVersions, legacyPath, localize } = useDocsPaths()
+const { docsCanonicalOrigin, env } = useRuntimeConfig().public
+const llmsPath = computed(() => docsIntegrated ? localize('/llms.txt') : '/llms.txt')
+const llmsFullPath = computed(() => docsIntegrated ? localize('/llms-full.txt') : '/llms-full.txt')
 
-const { locale, defaultLocale } = useI18n()
-const switchLocalePath = useSwitchLocalePath()
-const normalizedPath = computed(() => switchLocalePath(defaultLocale))
+const { locale } = useI18n()
 const contentNavigation = useContentNavigation(locale)
 
 const searchNavigation = computed(() => {
-  return (contentNavigation.value || []).map((item, index) => ({
+  return localizeBlogSearchNavigation(contentNavigation.value || [], locale.value).map((item, index) => ({
     ...item,
     path: item.path || `search-group-${index}`
   }))
@@ -21,7 +24,7 @@ const normalizePath = (p: string) => p.replace(/\/$/, '')
 const stripLocalePrefix = (p: string) => p.replace(/^\/(cn|en)(\/|$)/, '/')
 
 /** 去掉尾斜杠与语言前缀，便于跨语言比较路径 */
-const localeFreePath = (p: string) => stripLocalePrefix(normalizePath(p))
+const localeFreePath = (p: string) => stripLocalePrefix(normalizePath(legacyPath(p))) || '/'
 
 const getSegment = (p: string) => {
   const parts = localeFreePath(p).split('/').filter(Boolean)
@@ -123,10 +126,10 @@ const { data: files } = useLazyAsyncData(`search`, () => queryCollectionSearchSe
 const processedFiles = computed(() => {
   if (!files.value) return []
 
-  return files.value.filter(file => file.id.startsWith(`/${locale.value}`)).map(file => ({
-    ...file,
-    id: locale.value === 'en' ? file.id.replace(`/${locale.value}`, '') : file.id
-  }))
+  return files.value.filter(file => file.id.startsWith(`/${locale.value}`)).map((file) => {
+    const id = docsIntegrated ? memosDocPath(file.id, locale.value) : locale.value === 'en' ? file.id.replace('/en', '') : file.id
+    return { ...file, id: memosBlogUrl(id, locale.value) ?? id }
+  })
 })
 
 const isSupportCssOklch = (): boolean => {
@@ -140,40 +143,59 @@ onMounted(() => {
   }
 })
 
-useHead({
+useHead(() => ({
   meta: [
     { name: 'viewport', content: 'width=device-width, initial-scale=1' }
   ],
   link: [
-    { rel: 'icon', href: '/icon.svg' },
-    { rel: 'author', type: 'text/plain', href: '/llms.txt' }
-  ]
-})
+    { rel: 'icon', href: docsIntegrated ? '/docs/icon.svg' : '/icon.svg' },
+    { rel: 'author', type: 'text/plain', href: llmsPath.value }
+  ],
+  script: docsIntegrated ? [{
+    key: 'memos-website',
+    type: 'application/ld+json',
+    textContent: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': `${docsCanonicalOrigin}/#website`,
+      url: `${docsCanonicalOrigin}/`,
+      name: 'MemOS',
+      publisher: {
+        '@id': 'https://memtensor.com/#organization'
+      }
+    })
+  }] : []
+}))
 
-// 正式入口固定为 memos-docs.openmem.net：同一份代码会部署到多个域名
-// （如灰度域 docs-gray.openmem.net），canonical 统一指向正式域的同路径页面，
-// 避免搜索引擎把重复页面分开收录。
-// html lang 之前固定为 en，中文页面也标成英文；改为跟随当前语言。
-const CANONICAL_ORIGIN = 'https://memos-docs.openmem.net'
+const canonicalUrl = computed(() => memosBlogUrl(route.path, locale.value)
+  ?? `${docsCanonicalOrigin}${route.path.endsWith('/') ? route.path : `${route.path}/`}`)
+
 useHead(() => ({
   link: [
-    { rel: 'canonical', href: `${CANONICAL_ORIGIN}${route.path.endsWith('/') ? route.path : `${route.path}/`}` }
+    { rel: 'canonical', href: canonicalUrl.value },
+    ...(docsIntegrated && env === 'prod'
+      ? languageVersions(route.path).map(({ hreflang, path }) => ({
+          rel: 'alternate',
+          hreflang,
+          href: memosBlogUrl(path, locale.value) ?? docsCanonicalOrigin + path
+        }))
+      : [])
   ],
   htmlAttrs: {
     lang: locale.value === 'cn' ? 'zh-CN' : 'en'
   }
 }))
 
-function showContentNavigation() {
-  const path = normalizedPath.value
+function showContentNavigation(pagePath: string) {
+  const path = localeFreePath(pagePath)
   return path !== '/'
-    && !isApiPage()
+    && !isApiPage(pagePath)
     && !path.includes('changelog')
     && !path.includes('/dashboard/api')
 }
 
-function isApiPage() {
-  const path = normalizePath(route.path)
+function isApiPage(pagePath = route.path) {
+  const path = normalizePath(legacyPath(pagePath))
   return path.startsWith('/docs/api')
     || path.startsWith('/cn/docs/api')
     || path.startsWith('/api-reference')
@@ -186,8 +208,8 @@ provide('navigation', filteredNavigation)
 <template>
   <UApp>
     <div aria-hidden="true" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">
-      For AI agents: complete documentation index at <a href="/llms.txt">/llms.txt</a>.
-      Full text at <a href="/llms-full.txt">/llms-full.txt</a>.
+      For AI agents: complete documentation index at <a :href="llmsPath">{{ llmsPath }}</a>.
+      Full text at <a :href="llmsFullPath">{{ llmsFullPath }}</a>.
       Markdown version of any page available by appending .md to its URL.
     </div>
     <NuxtLoadingIndicator color="var(--ui-primary)" />
@@ -199,17 +221,15 @@ provide('navigation', filteredNavigation)
       >
         <AppHeader v-if="!isApiPage()" />
 
-        <!-- Document pages -->
-        <template v-if="showContentNavigation()">
-          <UMain>
-            <NuxtPage />
+        <NuxtPage v-slot="{ Component, route: pageRoute }">
+          <UMain v-if="showContentNavigation(pageRoute.path)">
+            <component :is="Component" />
           </UMain>
-        </template>
-
-        <!-- Changelog page -->
-        <template v-if="!showContentNavigation()">
-          <NuxtPage />
-        </template>
+          <component
+            :is="Component"
+            v-else
+          />
+        </NuxtPage>
       </div>
     </NuxtLayout>
 
