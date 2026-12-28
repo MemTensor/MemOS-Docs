@@ -71,7 +71,7 @@ Use modelscope to download models or datasets. For example:
 
 ::
 
-For more detailed instructions and additional methods, please refer to the [official docs](https://modelscope.cn/docs/home).
+For more detailed instructions and additional methods, please refer to the [official docs](https://modelscope.cn/docs).
 
 ## **Using Poetry**
 

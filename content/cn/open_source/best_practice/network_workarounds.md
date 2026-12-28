@@ -74,7 +74,7 @@ pip install modelscope[framework]
 
 ::
 
-获取更详细的说明和其他方法，请参见 [官方文档](https://modelscope.cn/docs/home)。
+获取更详细的说明和其他方法，请参见 [官方文档](https://modelscope.cn/docs)。
 
 ## **使用 Poetry**
 
