@@ -87,6 +87,10 @@ export default {
       {
         title: 'API接口文档',
         description: '完整的 REST API 与 SDK 参考，涵盖鉴权、记忆读写、检索等核心接口。'
+      },
+      {
+        title: '技术教程',
+        description: '跟着示例搭建知识库问答助手、智能客服等应用，学习如何用记忆优化回答。'
       }
     ]
   },

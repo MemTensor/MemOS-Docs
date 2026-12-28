@@ -31,7 +31,8 @@ const rawItems: HomeRouteItem[] = [
   { to: '/memos_cloud/getting_started/quick_start', icon: 'i-ri-file-cloud-fill' },
   { to: '/open_source/getting_started/installation', icon: 'i-ri-open-source-fill' },
   { to: '/mcp_agent/overview', icon: 'material-symbols:switch-access-3' },
-  { to: '/api_docs/start/overview', icon: 'ant-design:api-filled' }
+  { to: '/api_docs/start/overview', icon: 'ant-design:api-filled' },
+  { to: '/usecase/knowledge_qa_assistant', icon: 'i-ri-book-open-fill' }
 ]
 const items = computed(() => localeItems.value.map((item, index) => ({
   title: rt(item.title),
@@ -84,12 +85,7 @@ const items = computed(() => localeItems.value.map((item, index) => ({
         :key="index"
         spotlight
         spotlight-color="primary"
-        :class="[
-          'group h-full',
-          'xl:col-span-4',
-          index === items.length - 2 && items.length === 5 ? 'xl:col-start-3' : '',
-          index === items.length - 1 && items.length === 5 ? 'xl:col-start-7' : ''
-        ]"
+        class="group h-full xl:col-span-4"
         :ui="{
           root: 'rounded-2xl h-full flex flex-col overflow-hidden',
           container: 'gap-y-0 flex h-full min-h-0 flex-1 flex-col !p-0'

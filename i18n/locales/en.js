@@ -87,6 +87,10 @@ export default {
       {
         title: 'API Documentation',
         description: 'Complete REST API and SDK reference covering auth, memory read/write, retrieval, and more.'
+      },
+      {
+        title: 'Tutorials',
+        description: 'Build a knowledge base assistant or customer support agent that tailors answers using memory.'
       }
     ]
   },
