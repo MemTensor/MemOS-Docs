@@ -17,7 +17,7 @@ title: Error Codes
 | 40011 | Conversation ID too long | conversation_id length cannot exceed 100 characters |
 | 40020 | Invalid Project ID | Confirm the Project ID format is correct |
 | 40085 | Memory ID does not exist | Check that memory_id, topic ID, or entry ID is correct |
-| 40087 | Space does not exist | Check that space_id or space_ids were created by the current project |
+| 40087 | Project space does not exist | Verify that space_id or space_ids are valid and belong to the current project |
 | **Authentication & Permission Errors** | | |
 | 40100 | API Key authentication required | Add a valid API Key to the request header |
 | 40130 | API Key authentication required | Add a valid API Key to the request header |

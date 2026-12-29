@@ -191,7 +191,7 @@ When this field is passed, older parameters such as `include_preference`, `inclu
 ::
 
 ::note
-To search Project Memory, include `project` explicitly in `include_memory_view` together with `user_id` and `space_ids`. Results are returned in `project_detail_list`. See [Project Memory](/memos_cloud/features/project_memory).
+To search Project Memory, explicitly include `"project"` in `include_memory_view` and provide both `user_id` and `space_ids`. Matching results are returned in `project_detail_list`. See [Project Memory](/memos_cloud/features/project_memory).
 ::
 
 ### `filter`: precisely narrow the retrieval scope

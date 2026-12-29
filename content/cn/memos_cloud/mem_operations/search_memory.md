@@ -196,7 +196,7 @@ data = {
 ::
 
 ::note
-检索项目记忆须在 `include_memory_view` 中显式传入 `project`，并同时传入 `user_id` 与 `space_ids`，返回结果在 `project_detail_list` 中，详见[项目记忆](/cn/memos_cloud/features/project_memory)。
+检索项目记忆时，须在 `include_memory_view` 中显式指定 `"project"`，并同时传入 `user_id` 和 `space_ids`。检索结果将通过 `project_detail_list` 返回，详见[项目记忆](/cn/memos_cloud/features/project_memory)。
 ::
 
 ### `filter`：精确过滤检索范围

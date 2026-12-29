@@ -17,7 +17,7 @@ title: 错误码
 | 40011 | 会话 ID 过长 | conversation_id 长度不能超过 100 字符 |
 | 40020 | 项目 ID 非法 | 确认 Project ID 格式正确 |
 | 40085 | 记忆 ID 不存在 | 检查 memory_id、主题 ID 或条目 ID 是否正确 |
-| 40087 | 空间不存在 | 检查 space_id 或 space_ids 是否由当前项目创建 |
+| 40087 | 项目空间不存在 | 确认 space_id 或 space_ids 是否正确且属于当前项目 |
 | **认证与权限错误** | | |
 | 40100 | 需要 API Key 认证 | 在 Header 中添加有效 API Key |
 | 40130 | 需要 API Key 认证 | 在 Header 中添加有效 API Key |

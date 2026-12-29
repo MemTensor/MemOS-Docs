@@ -91,25 +91,25 @@ Knowledge Base memories can participate in recall together with user memories. F
 
 ## 8. Project Memory
 
-Project Memory is organized by project space (Space). It turns members' Agent conversations into topics, where each topic corresponds to a piece of ongoing work and records a summary, current status, decisions, experiences, and a timeline. Members in the same space share one Project Memory, and any member's Agent can retrieve conclusions and latest progress established by others.
+Project Memory is scoped to a project space (Space) and organizes team members' Agent conversations into topics by work item. Each topic corresponds to an ongoing piece of work and records a summary, current status, decisions, experiences, and a timeline. Members in the same space share a single Project Memory, allowing any member's Agent to retrieve confirmed conclusions and recent progress recorded by others.
 
-Unlike personal memories stored per user, Project Memory is organized by work and does not belong to a single user or keep separate copies for each member. It fits scenarios where multiple people use different Agents to advance the same project. See [Project Memory](/en/memos_cloud/features/project_memory).
+Unlike personal memories isolated per user, Project Memory is maintained centrally by work item within a space and fits scenarios where multiple members use different Agents to advance the same project. See [Project Memory](/memos_cloud/features/project_memory).
 
 ## 9. How to Generate and Use Them
 
 ### Generating memories
 
-Currently, MemOS generates all memory categories by default. You can use `allow_memory_view` to control which categories are allowed to be generated:
+Currently, MemOS generates all memory categories except Project Memory by default. You can use `allow_memory_view` to control which categories are generated; Project Memory must be requested explicitly with `project`:
 
 - Fact, preference, event, and skill memories are automatically extracted and updated after adding messages.
 - Profile memories require creating a template and binding it to the user first. They are then automatically extracted and updated when messages are added.
 - Tool memories require Tool Call information with `"role": "tool"` when adding messages.
 - Knowledge Base memories require creating a knowledge base and uploading documents.
-- Project Memory requires creating a project space first, then explicitly passing `project` and `space_ids` in `allow_memory_view` when adding messages.
+- Project Memory requires creating a project space first, then explicitly including `project` in `allow_memory_view` and providing `space_ids` when adding messages.
 
 ### Using memories
 
-When searching memories, use `include_memory_view` to control which memory categories can be retrieved. If omitted, fact memories and preference memories are recalled by default; Project Memory, like Profile, must be requested explicitly. The mapping between values is as follows:
+When searching memories, use `include_memory_view` to control which memory categories can be retrieved. If omitted, fact memories and preference memories are recalled by default; other categories such as Project Memory and Profile must be requested explicitly. The mapping between categories and values is as follows:
 
 | Memory Category | Value |
 | --- | --- |
