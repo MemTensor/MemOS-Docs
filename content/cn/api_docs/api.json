@@ -20,7 +20,7 @@
     "/add/message": {
       "post": {
         "summary": "Add Message",
-        "description": "添加会话消息，支持多类型内容与批量写入。当 allow_memory_view 包含 project 时，MemOS 将同时按 space_ids 整理项目记忆。写入项目记忆不支持图片和文件消息，且始终采用异步处理。",
+        "description": "添加会话消息，支持多类型内容与批量写入。MemOS 会自动解析消息并生成对应类型的记忆，用于后续对话召回；当 allow_memory_view 包含 project 时，将同步整理指定空间的项目记忆。",
         "operationId": "add_message",
         "requestBody": {
           "required": true,
@@ -113,7 +113,7 @@
     "/search/memory": {
       "post": {
         "summary": "Search Memory",
-        "description": "检索指定用户或 Agent 的记忆，返回与查询内容最相关的记忆片段。当 include_memory_view 包含 project 时，将在指定的项目空间中检索项目记忆。",
+        "description": "检索指定用户、Agent 或项目空间的记忆，返回与查询内容最相关的记忆片段。",
         "operationId": "search_memory",
         "requestBody": {
           "required": true,
@@ -242,7 +242,7 @@
     "/get/memory": {
       "post": {
         "summary": "Get Memories",
-        "description": "分页获取指定用户或 Agent 的记忆。传入 space_id 时返回对应空间的项目记忆主题列表；传入 topic_id 时返回该主题下的条目列表。",
+        "description": "分页获取指定用户、Agent 或项目空间的记忆列表；对于项目记忆，支持按空间获取主题列表，或按主题获取条目列表。",
         "operationId": "get_memory",
         "requestBody": {
           "required": true,
@@ -271,7 +271,7 @@
     "/delete/memory": {
       "post": {
         "summary": "Delete Memory",
-        "description": "删除指定用户或 Agent 的记忆。支持按 memory_ids 精确删除、按 user_id 或 agent_id 清空全部记忆；对于项目记忆，支持传入主题 ID 删除指定主题，或传入 space_id 清空该空间内的全部主题。",
+        "description": "删除指定范围的记忆。支持按 memory_ids 精确删除、按 user_id 或 agent_id 清空全部记忆，或按 space_id 清空指定项目空间的全部主题。",
         "operationId": "delete_memory",
         "requestBody": {
           "required": true,
@@ -1109,7 +1109,7 @@
     "/get/memory/{memory_id}": {
       "get": {
         "summary": "获取单条记忆详情",
-        "description": "查询单条记忆信息。",
+        "description": "按 ID 查询单条记忆详情；对于项目记忆，可查询单个主题或单条条目。",
         "operationId": "get_memory_by_id",
         "parameters": [
           {
@@ -1119,7 +1119,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "记忆 ID"
+            "description": "记忆 ID。查询项目记忆时，传入主题 ID（以 topic_ 开头）返回主题详情，传入条目 ID（以 decision_、experience_ 或 timeline_ 开头）返回对应条目详情。"
           }
         ],
         "responses": {
@@ -1139,7 +1139,7 @@
     "/create/space": {
       "post": {
         "summary": "创建项目空间",
-        "description": "创建项目记忆空间。space_name 为必填项，instructions 为选填项。创建成功后返回由 MemOS 生成的 space_id，后续项目记忆的读写与检索均使用该 ID。",
+        "description": "创建项目记忆空间，并返回由 MemOS 生成的 space_id，用于后续项目记忆的读写与检索。",
         "operationId": "create_space",
         "responses": {
           "200": {
@@ -1172,7 +1172,7 @@
     "/update/space": {
       "post": {
         "summary": "修改项目空间",
-        "description": "修改项目空间的名称或项目指令。space_id 为必填项，space_name 与 instructions 须至少传入一项。instructions 采用全量覆盖更新，传入空字符串将清空原有指令。",
+        "description": "修改指定项目空间的名称或项目指令。每次请求须在 space_name 和 instructions 中至少传入一项，未传入的字段保持原值不变。",
         "operationId": "update_space",
         "responses": {
           "200": {
@@ -1205,7 +1205,7 @@
     "/get/space": {
       "post": {
         "summary": "获取项目空间详情",
-        "description": "获取指定项目空间的详细信息，包括空间 ID、名称、项目指令、创建时间及最近更新时间。",
+        "description": "获取指定项目空间的详细信息，包括名称、项目指令、创建时间及最近更新时间。",
         "operationId": "get_space",
         "responses": {
           "200": {
@@ -1237,7 +1237,7 @@
     "/list/space": {
       "post": {
         "summary": "获取项目空间列表",
-        "description": "获取当前项目下的全部项目空间列表，按创建时间倒序排列。本接口不分页，且不返回项目指令内容。",
+        "description": "获取当前项目下的全部项目空间列表，按创建时间倒序排列。",
         "operationId": "list_space",
         "responses": {
           "200": {
@@ -1256,7 +1256,7 @@
     "/delete/space": {
       "post": {
         "summary": "删除项目空间",
-        "description": "删除指定的项目空间及其项目指令和全部主题。若目标空间不存在，接口仍返回成功。",
+        "description": "删除指定的项目空间，同时清除该空间的项目指令与全部主题。",
         "operationId": "delete_space",
         "responses": {
           "200": {
@@ -1706,7 +1706,7 @@
                 "project"
               ]
             },
-            "description": "允许生成的记忆种类。未传入时默认生成除 project 外的全部种类；如需写入项目记忆，须显式传入 project。全部种类及取值说明见 <a href=\"/cn/memos_cloud/introduction/memory_types\">记忆种类</a>。注意：写入项目记忆不支持图片和文件消息，且始终采用异步处理。",
+            "description": "允许生成的记忆种类。未传入时默认生成除 project 外的全部种类；如需写入项目记忆，须显式传入 project。全部种类及取值说明见 <a href=\"/cn/memos_cloud/introduction/memory_types\">记忆种类</a>。注意：包含 project 时不支持图片和文件消息，且项目记忆始终采用异步处理（忽略 async_mode 设置）。",
             "default": [
               "detail_factual",
               "preference",
@@ -1772,7 +1772,7 @@
             "items": {
               "type": "string"
             },
-            "description": "项目记忆写入的目标空间 ID 列表。当 allow_memory_view 包含 project 时为必填项，最多传入 20 个；未包含 project 时请勿传入。"
+            "description": "项目记忆写入的目标空间 ID 列表。当 allow_memory_view 包含 project 时必填，最多传入 20 个；未包含 project 时请勿传入。"
           }
         },
         "title": "AddMessageRequest"
@@ -2092,7 +2092,7 @@
               ]
             },
             "title": "Include Memory View",
-            "description": "允许检索的记忆种类。未传入时默认召回事实记忆（detail_factual）和偏好记忆（preference）；如需检索项目记忆，须显式传入 project。详细说明见 <a href=\"/cn/memos_cloud/introduction/memory_types\">记忆种类</a>。",
+            "description": "允许检索的记忆种类。未传入时默认召回事实记忆（detail_factual）和偏好记忆（preference）；如需检索项目记忆，须显式传入 project 并同时指定 space_ids。详细说明见 <a href=\"/cn/memos_cloud/introduction/memory_types\">记忆种类</a>。",
             "default": [
               "detail_factual",
               "preference"
@@ -2118,7 +2118,7 @@
             "items": {
               "type": "string"
             },
-            "description": "项目记忆检索的目标空间 ID 列表。当 include_memory_view 包含 project 时为必填项，最多传入 20 个；未包含 project 时请勿传入。"
+            "description": "项目记忆检索的目标空间 ID 列表。当 include_memory_view 包含 project 时必填，最多传入 20 个；未包含 project 时请勿传入。"
           }
         },
         "title": "SearchMemoryRequest"
@@ -5066,7 +5066,7 @@
                 "description": "经验版本。"
               }
             },
-            "description": "按 ID 读取的单条记忆详情。对于项目记忆，传入主题 ID 返回对应主题，传入条目 ID 返回对应条目。"
+            "description": "单条记忆详情。查询项目记忆时，返回对应的主题或条目结构。"
           },
           "message": {
             "type": "string",
@@ -5709,11 +5709,11 @@
         "properties": {
           "space_name": {
             "type": "string",
-            "description": "空间名称，不可为空字符串，不要求唯一。"
+            "description": "空间名称，不能为空白字符串，不要求唯一。"
           },
           "instructions": {
             "type": "string",
-            "description": "项目指令，上限为 10,000 字符；未设置时为 null。"
+            "description": "项目指令，用于为空间配置项目背景与整理规范。上限为 10,000 字符；未传入时默认为 null。"
           }
         }
       },
@@ -5726,15 +5726,15 @@
         "properties": {
           "space_id": {
             "type": "string",
-            "description": "空间 ID。"
+            "description": "待修改的项目空间 ID。"
           },
           "space_name": {
             "type": "string",
-            "description": "更新后的空间名称。传入时不可为空字符串，未传入则保持原值不变。"
+            "description": "更新后的空间名称。与 instructions 至少传入一项；传入时不能为空白字符串，未传入则保持原值不变。"
           },
           "instructions": {
             "type": "string",
-            "description": "项目指令，采用全量覆盖更新，上限为 10,000 字符。传入空字符串表示清空，未传入则保持原值不变。"
+            "description": "更新后的项目指令，采用全量覆盖更新，上限为 10,000 字符。与 space_name 至少传入一项；传入空字符串（\"\"）将清空原有指令，未传入则保持原值不变。"
           }
         }
       },
@@ -5747,7 +5747,7 @@
         "properties": {
           "space_id": {
             "type": "string",
-            "description": "空间 ID。"
+            "description": "目标项目空间 ID。"
           }
         }
       },
