@@ -1,5 +1,6 @@
 ---
 title: 提交规范
+seoDescription: "MemOS 开源仓库遵循 Conventional Commits 提交规范，了解 feat、fix、docs、refactor 等提交前缀约定。"
 ---
 
 请遵循 [Conventional Commits](https://www.conventionalcommits.org/) 格式：

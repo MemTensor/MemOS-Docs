@@ -1,6 +1,7 @@
 ---
 title: Project Configuration
 desc: Understand how projects, API Keys, knowledge base associations, and request logs work together for multi-project management, knowledge base binding, and configuration troubleshooting.
+seoDescription: "Learn how MemOS Cloud projects, API Keys, knowledge base bindings, and request logs work together for multi-project setup and troubleshooting."
 ---
 
 If you are a new user and have not logged in to the console before, start with the guide that matches your use case:

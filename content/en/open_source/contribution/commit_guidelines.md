@@ -1,5 +1,6 @@
 ---
 title: Commit Guidelines
+seoDescription: "Follow Conventional Commits when contributing to MemOS, including feat, fix, docs, refactor, test, chore, and ci prefixes."
 ---
 
 Please follow the [Conventional Commits](https://www.conventionalcommits.org/) format:

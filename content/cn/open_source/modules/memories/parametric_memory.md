@@ -1,5 +1,6 @@
 ---
 title: 参数记忆 (正在开发中)
+seoDescription: "了解 MemOS 参数记忆（Parametric Memory）的设计目标与原理，通过 LoRA 适配器与能力模块将长期知识嵌入模型权重。"
 ---
 
 ::note

@@ -1,5 +1,6 @@
 ---
 title: Performance Tuning
+seoDescription: "Optimize open-source MemOS performance by tuning embedding backends, retrieval parameters, and memory storage settings."
 ---
 
 ## Embedding Optimization

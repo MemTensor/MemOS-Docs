@@ -10,10 +10,15 @@ import {
   type ChangelogVersion
 } from '~/composables/useChangelog'
 
+import { formatDocTitle } from '~/utils/doc-description'
+
 const { t, locale } = useI18n()
 
 useHead(() => ({
-  title: t('changelog.title', '更新日志'),
+  title: formatDocTitle({
+    title: t('changelog.title', '更新日志'),
+    locale: locale.value
+  }),
   meta: [{ name: 'description', content: t('changelog.seoDescription') }]
 }))
 

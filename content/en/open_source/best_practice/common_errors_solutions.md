@@ -1,5 +1,6 @@
 ---
 title: Common Errors and Solutions
+seoDescription: "Troubleshoot common MemOS open-source setup and runtime errors, including missing configuration fields and backend mismatches."
 ---
 
 ## Configuration Errors

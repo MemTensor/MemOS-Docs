@@ -1,6 +1,7 @@
 ---
 title: Update Memory
 desc: Manually update memory.
+seoDescription: "Use the MemOS Update Memory API to modify the content, title, or status of an existing memory, including correcting or archiving outdated entries."
 ---
 
 ## 1. Overview

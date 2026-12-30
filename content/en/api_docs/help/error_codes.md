@@ -1,5 +1,6 @@
 ---
 title: Error Codes
+seoDescription: "Look up MemOS Cloud API error codes, meanings, and troubleshooting steps for parameter, authentication, quota, and server errors."
 ---
 
 | Code | Meaning | Resolution |

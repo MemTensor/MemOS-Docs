@@ -1,6 +1,7 @@
 ---
 title: Build a Memory-Enhanced Knowledge Base Q&A Assistant
 desc: Combine long-term memory with a knowledge base to move beyond “one-size-fits-all” retrieval results—deliver personalized, more accurate answers based on each user’s background and preferences, and turn your knowledge base into a consultant that truly understands you.
+seoDescription: "Combine MemOS long-term memory with a knowledge base to deliver personalized, context-aware Q&A answers tailored to each user."
 ---
 
 ## 1. Overview

@@ -1,6 +1,7 @@
 ---
 title: Integrating MemOS Knowledge Bases into Memmy
 desc: How Memmy integrates knowledge bases into its desktop app, keeping API keys on the server and calculating ownership, sharing, and retrieval scopes in the application while MemOS handles document parsing and search.
+seoDescription: "See how Memmy integrates MemOS knowledge base APIs into its desktop app with server-side API keys, sharing scopes, and automatic retrieval."
 ---
 
 Memmy is a desktop agent application that helps users continue work across DeepSeek Harness, Claude Code, Codex, and other agents. Users want agents to consult their own product manuals, project documents, and research reports. Memmy's knowledge bases serve this need: users create libraries, upload files, and select which libraries participate in conversations. Before an agent answers, retrieval runs automatically, and the answer cites its sources.

@@ -1,5 +1,6 @@
 ---
 title: "Claude Made Memory Editable. Production Agents Still Need a Governed Memory Layer"
+seoDescription: "Why editable assistant memory is not enough for enterprise systems, and what a governed, multi-model production memory layer requires."
 ---
 
 Claude’s memory updates are a meaningful marker in the evolution of AI products: memory is becoming visible, categorized, editable, and subject to an explicit sensitive-topic setting. That is a material improvement in user control. It is also a useful reminder that a production agent needs more than a model-specific memory feature. It needs a governed memory layer.

@@ -1,6 +1,7 @@
 ---
 title: "KVCacheMemory: Key-Value Cache for Activation Memory"
 desc: "`KVCacheMemory` is a specialized memory module in MemOS for storing and managing key-value (KV) caches, primarily used to accelerate large language model (LLM) inference and support efficient context reuse. It is especially useful for activation memory in conversational and generative AI systems."
+seoDescription: "Use KVCacheMemory in MemOS to store and reuse precomputed key-value caches, accelerating LLM inference and prefill performance."
 ---
 
 ## KV-cache Memory Use Cases

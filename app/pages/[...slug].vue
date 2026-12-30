@@ -4,11 +4,16 @@ import DocsProseCard from '~/components/DocsProseCard.vue'
 import DocsProseNote from '~/components/DocsProseNote.vue'
 import type { ContentNavigationItem } from '@nuxt/content'
 import type { FlatPathProps } from '~/utils/openapi'
-import { conciseDocDescription, firstDocParagraph, plainDocDescription } from '~/utils/doc-description'
+import {
+  buildDocDescription,
+  formatDocTitle,
+  resolveDocSectionContext
+} from '~/utils/doc-description'
 
 const route = useRoute()
 const { toc } = useAppConfig()
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
+const fullNavigation = inject<Ref<ContentNavigationItem[]>>('fullNavigation')
 
 const { t, locale } = useI18n()
 const { legacyPath, localizeHtmlLinks } = useDocsPaths()
@@ -116,20 +121,39 @@ const links = computed(() => {
   })
 })
 
+const sectionContext = computed(() => resolveDocSectionContext(
+  normalizedPath.value,
+  fullNavigation?.value,
+  locale.value,
+  legacyPath(normalizedPath.value),
+  page.value?.title
+))
+
 useHead(() => ({
-  title: page.value?.seoTitle ?? page.value?.title,
+  title: formatDocTitle({
+    title: page.value?.title,
+    seoTitle: page.value?.seoTitle,
+    section: sectionContext.value.topSection,
+    subSection: sectionContext.value.parentSection,
+    hasSectionTitleConflict: sectionContext.value.hasSectionTitleConflict,
+    locale: locale.value
+  }),
   meta: [
     {
       name: 'description',
-      content: page.value?.seoDescription?.trim() || conciseDocDescription(
-        plainDocDescription(page.value?.description) ||
-        plainDocDescription(page.value?.desc) ||
-        plainDocDescription(page.value?.lead) ||
-        (locale.value === openApiLocale && page.value?.meta?.['openapi'] === openApiOperation
-          ? plainDocDescription(apiData.value?.description)
-          : undefined) ||
-        firstDocParagraph(page.value?.body?.value)
-      )
+      content: buildDocDescription({
+        seoDescription: page.value?.seoDescription,
+        desc: page.value?.desc,
+        lead: page.value?.lead,
+        apiDescription: locale.value === openApiLocale && page.value?.meta?.['openapi'] === openApiOperation
+          ? apiData.value?.description
+          : undefined,
+        autoDescription: page.value?.description,
+        bodyNodes: page.value?.body?.value,
+        title: page.value?.title,
+        section: sectionContext.value.topSection,
+        locale: locale.value
+      })
     }
   ]
 }))

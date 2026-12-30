@@ -203,6 +203,7 @@ function isApiPage(pagePath = route.path) {
 }
 
 provide('navigation', filteredNavigation)
+provide('fullNavigation', contentNavigation)
 </script>
 
 <template>

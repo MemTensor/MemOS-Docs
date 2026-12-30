@@ -1,5 +1,6 @@
 ---
 title: Building an Intelligent Novel Analysis System with MemOS
+seoDescription: "Build an intelligent novel analysis system with MemOS using structured character profiles and relationship graphs instead of full-text search."
 ---
 
 ### 🆚 Why Choose MemOS? Traditional Methods vs MemOS Comparison

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { conciseDocDescription, plainDocDescription } from '~/utils/doc-description'
+import { buildDocDescription, formatDocTitle } from '~/utils/doc-description'
 
 const { t, locale } = useI18n()
 const { getOpenApi, getApiByRoute, apiNavData } = useOpenApi('openapi', 'api-reference')
@@ -28,13 +28,28 @@ const descriptionsCn: Record<string, string> = {
   '/product/scheduler/wait/stream': '通过服务器发送事件（SSE）流式查看记忆调度进度。',
   '/product/scheduler/wait': '等待指定用户的记忆调度器进入空闲状态。',
 }
+const apiSectionLabel = computed(() => locale.value === 'cn' ? '开源 API 参考' : 'Open Source API Reference')
+const apiTitle = computed(() => {
+  const summary = apiData.value?.summary
+  if (typeof summary === 'string' && summary.trim()) return summary.trim()
+  return apiData.value?.path
+})
+
 useHead(() => ({
-  title: 'API Reference',
+  title: formatDocTitle({
+    title: apiTitle.value,
+    section: apiSectionLabel.value,
+    locale: locale.value
+  }),
   meta: [{
     name: 'description',
-    content: locale.value === 'cn'
-      ? descriptionsCn[apiData.value?.path ?? '']
-      : conciseDocDescription(plainDocDescription(apiData.value?.description))
+    content: buildDocDescription({
+      desc: locale.value === 'cn' ? descriptionsCn[apiData.value?.path ?? ''] : undefined,
+      apiDescription: apiData.value?.description,
+      title: apiTitle.value,
+      section: apiSectionLabel.value,
+      locale: locale.value
+    })
   }]
 }))
 
