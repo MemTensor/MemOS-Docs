@@ -32,15 +32,37 @@ versions:
               - Fixed memory content loss during reranking when the source field was missing.
               - Added support for returning errors and retrying when vector deletion fails.
   - name: v2.0.38
-    date: '2026-10-29'
+    date: '2026-12-18'
     products:
       cloud:
         Bug Fixes:
           - type: Cloud service
             changedInfo:
-              - Aggregated results from all queried memory repositories to avoid reading only the first repository.
-              - Preserved speaker identifiers to avoid attributing other participants' preferences to the target user.
-              - Fixed empty knowledge base retrieval by resolving memory validation failures caused when PolarDB and PostgreSQL converted numeric string identifiers to integers.
+              - Fixed an issue where, when long text exceeded the Embedding model input limit, the memory write succeeded but no vector was generated, preventing recall through semantic retrieval.
+              - Fixed duplicate storage of source messages in the same memory window after long text chunking.
+              - Fixed an issue where URLs were lost or abnormal placeholders appeared during text chunking.
+              - Fixed an issue where memory extraction failed when the large model returned invalid JSON, but the synchronous write API still returned success.
+              - Fixed an issue where the original quick memory could be incorrectly cleaned up when asynchronous memory extraction failed.
+              - Fixed a format validation error when reading historical memory whose info metadata was stored as a JSON string.
+              - Fixed an issue where shared metadata could be modified while sorting memory retrieval results, causing different retrieval results to affect each other.
+              - Fixed inaccurate total memory counts in working memory replacement logs.
+      opensource:
+        New Features:
+          - type: Open source project
+            changedInfo:
+              - Added Dream memory lifecycle management capability.
+        Improvements:
+          - type: Open source project
+            changedInfo:
+              - Improved vector reading during memory retrieval by changing per-item queries to batch queries, reducing database access.
+              - Improved concurrent PostgreSQL memory updates to reduce the risk of metadata overwriting each other.
+        Bug Fixes:
+          - type: Open source project
+            changedInfo:
+              - Fixed graph structure reorganization so it no longer only processes the default tenant and supports optimizing memory structures for different tenants one by one.
+              - Fixed an issue where associated vectors remained after memory deletion and could still be retrieved.
+              - Fixed an issue where the memory body was lost during reranking because the source field was missing.
+              - Supported returning an error and retrying when vector deletion fails.
   - name: v2.0.35
     date: '2026-09-17'
     products:
